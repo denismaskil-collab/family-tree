@@ -107,6 +107,13 @@ body.dark #mini{background:#262c31cc}
 #lock27{position:fixed;inset:0;z-index:2147483647;background:#2f3e46;display:flex;align-items:center;justify-content:center;color:#fff}#lock27 form{display:flex;flex-direction:column;gap:10px;width:min(340px,88vw);text-align:center}
 #lock27 input{padding:10px;border-radius:6px;border:0;font-size:16px}#lock27 button{padding:10px;border:0;border-radius:6px;background:#52796f;color:#fff;font-size:16px;cursor:pointer}#lock27 #lkErr{color:#ffb3ab;min-height:18px}#lock27 small{opacity:.7}
 html.locked body>*:not(#lock27){visibility:hidden!important}
+
+#cm27{--cb:#fff;--cf:#111;position:fixed;z-index:2147483000;min-width:240px;background:var(--cb);color:var(--cf);border:1px solid #8886;border-radius:8px;box-shadow:0 6px 24px #0005;padding:4px;font-size:14px;user-select:none}
+body.dark #cm27{--cb:#2b3238;--cf:#eee;border-color:#555}
+.cmi{position:relative;padding:6px 28px 6px 12px;border-radius:5px;cursor:pointer;white-space:nowrap}.cmi:hover,.cmi:focus{background:#52796f;color:#fff;outline:none}
+.cmd{color:#b23a48}.cmd:hover,.cmd:focus{background:#b23a48;color:#fff}.cmx{opacity:.45;cursor:default}.cmsep{height:1px;background:#8884;margin:4px 6px}
+.cmsub{display:none;position:absolute;left:100%;top:-5px;min-width:230px;background:var(--cb);color:var(--cf);border:1px solid #8886;border-radius:8px;box-shadow:0 6px 24px #0005;padding:4px}
+.cmh:hover>.cmsub,.cmh.open>.cmsub{display:block}.cma{position:absolute;right:10px;opacity:.7}
 </style></head><body>
 <div id="bar">
 <div id="barL"><span class="mwrap" id="fileWrap"><button id="bFile" title="Печать, экспорт, импорт, семейная книга, восстановление из копии">🗎︎<span class="lbl"> Файл</span> ▾</button><div class="mmenu" id="fileMenu"><button id="bPrint" title="Печать всего древа на одном листе A4"><span class="mi">⎙︎</span><span>Печать</span></button><button id="bPdf" title="Сохранить всё древо в PDF-файл"><span class="mi">▤︎</span><span>PDF</span></button><div class="msep"></div><button type="button" class="subhead"><span class="mi">▸</span><span>Экспорт</span></button><div class="sub"><button id="bExp" title="Скачать полную копию древа (с фото и документами) в JSON-файл"><span class="mi">↗︎</span><span>Полная копия (JSON)</span></button><button id="bEnc" title="Зашифрованная копия (AES-256), открывается только с паролем"><span class="mi">⚷︎</span><span>Зашифрованная копия (пароль)</span></button><button id="bGedExp" title="Сохранить в стандартном формате .ged для других программ"><span class="mi">↗︎</span><span>GEDCOM для других программ</span></button><button id="bIcs" title="Дни рождения, годовщины и дни памяти для Google Календаря и телефона"><span class="mi">▦︎</span><span>Календарь (.ics)</span></button><button id="bView" title="Один HTML-файл с древом без редактирования — для родственников"><span class="mi">◫︎</span><span>Версия для чтения</span></button></div><button type="button" class="subhead"><span class="mi">▸</span><span>Импорт</span></button><div class="sub"><button id="bImp" title="Загрузить древо из файла JSON или GEDCOM"><span class="mi">↙︎</span><span>Из файла (JSON, GEDCOM, шифр.)</span></button><button id="bGedImp" title="Загрузить людей из файла .ged"><span class="mi">↙︎</span><span>Только из GEDCOM</span></button></div><button id="bRestore" title="Загрузить древо из последней копии в папке"><span class="mi">⟲︎</span><span>Восстановить из копии</span></button><div class="msep"></div><button id="bBook" title="Книга с оформлением: обложка, оглавление, схема, страница на каждого человека; печать в PDF"><span class="mi">❏︎</span><span>Семейная книга…</span></button></div></span><button id="bSave" title="Записать резервную копию (данные, фото и документы) в папку с программой. Shift — выбрать другую папку"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 3h13l3 3v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM7 4v5h9V4H7zm5 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> Записать</button><button id="bAdd" title="Создать новую карточку человека">+ Человек</button><span class="mwrap" id="toolWrap"><button id="bTools" title="Раскладка, проверки, родство, статистика, места, фильтры">🛠︎<span class="lbl"> Инструменты</span><span id="toolBadge"></span> ▾</button><div class="mmenu" id="toolMenu"><button id="bLay" title="Расставить карточки по поколениям автоматически"><span class="mi">⊞︎</span><span>Авто-раскладка</span></button><div class="msep"></div><button id="bCheck" title="Найти нестыковки: даты, возраст родителей, союзы, циклы"><span class="mi">✔︎</span><span>Проверка данных</span></button><button id="bDup" title="Найти похожие карточки и при необходимости объединить"><span class="mi">⧉︎</span><span>Поиск дубликатов</span></button><div class="msep"></div><button id="bBday" title="Дни рождения, годовщины свадеб и дни памяти на ближайшее время"><span class="mi"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg></span><span>Ближайшие даты</span></button><button id="bRel" title="Определить родство между двумя людьми"><span class="mi">⇄︎</span><span>Кем приходится…</span></button><button id="bFan" title="Круговая схема предков выбранного человека, сохранение в PNG"><span class="mi">◔︎</span><span>Веер предков</span></button><button id="bStats" title="Сводка по древу: поколения, сроки жизни, полнота данных"><span class="mi">≡︎</span><span>Статистика</span></button><button id="bPlaces" title="Все места рождения, смерти и событий с переходом на карту"><span class="mi">⌖︎</span><span>Места</span></button><button id="bTags" title="Показать только людей с выбранной меткой"><span class="mi">⚑︎</span><span>Метки и фильтр…</span></button></div></span><span class="mwrap" id="setWrap"><button id="bSet" title="Тема, линии, мини-карта, автозапись, несколько древ, свои поля">⚙︎<span class="lbl"> Настройки</span> ▾</button><div class="mmenu" id="setMenu"><button id="bTheme" title="Светлая / тёмная тема"><span class="mi">◐︎</span><span>Тема</span></button><button id="bLines" title="Линии связей: плавные изгибы / прямые углы"><span class="mi">∿︎</span><span>Линии</span></button><button id="bMini" title="Показать или скрыть мини-карту в углу экрана"><span class="mi">▭︎</span><span>Мини-карта: выкл</span></button><div class="msep"></div><button id="bAuto" title="Сама записывать копию в папку через минуту после изменений"><span class="mi">↻︎</span><span>Автозапись копий: вкл</span></button><button id="bTrees" title="Отдельные древа: своя семья, семья супруга и т. д."><span class="mi">❖︎</span><span>Несколько древ…</span></button><button id="bFields" title="Добавить свои поля в карточку: профессия, религия и т. д."><span class="mi">☰︎</span><span>Свои поля…</span></button><div class="msep"></div><button id="bHelp" title="Инструкция по работе с программой (F1)"><span class="mi">?</span><span>Справка</span></button><button id="bAbout" title="Версия и информация о программе"><span class="mi">ⓘ︎</span><span>О программе</span></button></div></span><button id="bUndo" title="Отменить последнее действие (Ctrl+Z)" disabled>↶︎</button><button id="bRedo" title="Повторить отменённое (Ctrl+Y)" disabled>↷︎</button></div>
@@ -283,7 +290,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='2.7.1',APP_DATE='16.12.2026';
+const APP_VERSION='2.8.0',APP_DATE='16.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -384,6 +391,7 @@ const fit=fitName(fullName(p),maxW,CH-16-(dt?18:0));ctx.font=`bold ${fit.fs}px S
 if(dt){let fs=12;ctx.font=`${fs}px Segoe UI,Arial`;while(fs>8&&ctx.measureText(dt).width>maxW){fs--;ctx.font=`${fs}px Segoe UI,Arial`;}ctx.fillStyle=T.sub;ctx.fillText(dt,tx,p.y+CH-20);}
 ctx.restore();}
 if(window.cardBadge){const bt=cardBadge(p);if(bt){ctx.save();ctx.font='bold 11px Segoe UI,Arial';const bw=ctx.measureText(bt).width+10;ctx.fillStyle='#2f6f62';ctx.beginPath();ctx.roundRect(p.x+4,p.y-9,bw,17,8);ctx.fill();ctx.fillStyle='#fff';ctx.textBaseline='middle';ctx.fillText(bt,p.x+9,p.y);ctx.restore();}}
+if(p.pinned){ctx.save();ctx.fillStyle='#8a6d3b';ctx.beginPath();ctx.arc(p.x+CW-10,p.y+10,4,0,6.3);ctx.fill();ctx.restore();}
 ctx.globalAlpha=1;}
 if(!o)$('#st').innerHTML=`${window.treeName?String(treeName).replace(/[&<>]/g,'')+' | ':''}Людей: ${P.size}<span class="stl"> | Связей: ${rels.length}</span> | ${Math.round(view.s*100)}%`;
 if(!o){updateAct();if(window.drawMini)drawMini();}}
@@ -602,7 +610,7 @@ const _esr=editSpouseRel;editSpouseRel=async function(r){UNDO.push();const res=a
 
 /* ===== Мышь: перетаскивание, группа, щипок ===== */
 const ptrs=new Map();let pinch=null,band=null;
-cv.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});cv.setPointerCapture(e.pointerId);
+cv.addEventListener('pointerdown',e=>{if(e.button===2)return;ptrs.set(e.pointerId,{x:e.offsetX,y:e.offsetY});cv.setPointerCapture(e.pointerId);
 if(ptrs.size===2){drag=null;band=null;const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)};return;}
 const p=hit(e.offsetX,e.offsetY);moved=false;const multi=e.shiftKey||e.ctrlKey||e.metaKey;
 if(p){if(multi){if(!msel.size&&sel)msel.add(sel);if(msel.has(p.id))msel.delete(p.id);else msel.add(p.id);sel=p.id;if(msel.size===1){msel.clear();}drag=null;draw();return;}
@@ -615,14 +623,14 @@ if(ptrs.size===2&&pinch){const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-
 if(band){band.x1=e.offsetX;band.y1=e.offsetY;draw();return;}
 if(!drag)return;const dx=e.offsetX-drag.lx,dy=e.offsetY-drag.ly;
 if(Math.abs(dx)+Math.abs(dy)>0&&!moved){moved=true;if(drag.k==='card')UNDO.pushSnap(drag.snap);}
-if(drag.k==='pan'){view.x+=dx;view.y+=dy;}else{const mv=(msel.size>1&&msel.has(drag.p.id))?[...msel].map(i=>people.get(i)).filter(Boolean):[drag.p];for(const p of mv){p.x+=dx/view.s;p.y+=dy/view.s;}}
+if(drag.k==='pan'){view.x+=dx;view.y+=dy;}else{const mv=(msel.size>1&&msel.has(drag.p.id))?[...msel].map(i=>people.get(i)).filter(q=>q&&!q.pinned):(drag.p.pinned?[]:[drag.p]);for(const p of mv){p.x+=dx/view.s;p.y+=dy/view.s;}}
 drag.lx=e.offsetX;drag.ly=e.offsetY;draw();});
 async function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
 if(band){const x0=Math.min(band.x0,band.x1),x1=Math.max(band.x0,band.x1),y0=Math.min(band.y0,band.y1),y1=Math.max(band.y0,band.y1);band=null;
 const[wx0,wy0]=toWorld(x0,y0),[wx1,wy1]=toWorld(x1,y1);msel=new Set([...people.values()].filter(p=>p.x!=null&&p.x<wx1&&p.x+CW>wx0&&p.y<wy1&&p.y+CH>wy0).map(p=>p.id));
 if(msel.size===1){sel=[...msel][0];msel.clear();}else if(msel.size>1)sel=[...msel][0];else sel=null;draw();return;}
 cv.style.cursor='grab';
-if(drag&&drag.k==='card'&&moved){const mv=(msel.size>1&&msel.has(drag.p.id))?[...msel].map(i=>people.get(i)).filter(Boolean):[drag.p];drag=null;for(const p of mv)await savePerson(p);}
+if(drag&&drag.k==='card'&&moved){const mv=(msel.size>1&&msel.has(drag.p.id))?[...msel].map(i=>people.get(i)).filter(q=>q&&!q.pinned):(drag.p.pinned?[]:[drag.p]);drag=null;for(const p of mv)await savePerson(p);}
 drag=null;}
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
 function drawBand(){if(!band)return;ctx.save();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.strokeStyle='#2a7fff';ctx.fillStyle='#2a7fff22';ctx.lineWidth=1;
@@ -1329,6 +1337,22 @@ const HELP=[
 <p>Кнопки <b>«Предки»</b> и <b>«Потомки»</b> под выбранной карточкой приглушают всех остальных. В плашке вверху схемы есть кнопка <b>«Только ветка»</b>, которая скрывает остальных совсем, и <b>✕</b> для снятия подсветки (то же делает <kbd>Esc</kbd>). Печать, PDF, плакат и семейная книга предложат вывести только подсвеченную ветку.</p>
 <h3>Хроника в панели справа</h3>
 <p>При выборе человека справа показываются его данные, семья, фото, события и (если дат достаточно) «Хроника жизни» с возрастом на каждый момент, а также его задачи по поиску.</p>`},
+{t:'Контекстное меню',h:`<h3>Как открыть</h3><p>Правый щелчок мыши по карточке, по группе выделенных карточек или по пустому месту схемы. На сенсорном экране нужно подержать палец на месте около полсекунды. Закрыть меню можно клавишей <kbd>Esc</kbd> или щелчком в другом месте; по пунктам можно ходить стрелками <kbd>↑</kbd> <kbd>↓</kbd> и выбирать <kbd>Enter</kbd>.</p>
+<h3>Меню карточки</h3><ul><li><b>Редактировать</b>, <b>Добавить</b> (родителя, ребёнка, супруга(у), брата или сестру), <b>Связать с существующим…</b>, <b>Кем приходится…</b>.</li>
+<li><b>Подсветить</b>: предков, потомков или только ветку (остальные скрываются).</li>
+<li><b>Нумерация предков отсюда…</b> и <b>Цвета по линиям предков отсюда</b> берут выбранного человека за начало.</li>
+<li><b>Задача по поиску…</b> создаёт задачу для этого человека.</li>
+<li><b>Найти похожих</b> открывает «Поиск и фильтры» с готовым условием: из того же места, с той же фамилией, с такой же меткой.</li>
+<li><b>Копировать</b>: имя, данные текстом (для письма или заметки) или саму карточку для вставки на схему.</li>
+<li><b>Закрепить карточку</b> защищает от случайного сдвига: закреплённая карточка отмечена коричневой точкой в правом верхнем углу, её не получится перетащить мышью или сдвинуть выравниванием. «Авто-раскладка» при этом расставляет все карточки заново.</li>
+<li><b>Удалить…</b> с подтверждением.</li></ul>
+<h3>Меню пустого места</h3><ul><li><b>+ Человек здесь</b> создаёт карточку именно там, где вы щёлкнули.</li>
+<li><b>Вставить карточку</b> (появляется после «Копировать → Карточку») создаёт копию без связей. Похожих людей потом легко найти через «Поиск дубликатов».</li>
+<li><b>Авто-раскладка</b>, <b>Показать всё древо</b>, <b>Снять подсветку</b>, переключатели <b>цветов карточек</b>, <b>мини-карты</b> и <b>темы</b>.</li></ul>
+<h3>Меню группы</h3><p>Выделите несколько карточек (Ctrl или Shift + клик либо рамка с Shift) и щёлкните правой кнопкой по одной из них:</p><ul><li><b>Родство между ними…</b> (если выбраны две) и <b>Подсветить выбранных</b>.</li>
+<li><b>Выровнять</b>: по верхнему или левому краю, равномерно по горизонтали или по вертикали. Закреплённые карточки не двигаются; для выравнивания нужны минимум две незакреплённые.</li>
+<li><b>Добавить метку…</b>, <b>Убрать метку…</b> и <b>Задача для выбранных…</b> применяются сразу ко всем выбранным.</li>
+<li><b>Закрепить выбранных</b> и <b>Удалить выбранных…</b>.</li></ul><p>Все изменения из меню можно отменить кнопкой ↶.</p>`},
 {t:'Сохранение и копии',h:`<h3>Где хранятся данные</h3>
 <p>Рабочая база лежит внутри вашего браузера (для конкретного адреса сайта). Её можно потерять при очистке данных сайтов или переустановке системы, поэтому важно делать копии.</p>
 <h3>Кнопка «Записать»</h3>
@@ -1402,6 +1426,7 @@ const HELP=[
 <tr><td>Двойной клик по карточке</td><td>открыть карточку для редактирования</td></tr>
 <tr><td><kbd>Ctrl</kbd>/<kbd>Shift</kbd> + клик</td><td>добавить карточку в выделение (две карточки — «Родство между ними…»)</td></tr>
 <tr><td><kbd>Shift</kbd> + протягивание</td><td>выделить карточки рамкой</td></tr>
+<tr><td>Правый щелчок (на телефоне — долгое нажатие)</td><td>контекстное меню карточки, группы или пустого места</td></tr>
 <tr><td>Колёсико мыши</td><td>масштаб</td></tr></table>
 <p>Клавиши <kbd>+</kbd>, <kbd>−</kbd>, <kbd>0</kbd>, <kbd>/</kbd> и <kbd>Ctrl</kbd>+<kbd>Z</kbd> работают, когда курсор не стоит в поле ввода и нет открытого окна.</p>`},
 {t:'Вопросы и ответы',h:`<h3>Частые вопросы</h3>
@@ -1470,7 +1495,7 @@ B.querySelector('#tkA').onclick=add;B.querySelector('#tkT').onkeydown=e=>{if(e.k
 window.openTasks27=openTasks;
 
 /* ---------- Поиск и фильтры ---------- */
-function openFilters(){if(!people.size){toast('Древо пока пустое',2000);return;}
+function openFilters(pre){if(!people.size){toast('Древо пока пустое',2000);return;}
 const d=mkDlg('fldlg','Поиск и фильтры',860),B=d.querySelector('.v27b');
 const tags=[...new Set([...people.values()].flatMap(p=>p.tags||[]))].sort((a,b)=>a.localeCompare(b,'ru'));
 B.innerHTML='<div class="v27grid"><label>Имя содержит<input id="flQ" class="v27in"></label><label>Место содержит<input id="flPl" class="v27in" placeholder="город, село, страна"></label><label>Год рождения от<input id="flY1" class="v27in" type="number" min="1" max="2100"></label><label>Год рождения до<input id="flY2" class="v27in" type="number" min="1" max="2100"></label><label>Пол<select id="flG" class="v27in"><option value="">любой</option><option>М</option><option>Ж</option></select></label><label>Статус<select id="flS" class="v27in"><option value="">любой</option><option value="alive">нет даты смерти</option><option value="dead">есть дата смерти</option></select></label><label>Метка<select id="flT" class="v27in"><option value="">любая</option>'+tags.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select></label></div><div class="v27row" style="margin-top:6px"><b>Показать только тех, у кого нет:</b><label><input type="checkbox" id="m_birth"> даты рождения</label><label><input type="checkbox" id="m_place"> места рождения</label><label><input type="checkbox" id="m_photo"> фото</label><label><input type="checkbox" id="m_src"> источников</label><label><input type="checkbox" id="m_par"> родителей в древе</label><label><input type="checkbox" id="m_task"> (есть открытые задачи)</label></div><div class="v27row"><span id="flN" style="font-weight:600"></span><span style="flex:1"></span><button type="button" id="flHl" class="v27btn">Подсветить на схеме</button><button type="button" id="flRs" class="v27btn v27sec">Сбросить</button></div><div id="flL" style="max-height:38vh;overflow:auto"></div>';
@@ -1488,7 +1513,7 @@ tr.insertCell().textContent=[fmtDate(p.birth),fmtDate(p.death)].filter(Boolean).
 L.appendChild(tb);if(cur.length>300){const m=document.createElement('p');m.className='v27n';m.textContent='Показаны первые 300. Уточните условия или нажмите «Подсветить на схеме».';L.appendChild(m);}};
 B.querySelectorAll('input,select').forEach(e=>{e.oninput=run;e.onchange=run;});
 g('flRs').onclick=()=>{B.querySelectorAll('input[type=text],input[type=number],input:not([type])').forEach(i=>i.value='');B.querySelectorAll('select').forEach(s=>s.selectedIndex=0);B.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);run();};
-g('flHl').onclick=()=>{if(!cur.length){toast('Никого не найдено',2000);return;}d.close();setHlSet('Фильтр',new Set(cur.map(p=>p.id)));};run();}
+g('flHl').onclick=()=>{if(!cur.length){toast('Никого не найдено',2000);return;}d.close();setHlSet('Фильтр',new Set(cur.map(p=>p.id)));};if(pre&&typeof pre==='object'){if(pre.pl)g('flPl').value=pre.pl;if(pre.q)g('flQ').value=pre.q;if(pre.tag)g('flT').value=pre.tag;}run();}
 
 /* ---------- Хронология ---------- */
 const HIST=[[1861,'Отмена крепостного права в России'],[1904,'Начало Русско-японской войны'],[1914,'Начало Первой мировой войны'],[1917,'Революции 1917 года'],[1918,'Начало Гражданской войны (1918–1922)'],[1922,'Образование СССР'],[1929,'Начало коллективизации'],[1932,'Голод 1932–1933 годов'],[1937,'Массовые репрессии (1937–1938)'],[1941,'Начало Великой Отечественной войны'],[1945,'Окончание Великой Отечественной войны'],[1953,'Смерть И. В. Сталина'],[1961,'Полёт Ю. А. Гагарина в космос'],[1986,'Авария на Чернобыльской АЭС'],[1991,'Распад СССР'],[1998,'Дефолт 1998 года'],[2020,'Начало пандемии COVID-19']];
@@ -1727,6 +1752,68 @@ after('bLock27',mkItem('bInst27','⤓︎','Установить как прил�
 updModeBtn();updLockBtn();updTk();if(cmode!=='off')cKey='';
 if(localStorage.getItem(LK)){if(window.crypto&&crypto.subtle)showLock();else document.documentElement.classList.remove('locked');}
 
+
+/* ---------- Контекстное меню ---------- */
+let CLIP=null,cmAt=0;
+const cm=document.createElement('div');cm.id='cm27';cm.setAttribute('role','menu');cm.style.display='none';document.body.appendChild(cm);
+const cmOpen=()=>cm.style.display!=='none';
+function cmClose(){cm.style.display='none';cm.innerHTML='';}
+function cmFlip(sb){requestAnimationFrame(()=>{sb.style.left='100%';sb.style.right='auto';sb.style.top='-5px';const r=sb.getBoundingClientRect();if(r.right>innerWidth-4){sb.style.left='auto';sb.style.right='100%';}if(r.bottom>innerHeight-4)sb.style.top=(-5-(r.bottom-innerHeight+8))+'px';});}
+function cmFill(box,items){let sep=true;for(const it of items){if(!it)continue;if(it==='-'){if(!sep){const s=document.createElement('div');s.className='cmsep';box.appendChild(s);sep=true;}continue;}sep=false;
+const b=document.createElement('div');b.className='cmi'+(it.danger?' cmd':'')+(it.dis?' cmx':'');b.tabIndex=-1;b.setAttribute('role','menuitem');const l=document.createElement('span');l.textContent=(it.chk?'✓ ':'')+it.t;b.appendChild(l);
+if(it.sub){b.classList.add('cmh');const a=document.createElement('span');a.className='cma';a.textContent='▸';b.appendChild(a);const sb=document.createElement('div');sb.className='cmsub';cmFill(sb,it.sub);b.appendChild(sb);
+b.addEventListener('mouseenter',()=>cmFlip(sb));b.addEventListener('click',e=>{if(e.target.closest('.cmsub'))return;e.stopPropagation();b.classList.toggle('open');cmFlip(sb);});}
+else if(!it.dis)b.addEventListener('click',e=>{e.stopPropagation();cmClose();setTimeout(()=>it.f(),0);});box.appendChild(b);}
+if(box.lastChild&&box.lastChild.className==='cmsep')box.lastChild.remove();}
+function cmShow(x,y,items){cm.innerHTML='';cmFill(cm,items);cm.style.display='block';cm.style.left='0px';cm.style.top='0px';const w=cm.offsetWidth,h=cm.offsetHeight;
+cm.style.left=Math.max(4,Math.min(x,innerWidth-w-4))+'px';cm.style.top=Math.max(4,Math.min(y,innerHeight-h-4))+'px';cmAt=Date.now();}
+async function copyText(t,ok){try{await navigator.clipboard.writeText(t);}catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();}toast(ok,2200);}
+function cardText(p){const L=[fullName(p)];if(p.gender)L.push('Пол: '+(p.gender==='М'?'мужской':'женский'));
+if(p.birth||p.place)L.push('Родился(ась): '+[fmtDate(p.birth),p.place].filter(Boolean).join(', '));if(p.death||p.deathPlace)L.push('Умер(ла): '+[fmtDate(p.death),p.deathPlace].filter(Boolean).join(', '));if(p.burial)L.push('Захоронение: '+p.burial);
+const nm=ids=>[...new Set(ids)].map(i=>people.get(i)).filter(Boolean).map(fullName).join('; ');const par=nm(parentsOf(p.id)),sp=nm(spousesOf(p.id)),ch=nm(rels.filter(r=>r.kind==='parent'&&r.a===p.id).map(r=>r.b));
+if(par)L.push('Родители: '+par);if(sp)L.push('Супруг(а): '+sp);if(ch)L.push('Дети: '+ch);if((p.tags||[]).length)L.push('Метки: '+p.tags.join(', '));if(p.notes)L.push('Заметки: '+p.notes);return L.join('\n');}
+function cardItems(p){const id=p.id,pl=p.place||p.deathPlace,sur=p.last||p.maiden,tg=(p.tags||[])[0];
+const like=[pl?{t:'Из того же места ('+pl+')',f:()=>openFilters({pl})}:null,sur?{t:'С той же фамилией ('+sur+')',f:()=>openFilters({q:sur})}:null,tg?{t:'С такой же меткой ('+tg+')',f:()=>openFilters({tag:tg})}:null].filter(Boolean);
+return[{t:'Редактировать',f:()=>editPerson(id)},
+{t:'Добавить',sub:[{t:'Родителя',f:()=>addRelNew(id,'parent')},{t:'Ребёнка',f:()=>addRelNew(id,'child')},{t:'Супруга(у)',f:()=>addRelNew(id,'spouse')},{t:'Брата или сестру',f:()=>addRelNew(id,'sibling')}]},
+{t:'Связать с существующим…',f:()=>linkExisting(id)},{t:'Кем приходится…',f:()=>openRel(id)},'-',
+{t:'Подсветить',sub:[{t:'Предков',f:()=>setHl('anc',id)},{t:'Потомков',f:()=>setHl('desc',id)},{t:'Только предков (остальных скрыть)',f:()=>{setHl('anc',id);hlHide=true;$('#hlOnly').textContent='Показать всех';draw();}},{t:'Только потомков (остальных скрыть)',f:()=>{setHl('desc',id);hlHide=true;$('#hlOnly').textContent='Показать всех';draw();}}]},
+{t:'Нумерация предков отсюда…',f:()=>{sel=id;openSosa();}},{t:'Цвета по линиям предков отсюда',f:()=>{sel=id;rootC=id;setMode('line');}},'-',
+{t:'Задача по поиску…',f:()=>openTasks(id)},like.length?{t:'Найти похожих',sub:like}:null,
+{t:'Копировать',sub:[{t:'Имя',f:()=>copyText(fullName(p),'Имя скопировано')},{t:'Данные текстом',f:()=>copyText(cardText(p),'Данные скопированы')},{t:'Карточку (для вставки на схему)',f:()=>{CLIP=JSON.parse(JSON.stringify(p));copyText(cardText(p),'Карточка скопирована: правый щелчок по пустому месту → «Вставить»');}}]},
+{t:p.pinned?'Открепить карточку':'Закрепить карточку',f:async()=>{p.pinned=!p.pinned;await savePerson(p);draw();toast(p.pinned?'Карточка закреплена: её нельзя случайно сдвинуть':'Карточка откреплена',2500);}},'-',
+{t:'Удалить…',danger:true,f:async()=>{if(confirm('Удалить «'+fullName(p)+'» и все его связи?')){await deletePerson(id);sel=null;$('#act').dataset.sel='';draw();}}}];}
+function emptyItems(wx,wy){const pos=r=>{r.x=Math.round(wx-CW/2);r.y=Math.round(wy-CH/2);};const nm=CLIP?fullName(blank(CLIP)):'';
+return[{t:'+ Человек здесь',f:async()=>{const r=await openEditor(blank(),null);if(!r)return;pos(r);await savePerson(r);sel=r.id;$('#act').dataset.sel='';draw();}},
+CLIP?{t:'Вставить карточку: '+(nm.length>26?nm.slice(0,25)+'…':nm),f:async()=>{const c=JSON.parse(JSON.stringify(CLIP));delete c.id;c.pinned=false;pos(c);const p=await savePerson(blank(c));sel=p.id;$('#act').dataset.sel='';draw();toast('Вставлена копия карточки без связей',3000);}}:null,'-',
+{t:'Авто-раскладка',f:()=>$('#bLay').click()},{t:'Показать всё древо',f:fit},hl?{t:'Снять подсветку',f:clearHl}:null,'-',
+{t:'Цвета карточек',sub:MODES.map(([k,n])=>({t:n.charAt(0).toUpperCase()+n.slice(1),chk:cmode===k,f:()=>setMode(k)}))},
+{t:miniOn()?'Скрыть мини-карту':'Показать мини-карту',f:()=>$('#bMini').click()},{t:'Тема: '+(document.body.classList.contains('dark')?'светлая':'тёмная'),f:()=>$('#bTheme').click()}];}
+function groupItems(){const ids=[...msel],ps=ids.map(i=>people.get(i)).filter(Boolean),mv=ps.filter(p=>!p.pinned&&p.x!=null),allPinned=ps.every(p=>p.pinned);
+const apply=async fn=>{if(mv.length<2){toast('Для выравнивания нужны минимум две незакреплённые карточки',3500);return;}UNDO.push();fn();for(const p of mv)await savePerson(p);draw();};
+const each=async fn=>{UNDO.push();for(const p of ps){fn(p);await savePerson(p);}draw();};
+return[ids.length===2?{t:'Родство между ними…',f:()=>openPair(ids)}:null,{t:'Подсветить выбранных',f:()=>setHlSet('Выбранные',new Set(ids))},
+{t:'Выровнять',sub:[{t:'По верхнему краю',f:()=>apply(()=>{const y=Math.min(...mv.map(p=>p.y));mv.forEach(p=>p.y=y);})},{t:'По левому краю',f:()=>apply(()=>{const x=Math.min(...mv.map(p=>p.x));mv.forEach(p=>p.x=x);})},
+{t:'Распределить по горизонтали',f:()=>apply(()=>{const s=[...mv].sort((a,b)=>a.x-b.x),x0=s[0].x,st=Math.max((s[s.length-1].x-x0)/(s.length-1),CW+20);s.forEach((p,i)=>p.x=Math.round(x0+i*st));})},
+{t:'Распределить по вертикали',f:()=>apply(()=>{const s=[...mv].sort((a,b)=>a.y-b.y),y0=s[0].y,st=Math.max((s[s.length-1].y-y0)/(s.length-1),CH+20);s.forEach((p,i)=>p.y=Math.round(y0+i*st));})}]},'-',
+{t:'Добавить метку…',f:async()=>{const v=(prompt('Метка для выбранных ('+ids.length+' чел.):')||'').trim();if(v){await each(p=>{p.tags=[...new Set([...(p.tags||[]),v])];});toast('Метка «'+v+'» добавлена',2500);}}},
+{t:'Убрать метку…',f:async()=>{const have=[...new Set(ps.flatMap(p=>p.tags||[]))];if(!have.length){toast('У выбранных нет меток',2500);return;}const v=(prompt('Какую метку убрать у выбранных?\nЕсть: '+have.join(', '))||'').trim();if(v){await each(p=>{p.tags=(p.tags||[]).filter(t=>t!==v);});toast('Метка «'+v+'» убрана',2500);}}},
+{t:'Задача для выбранных…',f:async()=>{const v=(prompt('Задача по поиску для выбранных ('+ids.length+' чел.):')||'').trim();if(v){await each(p=>{p.tasks=[...(p.tasks||[]),{id:Date.now()+Math.random(),text:v,done:false,due:'',created:Date.now()}];});toast('Задача добавлена каждому',2500);}}},
+{t:allPinned?'Открепить выбранных':'Закрепить выбранных',f:()=>each(p=>{p.pinned=!allPinned;})},'-',
+{t:'Удалить выбранных…',danger:true,f:async()=>{if(confirm('Удалить выбранных ('+ids.length+') и все их связи?')){for(const id of ids)await deletePerson(id);msel.clear();sel=null;draw();}}}];}
+function openCtx(ox,oy,cx,cy){if(isLocked())return;cmClose();const p=hit(ox,oy),[wx,wy]=toWorld(ox,oy);let items;
+if(p){if(msel.size>1&&msel.has(p.id)){sel=p.id;draw();items=groupItems();}else{msel.clear();sel=p.id;draw();items=cardItems(p);}}else items=emptyItems(wx,wy);cmShow(cx,cy,items);}
+cv.addEventListener('contextmenu',e=>{e.preventDefault();if(Date.now()-cmAt<900&&cmOpen())return;openCtx(e.offsetX,e.offsetY,e.clientX,e.clientY);});
+cm.addEventListener('contextmenu',e=>e.preventDefault());
+let lpT=null,lpS=null;cv.addEventListener('pointerdown',e=>{clearTimeout(lpT);if(e.pointerType==='mouse'||e.button===2)return;lpS={x:e.offsetX,y:e.offsetY};const cx=e.clientX,cy=e.clientY;
+lpT=setTimeout(()=>{if(ptrs.size!==1||!lpS)return;drag=null;band=null;openCtx(lpS.x,lpS.y,cx,cy);},550);});
+cv.addEventListener('pointermove',e=>{if(lpT&&lpS&&Math.hypot(e.offsetX-lpS.x,e.offsetY-lpS.y)>8){clearTimeout(lpT);lpT=null;}});
+['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>{clearTimeout(lpT);lpT=null;}));
+document.addEventListener('pointerdown',e=>{if(cmOpen()&&!cm.contains(e.target))cmClose();},true);
+cv.addEventListener('wheel',()=>{if(cmOpen())cmClose();},{passive:true});window.addEventListener('resize',cmClose);window.addEventListener('blur',cmClose);
+window.addEventListener('keydown',e=>{if(!cmOpen())return;if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();cmClose();return;}
+const L=[...cm.children].filter(c=>c.classList.contains('cmi')&&!c.classList.contains('cmx')),i=L.indexOf(document.activeElement);
+if(e.key==='ArrowDown'){e.preventDefault();(L[i+1]||L[0]).focus();}else if(e.key==='ArrowUp'){e.preventDefault();(L[i-1]||L[L.length-1]).focus();}else if(e.key==='Enter'&&i>=0){e.preventDefault();L[i].click();}},true);
 })();
 </script>
 </body></html>
