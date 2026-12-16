@@ -15,7 +15,7 @@ button{font-family:'Segoe UI','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sa
 #bar input{padding:5px;border-radius:5px;border:0;width:170px}
 #barL{display:flex;gap:6px;align-items:center}#barR{display:flex;gap:6px;align-items:center;margin-left:auto}#bar #q{flex:0 1 170px;width:170px;min-width:80px}#barL,#barR{flex-shrink:0}#barL{flex-shrink:1;min-width:0}
 #bar{flex-wrap:nowrap}
-#st{font-size:13px;opacity:.85;margin-left:6px;white-space:nowrap;display:inline-block;width:205px;text-align:right;font-variant-numeric:tabular-nums}@media(max-width:1350px){.stl{display:none}#st{width:125px}}
+#st{font-size:13px;opacity:.85;margin-left:6px;white-space:nowrap;display:inline-block;width:192px;text-align:left;font-variant-numeric:tabular-nums}@media(max-width:1350px){.stl{display:none}#st{width:112px}}
 #bk{font-size:12.5px;white-space:nowrap;margin-right:2px;display:inline-block;min-width:128px;text-align:right}
 #zoomBox{position:fixed;right:10px;bottom:10px;display:flex;flex-direction:column;gap:4px;z-index:6}#zoomBox button{width:34px;height:34px;padding:0;border:0;border-radius:8px;background:#2f3e46d9;color:#fff;font-size:18px;cursor:pointer;box-shadow:0 1px 5px #0004}#zoomBox button:hover{background:#52796f}body.mini #zoomBox{bottom:152px}
 #cv{display:block;width:100vw;height:calc(100vh - 44px);touch-action:none;cursor:grab}
@@ -267,7 +267,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='2.5.1',APP_DATE='16.12.2026';
+const APP_VERSION='2.5.2',APP_DATE='16.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
