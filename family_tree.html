@@ -91,7 +91,7 @@ body.dark #mini{background:#262c31cc}
 @media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important}body{background:#fff!important;overflow:visible}#printArea img{display:block;margin:0 auto;object-fit:contain}}
 @media(max-width:700px){#bar{gap:4px;padding:4px}#bar button{padding:6px 8px;font-size:13px}#barR{margin-left:0;width:100%;justify-content:flex-start}#bar #q{width:120px}
 #info{left:0;right:0;top:auto;bottom:0;width:auto;max-height:38vh;border-radius:12px 12px 0 0}#act{bottom:calc(38vh + 8px);left:6px}#mini{display:none!important}#setMenu{left:auto;right:0}.row{grid-template-columns:1fr}}
-</style></head><body>
+.xev{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0}.xev input,.xev select{padding:4px;border:1px solid #bbb;border-radius:4px;min-width:0}.xev input:nth-child(2){width:110px}.xev input:nth-child(3){width:120px}.xev input:nth-child(4){flex:1;min-width:120px}.xev button{border:0;background:none;color:#b23a48;cursor:pointer}body.dark .xev input,body.dark .xev select{background:#1b1f23;color:#e6e6e6;border-color:#555}</style></head><body>
 <div id="bar">
 <button id="bSave" title="Записать резервную копию (данные, фото и документы) в папку с программой. Shift — выбрать другую папку"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 3h13l3 3v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM7 4v5h9V4H7zm5 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> Записать</button>
 <button id="bAdd" title="Создать новую карточку человека">+ Человек</button>
@@ -102,11 +102,11 @@ body.dark #mini{background:#262c31cc}
 <input id="q" title="Введите часть имени и нажмите Enter" placeholder="Поиск по имени…">
 <button id="bZi" title="Приблизить">＋</button><button id="bZo" title="Отдалить">－</button>
 <button id="bFit" title="Уместить всё древо на экране">Показать всё</button>
-<span id="setWrap"><button id="bSet" title="Раскладка, тема, печать, статистика, импорт и экспорт">⚙︎ Настройки ▾</button><div id="setMenu"><button id="bLay" title="Расставить карточки по поколениям автоматически"><span class="mi">⊞︎</span><span>Авто-раскладка</span></button><button id="bTheme" title="Светлая / тёмная тема"><span class="mi">◐︎</span><span>Тема</span></button><button id="bLines" title="Линии связей: плавные изгибы / прямые углы"><span class="mi">∿︎</span><span>Линии</span></button><button id="bMini" title="Показать или скрыть мини-карту в углу экрана"><span class="mi">▭︎</span><span>Мини-карта: выкл</span></button><div class="msep"></div><button id="bAuto" title="Сама записывать копию в папку через минуту после изменений"><span class="mi">↻︎</span><span>Автозапись копий: вкл</span></button><button id="bRestore" title="Загрузить древо из последней копии в папке"><span class="mi">⟲︎</span><span>Восстановить из копии</span></button><div class="msep"></div><button id="bPrint" title="Печать всего древа на одном листе A4"><span class="mi">⎙︎</span><span>Печать</span></button><button id="bPdf" title="Сохранить всё древо в PDF-файл"><span class="mi">▤︎</span><span>PDF</span></button><div class="msep"></div><button id="bStats" title="Сводка по древу: поколения, сроки жизни, полнота данных"><span class="mi">≡︎</span><span>Статистика</span></button><button id="bRel" title="Определить родство между двумя людьми"><span class="mi">⇄︎</span><span>Кем приходится…</span></button><button id="bDup" title="Найти похожие карточки и при необходимости объединить"><span class="mi">⧉︎</span><span>Поиск дубликатов</span></button><div class="msep"></div><button id="bExp" title="Скачать полную копию древа (с фото и документами) в JSON-файл"><span class="mi">↗︎</span><span>Экспорт</span></button><button id="bImp" title="Загрузить древо из файла JSON или GEDCOM"><span class="mi">↙︎</span><span>Импорт</span></button><button id="bGedExp" title="Сохранить в стандартном формате .ged для других программ"><span class="mi">↗︎</span><span>Экспорт GEDCOM</span></button><button id="bGedImp" title="Загрузить людей из файла .ged"><span class="mi">↙︎</span><span>Импорт GEDCOM</span></button><div class="msep"></div><button id="bAbout" title="Версия и информация о программе"><span class="mi">ⓘ︎</span><span>О программе</span></button></div></span>
+<span id="setWrap"><button id="bSet" title="Раскладка, тема, печать, статистика, импорт и экспорт">⚙︎ Настройки ▾</button><div id="setMenu"><button id="bLay" title="Расставить карточки по поколениям автоматически"><span class="mi">⊞︎</span><span>Авто-раскладка</span></button><button id="bTheme" title="Светлая / тёмная тема"><span class="mi">◐︎</span><span>Тема</span></button><button id="bLines" title="Линии связей: плавные изгибы / прямые углы"><span class="mi">∿︎</span><span>Линии</span></button><button id="bMini" title="Показать или скрыть мини-карту в углу экрана"><span class="mi">▭︎</span><span>Мини-карта: выкл</span></button><div class="msep"></div><button id="bAuto" title="Сама записывать копию в папку через минуту после изменений"><span class="mi">↻︎</span><span>Автозапись копий: вкл</span></button><button id="bRestore" title="Загрузить древо из последней копии в папке"><span class="mi">⟲︎</span><span>Восстановить из копии</span></button><div class="msep"></div><button id="bPrint" title="Печать всего древа на одном листе A4"><span class="mi">⎙︎</span><span>Печать</span></button><button id="bPdf" title="Сохранить всё древо в PDF-файл"><span class="mi">▤︎</span><span>PDF</span></button><div class="msep"></div><button id="bStats" title="Сводка по древу: поколения, сроки жизни, полнота данных"><span class="mi">≡︎</span><span>Статистика</span></button><button id="bRel" title="Определить родство между двумя людьми"><span class="mi">⇄︎</span><span>Кем приходится…</span></button><button id="bDup" title="Найти похожие карточки и при необходимости объединить"><span class="mi">⧉︎</span><span>Поиск дубликатов</span></button><button id="bCheck" title="Найти нестыковки: даты, возраст родителей, союзы, циклы"><span class="mi">✔︎</span><span>Проверка данных</span></button><button id="bPlaces" title="Все места рождения, смерти и событий с переходом на карту"><span class="mi">⌖︎</span><span>Места</span></button><button id="bTags" title="Показать только людей с выбранной меткой"><span class="mi">⚑︎</span><span>Метки и фильтр…</span></button><button id="bFan" title="Круговая схема предков выбранного человека, сохранение в PNG"><span class="mi">◔︎</span><span>Веер предков</span></button><button id="bFields" title="Добавить свои поля в карточку: профессия, религия и т. д."><span class="mi">☰︎</span><span>Свои поля…</span></button><button id="bTrees" title="Отдельные древа: своя семья, семья супруга и т. д."><span class="mi">❖︎</span><span>Несколько древ…</span></button><div class="msep"></div><button id="bExp" title="Скачать полную копию древа (с фото и документами) в JSON-файл"><span class="mi">↗︎</span><span>Экспорт</span></button><button id="bImp" title="Загрузить древо из файла JSON или GEDCOM"><span class="mi">↙︎</span><span>Импорт</span></button><button id="bGedExp" title="Сохранить в стандартном формате .ged для других программ"><span class="mi">↗︎</span><span>Экспорт GEDCOM</span></button><button id="bGedImp" title="Загрузить людей из файла .ged"><span class="mi">↙︎</span><span>Импорт GEDCOM</span></button><button id="bIcs" title="Дни рождения, годовщины и дни памяти для Google Календаря и телефона"><span class="mi">▦︎</span><span>Календарь (.ics)</span></button><button id="bEnc" title="Зашифрованная копия (AES-256), открывается только с паролем"><span class="mi">⚷︎</span><span>Экспорт с паролем</span></button><button id="bView" title="Один HTML-файл с древом без редактирования — для родственников"><span class="mi">◫︎</span><span>Версия для чтения</span></button><button id="bBook" title="PDF-книга: страница на каждого человека с фото и биографией"><span class="mi">❏︎</span><span>Семейная книга (PDF)</span></button><div class="msep"></div><button id="bAbout" title="Версия и информация о программе"><span class="mi">ⓘ︎</span><span>О программе</span></button></div></span>
 <span id="st"></span></div>
 <input type="file" id="fImp" accept=".json,.ged,.gedcom" hidden>
 </div>
-<div id="hlbar"><span id="hlTxt"></span><button id="hlX" title="Снять подсветку">✕</button></div>
+<div id="hlbar"><span id="hlTxt"></span><button id="hlOnly" title="Скрыть всех, кого нет в выбранной ветке">Только ветка</button><button id="hlX" title="Снять подсветку">✕</button></div>
 <canvas id="cv"></canvas>
 <div id="act"></div><div id="info"></div><div id="toast"></div><div id="tip"></div><div id="printArea"></div>
 
@@ -126,6 +126,9 @@ body.dark #mini{background:#262c31cc}
 <div class="row" id="rDS" style="display:none"><label>Источник (смерть)</label><input name="deathSrc" placeholder="свидетельство, архив…"></div>
 <div class="row"><label>Прочие источники</label><input name="sources" placeholder="книги, документы, ссылки"></div>
 <div class="row"><label>Заметки</label><textarea name="notes" rows="5"></textarea></div>
+<div class="row"><label>Метки</label><input id="xTags" placeholder="через запятую: по маме, ветеран"></div>
+<div id="xCustom"></div>
+<div style="margin-top:8px"><b>События жизни:</b> <button type="button" id="xEvAdd" style="padding:2px 8px;cursor:pointer">+ событие</button></div><div id="xEvList"></div>
 </div><div>
 <div id="ph">нет фото</div>
 <button type="button" id="pPick" title="Загрузить фотографию человека">Выбрать фото…</button>
@@ -177,6 +180,12 @@ body.dark #mini{background:#262c31cc}
 <div class="row"><label>Задать связь</label><select id="mKind"></select></div>
 <div id="mErr" style="color:#d33;font-size:13px;min-height:1em"></div>
 <div class="ft"><button value="cancel">Отмена</button><button value="ok" id="mOk">Применить</button></div></form></dialog>
+<dialog id="ckdlg"><form method="dialog" style="width:min(700px,92vw)"><b style="font-size:17px">Проверка данных</b><div id="ckSum" style="margin:6px 0;font-size:14px"></div><div id="ckList" style="max-height:60vh;overflow:auto"></div><div class="ft"><button value="cancel">Закрыть</button></div></form></dialog>
+<dialog id="pldlg"><form method="dialog" style="width:min(640px,92vw)"><b style="font-size:17px">Места</b><div style="opacity:.7;font-size:13px;margin:4px 0">Ссылка откроет место на карте OpenStreetMap (нужен интернет).</div><div id="plList" style="max-height:60vh;overflow:auto"></div><div class="ft"><button value="cancel">Закрыть</button></div></form></dialog>
+<dialog id="tgdlg"><form method="dialog"><b>Метки и фильтр</b><div class="row"><label>Метка</label><select id="tgSel"></select></div><div id="tgMsg" style="font-size:13px;opacity:.8"></div><div class="ft"><button value="cancel">Закрыть</button><button value="ok" id="tgOk">Показать</button></div></form></dialog>
+<dialog id="cfdlg"><form method="dialog" style="width:min(460px,90vw)"><b>Свои поля карточки</b><div style="opacity:.7;font-size:13px;margin:4px 0">Поля появятся в карточке человека и в панели справа.</div><div id="cfList"></div><div class="row" style="grid-template-columns:1fr auto"><input id="cfName" placeholder="Например: Профессия"><button type="button" id="cfAdd">Добавить</button></div><div class="ft"><button value="cancel">Закрыть</button></div></form></dialog>
+<dialog id="fndlg"><form method="dialog" style="width:min(1040px,96vw)"><b style="font-size:17px">Веер предков</b><div class="row" style="grid-template-columns:100px 1fr"><label>Человек</label><select id="fnWho"></select></div><canvas id="fnCv" width="1000" height="540" style="width:100%;max-width:1000px;background:#fff;border-radius:8px;margin-top:6px"></canvas><div class="ft"><button type="button" id="fnSave">Сохранить PNG</button><button value="cancel">Закрыть</button></div></form></dialog>
+<dialog id="trdlg"><form method="dialog" style="width:min(520px,92vw)"><b style="font-size:17px">Несколько древ</b><div style="opacity:.7;font-size:13px;margin:4px 0">У каждого древа свои данные и своя папка для копий.</div><div id="trList"></div><div style="margin-top:8px"><button type="button" id="trNew">+ Новое древо</button></div><div class="ft"><button value="cancel">Закрыть</button></div></form></dialog>
 <dialog id="rdlg"><form method="dialog" style="width:min(520px,88vw)"><b>Кем приходится</b>
 <div class="row"><label>Человек А</label><select id="rA"></select></div>
 <div class="row"><label>Человек Б</label><select id="rB"></select></div>
@@ -197,10 +206,10 @@ let msel=new Set(),hl=null,rev=0,lastWrite=0,lastSnapRev=-1;
 function pushUndo(){if(window.UNDO)UNDO.push();}
 function undoBurst(){if(Date.now()-lastWrite>600)pushUndo();}
 function wrote(){rev++;lastWrite=Date.now();if(window.autoSaveSchedule)autoSaveSchedule();}
-function hlA(a,b,o){if(o||!hl)return 1;return(hl.set.has(a)&&(b==null||hl.set.has(b)))?1:.15;}
+function hlA(a,b,o){if(o||!hl)return 1;return(hl.set.has(a)&&(b==null||hl.set.has(b)))?1:hlDim();}
 const cv=$('#cv');let ctx=cv.getContext('2d');let curved=localStorage.getItem('lines')!=='elbow';
 
-function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('familytree',2);
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(localStorage.getItem('curDb')||'familytree',2);
 r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('persons'))d.createObjectStore('persons',{keyPath:'id',autoIncrement:true});if(!d.objectStoreNames.contains('rels'))d.createObjectStore('rels',{keyPath:'id',autoIncrement:true});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta');};
 r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
 function tx(store,mode,fn){return new Promise((res,rej)=>{const t=db.transaction(store,mode);const s=t.objectStore(store);const out=fn(s);
@@ -255,7 +264,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='2.1.0',APP_DATE='16.12.2026';
+const APP_VERSION='2.2.0',APP_DATE='16.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -339,7 +348,7 @@ for(const r of rels){if(r.kind!=='spouse')continue;const a=P.get(r.a),b=P.get(r.
 const[l,rr]=a.x<b.x?[a,b]:[b,a];const x1=l.x+CW,y1=l.y+CH/2,x2=rr.x,y2=rr.y+CH/2,dx=Math.max(30,Math.abs(x2-x1)/2);const st=r.status||'married';ctx.strokeStyle=st==='divorced'?T.div:T.sp;ctx.lineWidth=2;ctx.setLineDash(st==='divorced'?[8,6]:[]);
 for(const d of(st==='partner'?[0]:[-2.5,2.5])){ctx.beginPath();ctx.moveTo(x1,y1+d);if(curved&&y1!==y2)ctx.bezierCurveTo(x1+dx,y1+d,x2-dx,y2+d,x2,y2+d);else ctx.lineTo(x2,y2+d);ctx.stroke();}ctx.setLineDash([]);ctx.globalAlpha=1;}
 ctx.strokeStyle=T.line;ctx.lineWidth=2;ctx.lineJoin='round';ctx.lineCap='round';
-for(const c of P.values()){if(c.x==null||(o&&o.only&&!o.only.has(c.id)))continue;let ps=parentsOf(c.id).map(i=>P.get(i)).filter(p=>p&&p.x!=null&&!(o&&o.only&&!o.only.has(p.id)));const used=new Set();ctx.globalAlpha=(o||!hl)?1:(hl.set.has(c.id)&&ps.every(a=>hl.set.has(a.id))?1:.15);
+for(const c of P.values()){if(c.x==null||(o&&o.only&&!o.only.has(c.id)))continue;let ps=parentsOf(c.id).map(i=>P.get(i)).filter(p=>p&&p.x!=null&&!(o&&o.only&&!o.only.has(p.id)));const used=new Set();ctx.globalAlpha=(o||!hl)?1:(hl.set.has(c.id)&&ps.every(a=>hl.set.has(a.id))?1:hlDim());
 const link=(sx,sy)=>{const tx=c.x+CW/2,ty=c.y,m=(sy+ty)/2;ctx.beginPath();ctx.moveTo(sx,sy);if(curved)ctx.bezierCurveTo(sx,m,tx,m,tx,ty);else{ctx.lineTo(sx,m);ctx.lineTo(tx,m);ctx.lineTo(tx,ty);}ctx.stroke();};
 outer:for(const a of ps)for(const b of ps){if(a.id<b.id&&spousesOf(a.id).includes(b.id)&&a.y===b.y){link((a.x+b.x)/2+CW/2,a.y+CH/2);used.add(a.id);used.add(b.id);break outer;}}
 for(const a of ps)if(!used.has(a.id))link(a.x+CW/2,a.y+CH);ctx.globalAlpha=1;}
@@ -354,7 +363,7 @@ const maxW=p.x+CW-6-tx,dt=[fmtDate(p.birth),fmtDate(p.death)].filter(Boolean).jo
 const fit=fitName(fullName(p),maxW,CH-16-(dt?18:0));ctx.font=`bold ${fit.fs}px Segoe UI,Arial`;fit.lines.forEach((l,i)=>ctx.fillText(l,tx,p.y+8+i*fit.lh));
 if(dt){let fs=12;ctx.font=`${fs}px Segoe UI,Arial`;while(fs>8&&ctx.measureText(dt).width>maxW){fs--;ctx.font=`${fs}px Segoe UI,Arial`;}ctx.fillStyle=T.sub;ctx.fillText(dt,tx,p.y+CH-20);}
 ctx.restore();}ctx.globalAlpha=1;}
-if(!o)$('#st').textContent=`Людей: ${P.size} | Связей: ${rels.length} | ${Math.round(view.s*100)}%`;
+if(!o)$('#st').textContent=`${window.treeName?treeName+' | ':''}Людей: ${P.size} | Связей: ${rels.length} | ${Math.round(view.s*100)}%`;
 if(!o){updateAct();if(window.drawMini)drawMini();}}
 
 function toWorld(x,y){return[(x-view.x)/view.s,(y-view.y)/view.s];}
@@ -457,7 +466,7 @@ if(!p){el.style.display='none';el.dataset.key='';return;}
 const names=ids=>[...new Set(ids)].map(i=>people.get(i)).filter(Boolean);
 const par=names(parentsOf(p.id)),sp=names(spousesOf(p.id)),ch=names(rels.filter(r=>r.kind==='parent'&&r.a===p.id).map(r=>r.b));
 const sib=names(par.flatMap(a=>rels.filter(r=>r.kind==='parent'&&r.a===a.id).map(r=>r.b)).filter(i=>i!==p.id));
-const key=[p.id,fullName(p),rels.filter(r=>r.kind==='spouse'&&(r.a===p.id||r.b===p.id)).map(r=>(r.status||'')+(r.start||'')+(r.end||'')).join(','),p.gender,p.birth,p.death,p.place,p.deathPlace,p.burial,p.notes,(p.photo||'').length,(p.gallery||[]).length,p.birthSrc,p.deathSrc,p.sources,rels.filter(r=>r.kind==='spouse'&&(r.a===p.id||r.b===p.id)).map(r=>r.src||'').join(),...[par,sp,ch,sib].map(l=>l.map(x=>x.id+fullName(x)).join(','))].join('|');
+const key=[p.id,fullName(p),rels.filter(r=>r.kind==='spouse'&&(r.a===p.id||r.b===p.id)).map(r=>(r.status||'')+(r.start||'')+(r.end||'')).join(','),p.gender,p.birth,p.death,p.place,p.deathPlace,p.burial,p.notes,(p.photo||'').length,(p.gallery||[]).length,p.birthSrc,p.deathSrc,p.sources,JSON.stringify(p.events||[])+(p.tags||[]).join()+JSON.stringify(p.custom||{})+(p.gallery||[]).map(g=>g.cap||'').join(),rels.filter(r=>r.kind==='spouse'&&(r.a===p.id||r.b===p.id)).map(r=>r.src||'').join(),...[par,sp,ch,sib].map(l=>l.map(x=>x.id+fullName(x)).join(','))].join('|');
 el.style.display='block';if(el.dataset.key===key)return;el.dataset.key=key;el.innerHTML='';
 const add=(tag,txt,cls)=>{const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;el.appendChild(n);return n;};
 const x=add('button','✕','x');x.title='Закрыть панель';x.onclick=()=>{sel=null;draw();};
@@ -900,5 +909,254 @@ else{msg.style.color='#2a7';msg.textContent='Установлена послед
 catch(e){msg.style.color='#d33';msg.textContent='Не удалось проверить (нет интернета или на сайте нет файла version.json).';}
 btn.disabled=false;}
 $('#aUpd').onclick=checkUpdate;
+</script>
+<script>
+
+/* ===== v2.2: события, метки, свои поля ===== */
+const EV_TYPES=['Учёба','Служба','Работа','Переезд','Награда','Крещение','Болезнь / ранение','Другое'];
+const cfList=()=>{try{return JSON.parse(localStorage.getItem('customFields')||'[]');}catch(e){return[];}};
+const dparts=s=>{const m=/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(s||'');return m?[+m[1],m[2]?+m[2]:0,m[3]?+m[3]:0]:null;};
+function cmpDate(a,b){const x=dparts(a),y=dparts(b);if(!x||!y)return 0;for(let i=0;i<3;i++){if(!x[i]||!y[i])return 0;if(x[i]!==y[i])return x[i]<y[i]?-1:1;}return 0;}
+let _ev=[];
+function renderEv(){const list=$('#xEvList');list.innerHTML='';_ev.forEach((e,i)=>{const row=document.createElement('div');row.className='xev';
+const sel_=document.createElement('select');for(const t of EV_TYPES){const o=document.createElement('option');o.textContent=t;sel_.appendChild(o);}sel_.value=EV_TYPES.includes(e.type)?e.type:'Другое';e.type=sel_.value;sel_.onchange=()=>e.type=sel_.value;
+const mk=(ph,key,fmt)=>{const inp=document.createElement('input');inp.placeholder=ph;inp.value=fmt?fmtDate(e[key]):(e[key]||'');inp.oninput=()=>{if(fmt){const p=parseDate(inp.value);inp.style.borderColor=p===null?'#d33':'';e[key]=p===null?inp.value:p;}else e[key]=inp.value;};return inp;};
+const del=document.createElement('button');del.type='button';del.textContent='✕';del.title='Удалить событие';del.onclick=()=>{_ev.splice(i,1);renderEv();};
+row.append(sel_,mk('дата','date',true),mk('место','place'),mk('описание','text'),del);list.appendChild(row);});}
+function xBind(data){$('#xTags').value=(data.tags||[]).join(', ');const box=$('#xCustom');box.innerHTML='';
+for(const f of cfList()){const row=document.createElement('div');row.className='row';const l=document.createElement('label');l.textContent=f;const i=document.createElement('input');i.dataset.cf=f;i.value=(data.custom||{})[f]||'';row.append(l,i);box.appendChild(row);}
+_ev=(data.events||[]).map(e=>({...e}));renderEv();}
+function xCollect(){const tags=$('#xTags').value.split(',').map(s=>s.trim()).filter(Boolean),custom={};document.querySelectorAll('#xCustom input').forEach(i=>{if(i.value.trim())custom[i.dataset.cf]=i.value.trim();});
+return{tags:[...new Set(tags)],custom,events:_ev.filter(e=>e.date||e.place||e.text)};}
+$('#xEvAdd').onclick=()=>{_ev.push({type:'Работа',date:'',place:'',text:''});renderEv();};
+const _oe=openEditor;openEditor=function(data,pid){xBind(data);return _oe(data,pid).then(o=>o?Object.assign(o,xCollect()):o);};
+const _ie=infoExtra;infoExtra=function(el,p,add){_ie(el,p,add);
+const imgsIt=(p.gallery||[]).filter(g=>(g.mime||'').startsWith('image/'));[...el.querySelectorAll('.gal img')].forEach((im,i)=>{if(imgsIt[i]&&imgsIt[i].cap)im.title=imgsIt[i].cap;});
+if((p.tags||[]).length){add('div','Метки','k');add('div',p.tags.join(', '));}
+for(const f of cfList())if((p.custom||{})[f]){add('div',f,'k');add('div',p.custom[f]);}
+const ev=(p.events||[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+if(ev.length){add('div','События жизни','k');const ul=document.createElement('ul');for(const e of ev){const li=document.createElement('li');li.style.cursor='default';li.style.color='inherit';li.textContent=[fmtDate(e.date),e.type,e.place,e.text].filter(Boolean).join(' · ');ul.appendChild(li);}el.appendChild(ul);}};
+const _mp=mergePeople;mergePeople=async function(a,b){const k=people.get(a),d=people.get(b);if(k&&d){k.events=[...(k.events||[]),...(d.events||[])];k.tags=[...new Set([...(k.tags||[]),...(d.tags||[])])];k.custom={...(d.custom||{}),...(k.custom||{})};}return _mp(a,b);};
+galleryBind=function(data,api){_gal=(data.gallery||[]).map(x=>({...x}));const list=$('#galList'),msg=$('#galMsg');msg.textContent='';
+const render=()=>{list.innerHTML='';_gal.forEach((it,i)=>{const row=document.createElement('div');row.className='g';const isImg=(it.mime||'').startsWith('image/');let th;
+if(isImg){th=document.createElement('img');th.src=it.data;}else{th=document.createElement('div');th.className='doc';th.textContent=((it.name.split('.').pop())||'файл').slice(0,4).toUpperCase();}
+const nm=document.createElement('span');nm.className='nm';nm.textContent=(it.cap?it.cap+' — ':'')+it.name;nm.title=(it.cap?it.cap+'\n':'')+it.name;row.append(th,nm);
+const btn=(t,tt,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.title=tt;b.onclick=fn;row.appendChild(b);};
+btn('✎','Подпись: кто на снимке, год, где',()=>{const v=prompt('Подпись к файлу (кто, когда, где):',it.cap||'');if(v!==null){it.cap=v.trim();render();}});
+if(isImg)btn('★','Сделать главным фото карточки',async()=>{api.setPhoto(await shrinkData(it.data,600));msg.style.color='#2a7';msg.textContent='Главное фото заменено';});
+btn('↗','Открыть',()=>openItem(it));btn('↓','Скачать',()=>downloadItem(it));btn('✕','Убрать из карточки',()=>{_gal.splice(i,1);render();});list.appendChild(row);});};
+render();$('#galAdd').onclick=()=>$('#galFile').click();
+$('#galFile').onchange=async e=>{msg.style.color='#d33';msg.textContent='';
+for(const f of e.target.files){if(f.size>8*1048576){msg.textContent='«'+f.name+'» больше 8 МБ — пропущен';continue;}
+try{let data,mime=f.type||'application/octet-stream';if(mime.startsWith('image/')&&mime!=='image/svg+xml'&&mime!=='image/gif'){data=await resizeImage(f,1400);mime='image/jpeg';}else data=await readDataUrl(f);_gal.push({name:f.name,mime,size:f.size,data,cap:''});}
+catch(err){msg.textContent='Не удалось прочитать «'+f.name+'»';}}
+e.target.value='';render();};};
+
+/* ===== Метки и фильтр, подсветка «только ветка» ===== */
+var hlHide=false;function hlDim(){return hlHide?0:.15;}
+const _sh=setHl;setHl=function(m,r){hlHide=false;$('#hlOnly').textContent='Только ветка';_sh(m,r);};
+clearHl=function(){hl=null;hlHide=false;$('#hlOnly').textContent='Только ветка';$('#hlbar').style.display='none';draw();};$('#hlX').onclick=()=>clearHl();
+$('#hlOnly').onclick=()=>{hlHide=!hlHide;$('#hlOnly').textContent=hlHide?'Показать всех':'Только ветка';draw();};
+function setHlSet(label,set){hl={mode:'tag',root:label,set};hlHide=false;$('#hlOnly').textContent='Только ветка';$('#hlTxt').textContent=label+' ('+set.size+' чел.)';$('#hlbar').style.display='block';draw();}
+$('#bTags').onclick=()=>{const cnt=new Map();for(const p of people.values())for(const t of p.tags||[])cnt.set(t,(cnt.get(t)||0)+1);const s=$('#tgSel');s.innerHTML='';
+for(const[t,n]of[...cnt].sort((a,b)=>a[0].localeCompare(b[0],'ru'))){const o=document.createElement('option');o.value=t;o.textContent=t+' ('+n+')';s.appendChild(o);}
+$('#tgMsg').textContent=cnt.size?'':'Меток пока нет: впишите их в карточке человека (поле «Метки», через запятую).';$('#tgOk').disabled=!cnt.size;
+const d=$('#tgdlg');d.returnValue='';d.onclose=()=>{if(d.returnValue!=='ok'||!s.value)return;const t=s.value;setHlSet('Метка «'+t+'»',new Set([...people.values()].filter(p=>(p.tags||[]).includes(t)).map(p=>p.id)));};d.showModal();};
+
+/* ===== Проверка данных ===== */
+function checkData(){const out=[],today=new Date().toISOString().slice(0,10),nm=id=>'«'+fullName(people.get(id))+'»',add=(id,sev,t)=>out.push({id,sev,t});
+for(const p of people.values()){
+if(p.birth&&p.death&&cmpDate(p.death,p.birth)<0)add(p.id,'err',nm(p.id)+': дата смерти раньше даты рождения');
+const ag=(p.birth&&p.death)?ageYears(p.birth,p.death):null;if(ag&&ag.n>115)add(p.id,'warn',nm(p.id)+': прожил(а) '+ag.n+' лет — проверьте даты');
+if(p.birth&&cmpDate(today,p.birth)<0)add(p.id,'err',nm(p.id)+': дата рождения в будущем');
+if(p.death&&cmpDate(today,p.death)<0)add(p.id,'err',nm(p.id)+': дата смерти в будущем');
+if(parentsOf(p.id).length>2)add(p.id,'info',nm(p.id)+': указано родителей: '+parentsOf(p.id).length);
+for(const e of p.events||[]){if(e.date&&p.birth&&cmpDate(e.date,p.birth)<0)add(p.id,'err',nm(p.id)+': событие «'+e.type+'» раньше рождения');
+if(e.date&&p.death&&cmpDate(p.death,e.date)<0&&e.type!=='Другое')add(p.id,'warn',nm(p.id)+': событие «'+e.type+'» после смерти');}
+const seen=new Set(),st=[...parentsOf(p.id)];let bad=false;while(st.length){const x=st.pop();if(x===p.id){bad=true;break;}if(seen.has(x))continue;seen.add(x);st.push(...parentsOf(x));}
+if(bad)add(p.id,'err',nm(p.id)+': человек оказался собственным предком (цикл в связях)');}
+for(const r of rels){
+if(r.kind==='parent'){const a=people.get(r.a),c=people.get(r.b);if(!a||!c)continue;const ya=dparts(a.birth),yc=dparts(c.birth);
+if(a.birth&&c.birth&&ya&&yc){if(cmpDate(c.birth,a.birth)<0)add(c.id,'err',nm(c.id)+' родился раньше своего родителя '+nm(a.id));
+else if(yc[0]-ya[0]<14)add(c.id,'warn',nm(c.id)+': родителю '+nm(a.id)+' на момент рождения ~'+(yc[0]-ya[0])+' лет');
+else if(a.gender==='Ж'&&yc[0]-ya[0]>55)add(c.id,'warn',nm(c.id)+': матери '+nm(a.id)+' на момент рождения ~'+(yc[0]-ya[0])+' лет');}
+if(a.death&&c.birth){const yd=dparts(a.death);if(a.gender==='Ж'&&cmpDate(a.death,c.birth)<0)add(c.id,'err',nm(c.id)+' родился после смерти матери '+nm(a.id));
+else if(a.gender!=='Ж'&&yd&&yc&&yc[0]-yd[0]>1)add(c.id,'err',nm(c.id)+' родился более чем через год после смерти отца '+nm(a.id));}}
+if(r.kind==='spouse'){const a=people.get(r.a),b=people.get(r.b);if(!a||!b)continue;const t=nm(a.id)+' и '+nm(b.id);
+for(const x of[a,b]){if(r.start&&x.birth&&cmpDate(r.start,x.birth)<0)add(x.id,'err','Союз '+t+' начался раньше рождения '+nm(x.id));
+const ys=dparts(r.start),yb=dparts(x.birth);if(ys&&yb&&r.start&&x.birth&&ys[0]-yb[0]<14&&cmpDate(r.start,x.birth)>=0)add(x.id,'warn','Союз '+t+': '+nm(x.id)+' на момент начала ~'+(ys[0]-yb[0])+' лет');
+if(r.start&&x.death&&cmpDate(x.death,r.start)<0)add(x.id,'err','Союз '+t+' начался после смерти '+nm(x.id));}
+if(r.start&&r.end&&cmpDate(r.end,r.start)<0)add(a.id,'err','Союз '+t+': конец раньше начала');}}
+const w={err:0,warn:1,info:2};return out.sort((x,y)=>w[x.sev]-w[y.sev]);}
+$('#bCheck').onclick=()=>{const list=checkData(),box=$('#ckList');box.innerHTML='';const n={err:0,warn:0,info:0};list.forEach(i=>n[i.sev]++);
+$('#ckSum').textContent=list.length?`Найдено: ошибок ${n.err}, предупреждений ${n.warn}, заметок ${n.info}. Клик по строке покажет карточку.`:'Проблем не найдено: даты и связи выглядят согласованно.';
+for(const i of list){const d=document.createElement('div');d.className='dup';d.style.cursor='pointer';d.textContent=(i.sev==='err'?'⛔ ':i.sev==='warn'?'⚠ ':'ℹ ')+i.t;d.onclick=()=>{$('#ckdlg').close();centerOn(i.id);};box.appendChild(d);}$('#ckdlg').showModal();};
+
+/* ===== Места ===== */
+$('#bPlaces').onclick=()=>{const m=new Map();const add=(pl,p,k)=>{pl=(pl||'').trim();if(!pl)return;if(!m.has(pl))m.set(pl,[]);m.get(pl).push([p,k]);};
+for(const p of people.values()){add(p.place,p,'рожд.');add(p.deathPlace,p,'смерть');add(p.burial,p,'захор.');for(const e of p.events||[])add(e.place,p,e.type);}
+const box=$('#plList');box.innerHTML='';if(!m.size)box.textContent='Места пока не указаны.';
+for(const[pl,arr]of[...m].sort((a,b)=>b[1].length-a[1].length)){const d=document.createElement('div');d.className='dup';const t=document.createElement('b');t.textContent=pl+' — '+arr.length;d.appendChild(t);
+const s=document.createElement('div');s.style.cssText='font-size:13px;opacity:.8';s.textContent=arr.slice(0,6).map(([p,k])=>fullName(p)+' ('+k+')').join('; ')+(arr.length>6?' …':'');d.appendChild(s);
+const a=document.createElement('a');a.href='https://www.openstreetmap.org/search?query='+encodeURIComponent(pl);a.target='_blank';a.rel='noopener';a.textContent='Показать на карте';a.style.fontSize='13px';d.appendChild(a);box.appendChild(d);}
+$('#pldlg').showModal();};
+
+/* ===== Свои поля ===== */
+function renderCf(){const box=$('#cfList');box.innerHTML='';const l=cfList();if(!l.length)box.textContent='Своих полей пока нет.';
+l.forEach((f,i)=>{const d=document.createElement('div');d.className='g';d.style.cssText='display:flex;gap:8px;align-items:center;padding:3px 0';const s=document.createElement('span');s.textContent=f;s.style.flex='1';const b=document.createElement('button');b.type='button';b.textContent='✕';b.title='Убрать поле (значения в карточках сохранятся)';b.onclick=()=>{l.splice(i,1);localStorage.setItem('customFields',JSON.stringify(l));renderCf();};d.append(s,b);box.appendChild(d);});}
+$('#bFields').onclick=()=>{renderCf();$('#cfName').value='';$('#cfdlg').showModal();};
+$('#cfAdd').onclick=()=>{const v=$('#cfName').value.trim();if(!v)return;const l=cfList();if(!l.includes(v))l.push(v);localStorage.setItem('customFields',JSON.stringify(l));$('#cfName').value='';renderCf();};
+
+/* ===== Календарь .ics ===== */
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+function icsText(incl){const y0=new Date().getFullYear(),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//FamilyTree//RU//','CALSCALE:GREGORIAN','X-WR-CALNAME:Семейные даты'],stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';let n=0;
+const ev=(uid,date,sum,desc)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date||'');if(!m)return;const mo=+m[2],d=+m[3];let y=y0;if(mo===2&&d===29)y=y0+((4-y0%4)%4);
+L.push('BEGIN:VEVENT','UID:'+uid+'@family-tree','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+String(y).padStart(4,'0')+m[2]+m[3],'RRULE:FREQ=YEARLY','SUMMARY:'+icsEsc(sum),'DESCRIPTION:'+icsEsc(desc),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(sum),'TRIGGER:-PT15H','END:VALARM','END:VEVENT');n++;};
+for(const p of people.values()){if(p.birth&&(!p.death||incl))ev('b'+p.id,p.birth,(p.death?'День рождения (памяти): ':'День рождения: ')+fullName(p),'Родился(ась) '+fmtDate(p.birth)+(p.place?', '+p.place:''));
+if(p.death)ev('d'+p.id,p.death,'День памяти: '+fullName(p),'Умер(ла) '+fmtDate(p.death)+(p.deathPlace?', '+p.deathPlace:''));}
+for(const r of rels){if(r.kind!=='spouse'||(r.status||'married')!=='married'||r.end||!r.start)continue;const a=people.get(r.a),b=people.get(r.b);if(!a||!b||(!incl&&(a.death||b.death)))continue;
+ev('w'+r.id,r.start,'Годовщина свадьбы: '+fullName(a)+' и '+fullName(b),'Союз с '+fmtDate(r.start));}
+L.push('END:VCALENDAR');return{text:L.join('\r\n')+'\r\n',n};}
+$('#bIcs').onclick=()=>{const incl=confirm('Включить в календарь дни рождения и годовщины умерших («было бы…»)?\n\nOK — да, Отмена — только живые.');const r=icsText(incl);
+if(!r.n){toast('Нет событий с полной датой (день, месяц, год)',4000);return;}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.text],{type:'text/calendar;charset=utf-8'}));a.download='family-dates-'+new Date().toISOString().slice(0,10)+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+toast('Календарь сохранён: событий '+r.n+'. Откройте файл или импортируйте его в Google Календарь / календарь телефона (повторяется каждый год, напоминание за день в 9:00).',8000);};
+
+/* ===== Шифрованный экспорт ===== */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function deriveKey(pw,salt,iter){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
+async function encryptText(text,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await deriveKey(pw,salt,250000);
+const enc=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(text)));return JSON.stringify({app:'family-tree-enc',v:1,kdf:'PBKDF2-SHA256',iter:250000,salt:b64(salt),iv:b64(iv),data:b64(enc)});}
+async function decryptText(j,pw){const key=await deriveKey(pw,unb64(j.salt),j.iter||250000);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(j.iv)},key,unb64(j.data)));}
+$('#bEnc').onclick=async()=>{if(!window.crypto||!crypto.subtle){toast('Шифрование недоступно в этом режиме браузера (нужен https или открытие файла с диска в Chrome/Edge)',5000);return;}
+const pw=prompt('Придумайте пароль для файла.\nЗабытый пароль восстановить нельзя!');if(!pw)return;if(prompt('Повторите пароль:')!==pw){toast('Пароли не совпали',3000);return;}
+toast('Шифрую…',1500);const out=await encryptText(JSON.stringify(buildData()),pw),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out],{type:'application/json'}));a.download='family-tree-ЗАШИФРОВАНО-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+toast('Зашифрованная копия сохранена. Для загрузки используйте «Импорт» и введите пароль.',6000);};
+const _ijt=importJsonText;importJsonText=async function(text,label){try{const j=JSON.parse(text);if(j&&j.app==='family-tree-enc'){const pw=prompt('Файл зашифрован. Введите пароль:');if(!pw)return;try{text=await decryptText(j,pw);}catch(e){toast('Неверный пароль или файл повреждён',4000);return;}}}catch(e){}return _ijt(text,label);};
+
+/* ===== Веер предков ===== */
+function fanParents(pid){const ps=parentsOf(pid).map(i=>people.get(i)).filter(Boolean);let f=ps.find(p=>p.gender==='М'),m=ps.find(p=>p.gender==='Ж');const rest=ps.filter(p=>p!==f&&p!==m);if(!f)f=rest.shift();if(!m)m=rest.shift();return[f||null,m||null];}
+function fitTxt(g,t,w){if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…';}
+function drawFan(pid){const c=$('#fnCv'),g=c.getContext('2d'),W=c.width,H=c.height,cx=W/2,cy=H-16,r0=72,rw=82,N=5,fs=[15,13,11,10,9,8];
+g.setTransform(1,0,0,1,0,0);g.fillStyle='#fff';g.fillRect(0,0,W,H);g.textAlign='center';g.textBaseline='middle';
+const cell=(p,gen,idx)=>{const n=1<<gen,a0=Math.PI+idx*Math.PI/n,a1=Math.PI+(idx+1)*Math.PI/n,r1=gen===0?0:r0+(gen-1)*rw,r2=gen===0?r0:r0+gen*rw;
+g.beginPath();g.arc(cx,cy,r2,a0,a1);g.arc(cx,cy,r1,a1,a0,true);g.closePath();g.fillStyle=p?({'М':'#dbe9fb','Ж':'#fbe0ea'}[p.gender]||'#eee'):'#f6f6f6';g.fill();g.strokeStyle='#888';g.lineWidth=1;g.stroke();
+if(!p)return;const am=(a0+a1)/2,rm=(r1+r2)/2,l1=p.last||p.first||'',l2=p.last?[p.first,p.middle&&p.middle[0]+'.'].filter(Boolean).join(' '):'',dt=[p.birth&&p.birth.slice(0,4),p.death&&p.death.slice(0,4)].filter(Boolean).join('–');
+g.save();g.fillStyle='#111';g.font='bold '+fs[gen]+'px Segoe UI,Arial';
+if(gen===0){g.translate(cx,cy-r0*.45);const w=r0*1.7;g.fillText(fitTxt(g,l1,w),0,-fs[0]);g.font=fs[0]-1+'px Segoe UI,Arial';g.fillText(fitTxt(g,l2,w),0,0);g.fillText(dt,0,fs[0]);}
+else{g.translate(cx+rm*Math.cos(am),cy+rm*Math.sin(am));let rot=gen<=2?am+Math.PI/2:am;if(gen>2&&Math.cos(am)<0)rot+=Math.PI;if(gen<=2&&Math.sin(am)>0)rot+=Math.PI;g.rotate(rot);
+const w=gen<=2?Math.max(60,rm*(a1-a0)*.85):rw-8,f=fs[gen];g.fillText(fitTxt(g,l1,w),0,-f);g.font=f-1+'px Segoe UI,Arial';g.fillText(fitTxt(g,l2,w),0,0);if(gen<4)g.fillText(dt,0,f);}
+g.restore();};
+const walk=(id,gen,idx)=>{const p=id?people.get(id):null;cell(p,gen,idx);if(p&&gen<N){const[f,m]=fanParents(p.id);walk(f&&f.id,gen+1,idx*2);walk(m&&m.id,gen+1,idx*2+1);}};walk(pid,0,0);}
+$('#bFan').onclick=()=>{const ps=[...people.values()].sort((a,b)=>fullName(a).localeCompare(fullName(b),'ru'));if(!ps.length){toast('Древо пустое',2000);return;}const s=$('#fnWho');s.innerHTML='';
+for(const p of ps){const o=document.createElement('option');o.value=p.id;o.textContent=fullName(p);s.appendChild(o);}s.value=sel&&people.has(sel)?sel:ps[0].id;$('#fndlg').showModal();drawFan(+s.value);};
+$('#fnWho').onchange=()=>drawFan(+$('#fnWho').value);
+$('#fnSave').onclick=()=>{$('#fnCv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='fan-'+new Date().toISOString().slice(0,10)+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);});};
+
+/* ===== Несколько древ ===== */
+const trList=()=>{let l=null;try{l=JSON.parse(localStorage.getItem('trees')||'null');}catch(e){}if(!Array.isArray(l)||!l.length)l=[{db:'familytree',name:'Основное древо'}];return l;};
+const curDb=()=>localStorage.getItem('curDb')||'familytree';
+function renderTrees(){const box=$('#trList');box.innerHTML='';const l=trList();l.forEach((t,i)=>{const d=document.createElement('div');d.className='dup';const cur=t.db===curDb();
+const b=document.createElement('b');b.textContent=t.name+(cur?'  — открыто сейчас':'');d.appendChild(b);d.appendChild(document.createElement('br'));
+const btn=(txt,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=txt;x.onclick=fn;d.appendChild(x);};
+if(!cur)btn('Открыть',()=>{localStorage.setItem('trees',JSON.stringify(l));localStorage.setItem('curDb',t.db);location.reload();});
+btn('Переименовать',()=>{const v=prompt('Новое название:',t.name);if(v&&v.trim()){t.name=v.trim();localStorage.setItem('trees',JSON.stringify(l));renderTrees();}});
+if(!cur&&l.length>1)btn('Удалить',()=>{if(confirm('Удалить древо «'+t.name+'» вместе со всеми данными? Это нельзя отменить.')){try{indexedDB.deleteDatabase(t.db);}catch(e){}l.splice(i,1);localStorage.setItem('trees',JSON.stringify(l));renderTrees();}});
+box.appendChild(d);});}
+$('#bTrees').onclick=()=>{renderTrees();$('#trdlg').showModal();};
+$('#trNew').onclick=()=>{const v=prompt('Название нового древа (например, «Семья жены»):');if(!v||!v.trim())return;const l=trList();const t={db:'familytree_'+Date.now(),name:v.trim()};l.push(t);localStorage.setItem('trees',JSON.stringify(l));localStorage.setItem('curDb',t.db);alert('Откроется новое пустое древо.\nДля записи копий выберите для него отдельную папку (кнопка «Записать» с Shift).');location.reload();};
+var treeName=(()=>{const l=trList(),c=l.find(t=>t.db===curDb());return l.length>1&&c?c.name:'';})();
+if(treeName)document.title='Генеалогическое древо — '+treeName;
+
+/* ===== Семейная книга (PDF) ===== */
+const BK={W:1240,H:1754,M:110};
+const wrapG=(g,t,w)=>{const out=[];for(const para of String(t).split(/\n/)){let line='';for(const word of para.split(/\s+/).filter(Boolean)){let tt=line?line+' '+word:word;if(g.measureText(tt).width>w&&line){out.push(line);line=word;}else line=tt;}out.push(line);}return out;};
+const jpgBytes=c=>new Promise(r=>c.toBlob(async b=>r(new Uint8Array(await b.arrayBuffer())),'image/jpeg',.9));
+const loadImg=src=>new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src;});
+function pdfFromJpegs(pgs){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=b=>{const u=typeof b==='string'?enc.encode(b):b;parts.push(u);len+=u.length;};const n=pgs.length;
+push('%PDF-1.4\n');offs[1]=len;push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+offs[2]=len;push('2 0 obj\n<< /Type /Pages /Kids ['+pgs.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] /Count '+n+' >>\nendobj\n');
+pgs.forEach((p,i)=>{const po=3+i*3,co=po+1,io=po+2,cs='q 595 0 0 842 0 0 cm /Im0 Do Q';
+offs[po]=len;push(`${po} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 ${io} 0 R >> >> /Contents ${co} 0 R >>\nendobj\n`);
+offs[co]=len;push(`${co} 0 obj\n<< /Length ${cs.length} >>\nstream\n${cs}\nendstream\nendobj\n`);
+offs[io]=len;push(`${io} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpg.length} >>\nstream\n`);push(p.jpg);push('\nendstream\nendobj\n');});
+const tot=3+n*3,xr=len;let x='xref\n0 '+tot+'\n0000000000 65535 f \n';for(let i=1;i<tot;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+push(x+`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF`);return new Blob(parts,{type:'application/pdf'});}
+async function makeBook(progress){const{W,H,M}=BK,list=[...people.values()].sort((a,b)=>fullName(a).localeCompare(fullName(b),'ru')),n=list.length,rowsPerPage=90,cPages=Math.ceil(n/rowsPerPage),firstPerson=2+cPages;
+const pagesP=[],start=new Map();let c,g,y,pageNo,cur=null;
+const FOOT=()=>{g.fillStyle='#777';g.font='22px Segoe UI,Arial';g.textAlign='center';g.textBaseline='top';g.fillText(String(pageNo),W/2,H-70);g.textAlign='left';};
+const newPage=()=>{c=document.createElement('canvas');c.width=W;c.height=H;g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.fillStyle='#111';g.textBaseline='top';g.textAlign='left';y=M;pageNo=firstPerson+pagesP.length;};
+const endPage=async()=>{FOOT();pagesP.push({jpg:await jpgBytes(c),w:W,h:H});};
+const room=async h=>{if(y+h>H-M-40){await endPage();newPage();if(cur){g.font='italic 26px Segoe UI,Arial';g.fillStyle='#666';g.fillText(fullName(cur)+' (продолжение)',M,y);y+=50;g.fillStyle='#111';}}};
+const para=async(t,font,x,w,lh,color)=>{g.font=font;g.fillStyle=color||'#111';for(const l of wrapG(g,t,w)){await room(lh);g.font=font;g.fillStyle=color||'#111';g.fillText(l,x,y);y+=lh;}};
+const head=async t=>{await room(80);y+=14;g.font='bold 32px Segoe UI,Arial';g.fillStyle='#2f3e46';g.fillText(t,M,y);y+=42;g.strokeStyle='#52796f';g.lineWidth=2;g.beginPath();g.moveTo(M,y-4);g.lineTo(W-M,y-4);g.stroke();y+=8;};
+const names=ids=>[...new Set(ids)].map(i=>people.get(i)).filter(Boolean);
+for(let pi=0;pi<n;pi++){const p=list[pi];cur=p;if(progress)progress(pi+1,n);newPage();start.set(p.id,pageNo);
+await para(fullName(p),'bold 58px Segoe UI,Arial',M,W-2*M,70,'#111');y+=10;
+const im=p.photo?await loadImg(p.photo):null;let photoBottom=y;const fx=im?M+330:M,fw=W-M-fx;
+if(im){const bw=300,bh=380,k=Math.min(bw/im.naturalWidth,bh/im.naturalHeight),w=im.naturalWidth*k,h=im.naturalHeight*k;g.drawImage(im,M,y,w,h);g.strokeStyle='#bbb';g.lineWidth=1;g.strokeRect(M,y,w,h);photoBottom=y+h;}
+const facts=[];const f=(k,v)=>{if(v)facts.push([k,v]);};
+f('Пол',p.gender==='М'?'мужской':p.gender==='Ж'?'женский':'');f('Родился(ась)',[fmtDate(p.birth),p.place].filter(Boolean).join(', '));f('Умер(ла)',[fmtDate(p.death),p.deathPlace].filter(Boolean).join(', '));f('Захоронение',p.burial);
+const ag=ageYears(p.birth,p.death||null);if(ag)f(p.death?'Прожито':'Возраст',ag.n+' '+yearsWord(ag.n)+(ag.approx?' (по годам)':''));if((p.tags||[]).length)f('Метки',p.tags.join(', '));for(const k of Object.keys(p.custom||{}))f(k,p.custom[k]);
+for(const[k,v]of facts){await para(k+': '+v,'28px Segoe UI,Arial',fx,fw,38);}
+y=Math.max(y,photoBottom)+10;
+const par=names(parentsOf(p.id)),sps=names(spousesOf(p.id)),chs=names(rels.filter(r=>r.kind==='parent'&&r.a===p.id).map(r=>r.b)),sib=names(par.flatMap(a=>rels.filter(r=>r.kind==='parent'&&r.a===a.id).map(r=>r.b)).filter(i=>i!==p.id));
+if(par.length||sps.length||chs.length||sib.length){await head('Семья');
+if(par.length)await para('Родители: '+par.map(fullName).join('; '),'28px Segoe UI,Arial',M,W-2*M,38);
+for(const s of sps)await para('Супруг(а): '+fullName(s)+spouseSuffix(spouseRel(p.id,s.id)),'28px Segoe UI,Arial',M,W-2*M,38);
+if(chs.length)await para('Дети: '+chs.map(fullName).join('; '),'28px Segoe UI,Arial',M,W-2*M,38);
+if(sib.length)await para('Братья и сёстры: '+sib.map(fullName).join('; '),'28px Segoe UI,Arial',M,W-2*M,38);}
+const ev=(p.events||[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+if(ev.length){await head('События жизни');for(const e of ev)await para('• '+[fmtDate(e.date),e.type,e.place,e.text].filter(Boolean).join(' · '),'27px Segoe UI,Arial',M,W-2*M,36);}
+if(p.notes){await head('Заметки');await para(p.notes,'27px Segoe UI,Arial',M,W-2*M,36);}
+const srcs=[p.birthSrc&&'Рождение: '+p.birthSrc,p.deathSrc&&'Смерть: '+p.deathSrc,p.sources&&'Прочее: '+p.sources];for(const s of sps){const r=spouseRel(p.id,s.id);if(r&&r.src)srcs.push('Союз с '+fullName(s)+': '+r.src);}
+if(srcs.some(Boolean)){await head('Источники');for(const s of srcs.filter(Boolean))await para(s,'25px Segoe UI,Arial',M,W-2*M,34,'#333');}
+const gal=(p.gallery||[]),gi=gal.filter(x=>(x.mime||'').startsWith('image/')),gd=gal.filter(x=>!(x.mime||'').startsWith('image/'));
+if(gal.length){await head('Фото и документы');
+for(let i=0;i<gi.length;i+=4){await room(300);const row=gi.slice(i,i+4);let x=M;for(const it of row){const img=await loadImg(it.data);if(img){const k=Math.min(240/img.naturalWidth,200/img.naturalHeight);g.drawImage(img,x,y,img.naturalWidth*k,img.naturalHeight*k);}
+g.font='20px Segoe UI,Arial';g.fillStyle='#333';const cap=fitTxt(g,it.cap||it.name,240);g.fillText(cap,x,y+206);x+=275;}y+=245;}
+for(const it of gd)await para('Документ: '+(it.cap?it.cap+' — ':'')+it.name,'24px Segoe UI,Arial',M,W-2*M,32,'#333');}
+await endPage();cur=null;}
+const front=[];
+{const c0=document.createElement('canvas');c0.width=W;c0.height=H;const g0=c0.getContext('2d');g0.fillStyle='#fff';g0.fillRect(0,0,W,H);g0.fillStyle='#2f3e46';g0.fillRect(0,0,W,380);g0.fillStyle='#fff';g0.textAlign='center';g0.textBaseline='top';g0.font='bold 96px Segoe UI,Arial';g0.fillText('Семейная книга',W/2,150);
+g0.fillStyle='#111';g0.font='44px Segoe UI,Arial';if(treeName)g0.fillText(treeName,W/2,520);g0.font='34px Segoe UI,Arial';g0.fillStyle='#444';g0.fillText('Людей в книге: '+n,W/2,640);g0.fillText('Составлено '+new Date().toLocaleDateString('ru-RU'),W/2,700);g0.fillText('Программа «Генеалогическое древо» '+APP_VERSION,W/2,760);front.push({jpg:await jpgBytes(c0),w:W,h:H});}
+for(let cp=0;cp<cPages;cp++){const c1=document.createElement('canvas');c1.width=W;c1.height=H;const g1=c1.getContext('2d');g1.fillStyle='#fff';g1.fillRect(0,0,W,H);g1.textBaseline='top';g1.fillStyle='#2f3e46';g1.font='bold 44px Segoe UI,Arial';g1.fillText('Оглавление'+(cPages>1?' ('+(cp+1)+')':''),M,M);
+const sl=list.slice(cp*rowsPerPage,(cp+1)*rowsPerPage),colW=(W-2*M-40)/2;sl.forEach((p,i)=>{const col=i<45?0:1,row=i%45,x=M+col*(colW+40),yy=M+90+row*30;g1.font='20px Segoe UI,Arial';g1.fillStyle='#111';g1.textAlign='left';g1.fillText(fitTxt(g1,fullName(p),colW-60),x,yy);g1.textAlign='right';g1.fillText(String(start.get(p.id)),x+colW,yy);});
+g1.textAlign='center';g1.fillStyle='#777';g1.font='22px Segoe UI,Arial';g1.fillText(String(2+cp),W/2,H-70);front.push({jpg:await jpgBytes(c1),w:W,h:H});}
+return pdfFromJpegs([...front,...pagesP]);}
+$('#bBook').onclick=async()=>{if(!people.size){toast('Древо пустое',2000);return;}if(people.size>150&&!confirm('В книге будет '+people.size+' страниц и файл может занять десятки мегабайт. Продолжить?'))return;
+toast('Собираю книгу…',60000);try{const b=await makeBook((i,n)=>{if(i%5===0)toast('Собираю книгу: '+i+' из '+n,60000);});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='family-book-'+new Date().toISOString().slice(0,10)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000);toast('Семейная книга сохранена: '+(b.size/1048576).toFixed(1)+' МБ',5000);}catch(e){toast('Не удалось собрать книгу: '+e.message,6000);}};
+
+/* ===== Версия для чтения (один HTML) ===== */
+function __viewer(D){const $=s=>document.querySelector(s),P=new Map(D.people.map(p=>[p.id,p]));let s=1,ox=0,oy=0,sel=null;const stage=$('#stage'),img=$('#img'),det=$('#det');img.src=D.img;
+const nm=p=>[p.last,p.first,p.middle].filter(Boolean).join(' ')+(p.maiden?' ('+p.maiden+')':'')||'Без имени';
+const fd=x=>{const m=/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(x||'');return m?[m[3],m[2],m[1]].filter(Boolean).join('.'):(x||'');};
+function apply(){$('#wrap').style.transform='translate('+ox+'px,'+oy+'px) scale('+s+')';}
+function fitV(){s=Math.min(stage.clientWidth/D.w,stage.clientHeight/D.h,1);ox=(stage.clientWidth-D.w*s)/2;oy=(stage.clientHeight-D.h*s)/2;apply();}
+function show(id){const p=P.get(id);if(!p)return;sel=id;det.innerHTML='';const add=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;det.appendChild(e);return e;};
+if(p.photo){const im=document.createElement('img');im.src=p.photo;det.appendChild(im);}add('h2',nm(p));
+const line=(k,v)=>{if(v){add('div',k,'k');add('div',v);}};line('Родился(ась)',[fd(p.birth),p.place].filter(Boolean).join(', '));line('Умер(ла)',[fd(p.death),p.deathPlace].filter(Boolean).join(', '));line('Захоронение',p.burial);line('Метки',(p.tags||[]).join(', '));
+for(const k of Object.keys(p.custom||{}))line(k,p.custom[k]);
+for(const[t,ids]of[['Родители',p.par],['Супруг(а)',p.sp],['Дети',p.ch]]){if(!ids.length)continue;add('div',t,'k');const ul=document.createElement('ul');for(const i of ids){const o=P.get(i);if(!o)continue;const li=document.createElement('li');li.textContent=nm(o);li.onclick=()=>{show(i);center(i);};ul.appendChild(li);}det.appendChild(ul);}
+if((p.events||[]).length){add('div','События жизни','k');const ul=document.createElement('ul');for(const e of p.events){const li=document.createElement('li');li.className='plain';li.textContent=[fd(e.date),e.type,e.place,e.text].filter(Boolean).join(' · ');ul.appendChild(li);}det.appendChild(ul);}
+line('Заметки',p.notes);det.style.display='block';render();}
+function center(id){const p=P.get(id);if(!p||p.x==null)return;const cx=(p.x-D.minx+95)*D.k,cy=(p.y-D.miny+50)*D.k;s=Math.max(s,.6);ox=stage.clientWidth/2-cx*s;oy=stage.clientHeight/2-cy*s;apply();}
+let mark=null;function render(){if(mark)mark.remove();mark=null;const p=P.get(sel);if(!p||p.x==null)return;mark=document.createElement('div');mark.className='mark';mark.style.cssText='left:'+(p.x-D.minx)*D.k+'px;top:'+(p.y-D.miny)*D.k+'px;width:'+190*D.k+'px;height:'+100*D.k+'px';$('#wrap').appendChild(mark);}
+function list(q){const ul=$('#list');ul.innerHTML='';q=(q||'').toLowerCase();for(const p of D.people.slice().sort((a,b)=>nm(a).localeCompare(nm(b),'ru'))){if(q&&!nm(p).toLowerCase().includes(q))continue;const li=document.createElement('li');li.textContent=nm(p)+(p.birth?' · '+p.birth.slice(0,4):'');li.onclick=()=>{show(p.id);center(p.id);};ul.appendChild(li);}}
+$('#q').oninput=e=>list(e.target.value);list('');
+stage.addEventListener('wheel',e=>{e.preventDefault();const r=stage.getBoundingClientRect(),f=e.deltaY<0?1.15:1/1.15,ns=Math.max(.05,Math.min(4,s*f)),k=ns/s,x=e.clientX-r.left,y=e.clientY-r.top;ox=x-(x-ox)*k;oy=y-(y-oy)*k;s=ns;apply();},{passive:false});
+let dr=null,mv=0;stage.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY};mv=0;stage.setPointerCapture(e.pointerId);});stage.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;mv+=Math.abs(dx)+Math.abs(dy);ox+=dx;oy+=dy;dr={x:e.clientX,y:e.clientY};apply();});
+stage.addEventListener('pointerup',e=>{dr=null;if(mv>5)return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left-ox)/s,y=(e.clientY-r.top-oy)/s;for(const p of D.people){if(p.x==null)continue;const px=(p.x-D.minx)*D.k,py=(p.y-D.miny)*D.k;if(x>=px&&x<=px+190*D.k&&y>=py&&y<=py+100*D.k){show(p.id);return;}}});
+$('#fit').onclick=fitV;window.addEventListener('resize',fitV);img.onload=fitV;fitV();}
+async function exportView(){const ps=[...people.values()].filter(p=>p.x!=null);if(!ps.length){toast('Древо пустое',2000);return;}toast('Готовлю версию для чтения…',60000);
+try{const M=40,maxPx=4000,minx=Math.min(...ps.map(p=>p.x))-M,miny=Math.min(...ps.map(p=>p.y))-M,w=Math.max(...ps.map(p=>p.x))+CW+M-minx,h=Math.max(...ps.map(p=>p.y))+CH+M-miny,k=Math.min(2,maxPx/Math.max(w,h));
+const c=await renderAll(maxPx,null);const D={name:treeName||'Генеалогическое древо',img:c.toDataURL('image/jpeg',.9),w:c.width,h:c.height,k,minx:minx,miny:miny,
+people:[...people.values()].map(p=>({id:p.id,last:p.last,first:p.first,middle:p.middle,maiden:p.maiden,birth:p.birth,death:p.death,place:p.place,deathPlace:p.deathPlace,burial:p.burial,notes:p.notes,photo:p.photo,x:p.x,y:p.y,tags:p.tags||[],custom:p.custom||{},events:p.events||[],par:parentsOf(p.id),sp:spousesOf(p.id),ch:rels.filter(r=>r.kind==='parent'&&r.a===p.id).map(r=>r.b)}))};
+const css='*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;display:flex;height:100vh;background:#f4f1ea;color:#111}#side{width:260px;display:flex;flex-direction:column;border-right:1px solid #ccc;background:#fff}#side h1{font-size:16px;margin:0;padding:10px 12px;background:#2f3e46;color:#fff}#q{margin:8px;padding:6px;border:1px solid #bbb;border-radius:5px}#list{list-style:none;margin:0;padding:0;overflow:auto;flex:1}#list li{padding:6px 12px;border-bottom:1px solid #eee;cursor:pointer;font-size:14px}#list li:hover{background:#52796f22}#stage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab}#wrap{position:absolute;left:0;top:0;transform-origin:0 0}#img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none}#fit{position:absolute;left:10px;top:10px;padding:6px 10px;border:0;border-radius:5px;background:#52796f;color:#fff;cursor:pointer;z-index:3}#det{display:none;width:300px;overflow:auto;background:#fff;border-left:1px solid #ccc;padding:12px;font-size:14px}#det img{width:100%;max-height:260px;object-fit:contain;margin-bottom:8px}#det h2{margin:0 0 6px;font-size:18px}#det .k{color:#666;font-size:12px;margin-top:8px}#det ul{margin:2px 0;padding-left:18px}#det li{cursor:pointer;color:#1d5a8a}#det li.plain{cursor:default;color:inherit}.mark{position:absolute;border:3px solid #d33;border-radius:8px;pointer-events:none}@media(max-width:800px){body{flex-direction:column}#side{width:100%;height:28vh}#det{width:100%;height:30vh;border-left:0}}';
+const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
+const html='<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(D.name)+'</title><style>'+css+'</style></head><body><div id="side"><h1>'+esc(D.name)+'</h1><input id="q" placeholder="Поиск по имени…"><ul id="list"></ul></div><div id="stage"><button id="fit">Показать всё</button><div id="wrap" style="transform-origin:0 0"><img id="img" alt=""></div></div><div id="det"></div><script>const D='+JSON.stringify(D).replace(/</g,'\\u003c')+';('+__viewer.toString()+')(D);<\/script></body></html>';
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download='family-tree-view-'+new Date().toISOString().slice(0,10)+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000);toast('Версия для чтения сохранена ('+(html.length/1048576).toFixed(1)+' МБ): один файл, открывается без интернета, редактировать в нём нельзя.',7000);}catch(e){toast('Не удалось подготовить: '+e.message,6000);}}
+$('#bView').onclick=exportView;
 </script>
 </body></html>
