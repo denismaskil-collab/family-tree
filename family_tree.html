@@ -1,5 +1,18 @@
 <!DOCTYPE html>
 <html lang="ru"><head>
+<script>
+/* ===== v4.0.1: журнал ошибок (перехват) ===== */
+(function(){const KEY='errLog',MAX=40,bc=[];let log=[];try{log=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(log))log=[];}catch(e){log=[];}
+window.__errLog=log;window.__bc=bc;const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(log));}catch(e){}};
+const clean=s=>String(s||'').replace(/(?:file|https?|blob):\/\/[^\s)]*\//g,'').replace(/\s+/g,' ').trim();
+function add(kind,msg,src,stack){msg=clean(msg).slice(0,300);if(!msg||msg==='ro'||/ResizeObserver loop/.test(msg)||/^Script error\.?$/.test(msg))return;if(/extension:\/\//.test(String(src||'')+String(stack||'')))return;
+const last=log[log.length-1];if(last&&last.m===msg&&last.k===kind){last.n=(last.n||1)+1;last.t=Date.now();save();window.dispatchEvent(new Event('errlog'));return;}
+log.push({t:Date.now(),k:kind,m:msg,s:clean(src).slice(0,80),st:String(stack||'').split('\n').slice(0,4).map(x=>clean(x).slice(0,140)).join(' | '),bc:bc.slice(-6).join(' › '),n:1});while(log.length>MAX)log.shift();save();window.dispatchEvent(new Event('errlog'));}
+window.addEventListener('error',e=>add('error',e.message,(e.filename||'')+':'+e.lineno+':'+e.colno,e.error&&e.error.stack));
+window.addEventListener('unhandledrejection',e=>{const r=e.reason;add('promise',(r&&r.message)||r,'',r&&r.stack);});
+document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('button');if(!b)return;bc.push(b.id||(b.textContent||'').trim().slice(0,24)||'?');if(bc.length>12)bc.shift();},true);
+window.__errAdd=add;})();
+</script>
 <script>try{if(localStorage.getItem('lockHash'))document.documentElement.classList.add('locked')}catch(e){}</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2f3e46">
@@ -272,7 +285,7 @@ const spousesOf=id=>rels.filter(r=>r.kind==='spouse'&&(r.a===id||r.b===id)).map(
 const blank=o=>Object.assign({last:'',first:'',middle:'',maiden:'',gender:'',birth:'',death:'',place:'',deathPlace:'',burial:'',birthSrc:'',deathSrc:'',sources:'',gallery:[],notes:'',photo:'',x:null,y:null},o||{});
 
 async function savePerson(p){undoBurst();wrote();if(!p.id)delete p.id;const k=await tx('persons','readwrite',s=>p.id?s.put(p):s.add(p));p.id=k;people.set(k,p);updateBadge();return p;}
-async function addRel(a,b,kind){undoBurst();wrote();if(a===b)return;if(kind==='spouse'&&a>b)[a,b]=[b,a];
+async function addRel(a,b,kind){undoBurst();wrote();if(a==null||b==null||a===b)return;if(kind==='spouse'&&a>b)[a,b]=[b,a];
 if(rels.some(r=>r.a===a&&r.b===b&&r.kind===kind))return;const r={a,b,kind};r.id=await tx('rels','readwrite',s=>s.add(r));rels.push(r);}
 async function delRel(r){undoBurst();wrote();await tx('rels','readwrite',s=>s.delete(r.id));rels=rels.filter(x=>x!==r);}
 async function deletePerson(id){undoBurst();wrote();for(const r of rels.filter(r=>r.a===id||r.b===id))await delRel(r);await tx('persons','readwrite',s=>s.delete(id));people.delete(id);updateBadge();}
@@ -315,7 +328,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='4.0.0',APP_DATE='17.12.2026';
+const APP_VERSION='4.0.1',APP_DATE='17.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -1548,6 +1561,7 @@ const HELP=[
 <p><b>Я открыл программу, а древо пустое.</b> Скорее всего, открыт другой адрес или другой браузер: база хранится отдельно для каждого. Если есть копия, используйте <b>Файл → Восстановить из копии</b> или <b>Файл → Импорт</b>. Если в «Настройки → Несколько древ…» есть другое древо, откройте его.</p>
 <p><b>«Записать» скачивает файл, а не пишет в папку.</b> Запись в папку работает только в Chrome и Edge. В остальных браузерах делайте копии таким образом и храните скачанные файлы.</p>
 <p><b>В заголовке окна 🔴 «нажмите «Записать»».</b> Браузер после перезапуска мог потерять разрешение на папку. Нажмите «Записать» и разрешите доступ.</p>
+<p><b>Что-то сломалось, куда смотреть?</b> Откройте «Настройки → Журнал ошибок»: там записаны технические сбои. Кнопка «Скопировать отчёт» собирает версию, браузер и тексты ошибок без имён и данных людей. «Инструменты → Проверка связей» находит пустые связи и помогает вернуть детей к родителям.</p>
 <p><b>Как обновить программу?</b> В «Настройки → О программе» нажмите «Проверить обновления». Если вы открываете программу с сайта, кнопка «Обновить сейчас» обновит её, данные древа останутся.</p>
 <p><b>Нет кнопки «Установить».</b> Она показывается только в Chrome и Edge, когда программа открыта с сайта (адрес https) и ещё не установлена. Если вы уже установили программу или открыли её как приложение, кнопка скрыта. Для установки вручную в Edge откройте «Настройки и прочее» → «Дополнительные инструменты» → «Приложения» → «Установить этот сайт как приложение».</p>
 <p><b>Пишет «Древо занято», хотя я его закрыл.</b> Замок снимается при закрытии страницы, но если браузер завершился аварийно, он устареет сам через 3 минуты. Можно нажать «Всё равно открыть», если вы уверены, что на другом устройстве древо не открыто.</p>
@@ -2400,7 +2414,7 @@ $('#f').elements.gender.addEventListener('change',()=>{const f=$('#f'),g=f.eleme
 if(!ff&&window.__edPid){const par=parentsOf(window.__edPid).map(i=>people.get(i)).find(q=>q&&q.gender==='М');if(par){ff=par.first;fl=par.last;}}
 if(ff){const cm=f.elements.middle.value.trim();if(!cm||cm===patr(ff,true)||cm===patr(ff,false)){const v=patr(ff,g==='Ж');if(v)f.elements.middle.value=v;}}
 if(fl){const cur=f.elements.last.value.trim();if(!cur||cur===fl||cur===femLast(fl)||cur===maleLast(fl))f.elements.last.value=g==='Ж'?femLast(fl):fl;}});
-{const _s=savePerson;savePerson=async function(p){if(p&&(p._ff!==undefined||p._fl!==undefined)){p=Object.assign({},p);delete p._ff;delete p._fl;}return _s.call(this,p);};}
+{const _s=savePerson;savePerson=async function(p){if(p&&(p._ff!==undefined||p._fl!==undefined)){delete p._ff;delete p._fl;}return _s.call(this,p);};}
 /* ----- панель «чего не хватает» ----- */
 function openGaps(){if(!people.size){toast('Древо пока пустое',2500);return;}const d=mkDlg('gpdlg','Чего не хватает',760),B=d.querySelector('.v27b'),yr=new Date().getFullYear(),ps=[...people.values()],hasSrc=p=>!!(p.birthSrc||p.deathSrc||p.sources);
 const CATS=[['Нет даты рождения',p=>!p.birth&&!p.birthUnk],['Нет места рождения',p=>!p.place],['Нет фото',p=>!p.photo],['Нет источников сведений',p=>!hasSrc(p)],['Не указаны родители',p=>!parentsOf(p.id).length],['Не указан пол',p=>!p.gender],
@@ -2423,6 +2437,27 @@ const e=td('');const bt=document.createElement('button');bt.type='button';bt.cla
 window.__v4={patr,femLast,maleLast};
 after('bStats',mkItem('bGaps27','◔︎','Чего не хватает…','Полнота данных, список пробелов по категориям и ветвям'),openGaps);
 
+/* ===== v4.0.1: проверка связей ===== */
+const brokenRels=()=>rels.filter(r=>!people.has(r.a)||!people.has(r.b));
+const lonelyPeople=()=>[...people.values()].filter(p=>!rels.some(r=>(r.a===p.id&&people.has(r.b))||(r.b===p.id&&people.has(r.a))));
+async function dropRel(r){undoBurst();wrote();await tx('rels','readwrite',s=>s.delete(r.id));rels=rels.filter(x=>x!==r);}
+function goPerson(p){sel=p.id;view.s=1;view.x=cv.clientWidth/2-(p.x+CW/2);view.y=cv.clientHeight/2-(p.y+CH/2);draw();}
+function openLinks(){const br=brokenRels(),lone=lonelyPeople(),isSp=(a,b)=>rels.some(r=>r.kind==='spouse'&&((r.a===a&&r.b===b)||(r.a===b&&r.b===a)));
+const bs=br.filter(r=>r.kind==='parent'&&people.has(r.a)&&!people.has(r.b)).sort((x,y)=>x.id-y.id),gr=[];
+for(const r of bs){const g=gr[gr.length-1];if(g&&r.id-g.last.id===1&&!g.pars.includes(r.a)&&isSp(g.pars[0],r.a)){g.pars.push(r.a);g.rels.push(r);g.last=r;}else gr.push({pars:[r.a],rels:[r],last:r});}
+const taken=new Set();for(const g of gr){const ref=people.get(g.pars[0]);let best=null,bd=1e9;for(const c of lone){if(taken.has(c.id)||c.y<ref.y+CH/2)continue;const dd=Math.hypot((c.x||0)-ref.x,(c.y||0)-(ref.y+CH+GY));if(dd<bd){bd=dd;best=c;}}if(best){g.guess=best.id;taken.add(best.id);}}
+const d=mkDlg('lkdlg','Проверка связей',680),B=d.querySelector('.v27b');
+const nm=p=>fullName(p)+(p.birth?' ('+String(p.birth).slice(0,4)+')':'')+' №'+p.id;
+let h='';if(!br.length)h+='<p>Пустых и повреждённых связей нет.</p>';else h+='<p>Найдено пустых связей: <b>'+br.length+'</b>. Они появились из-за ошибки версии 4.0.0: ребёнок создавался, но не привязывался к родителям. Для каждого случая ниже выберите ребёнка (программа подобрала наиболее вероятного по положению на схеме) и нажмите «Исправить». Оставшиеся пустые связи будут удалены.</p>';
+if(gr.length){h+='<div class="lkrows">';gr.forEach((g,i)=>{h+='<div style="margin:8px 0;padding:8px;border:1px solid rgba(128,128,128,.35);border-radius:8px"><div style="margin-bottom:4px">Родители: <b>'+esc(g.pars.map(id=>fullName(people.get(id))).join(' и '))+'</b></div><select data-g="'+i+'" style="width:100%;padding:5px"><option value="">— не привязывать —</option>'+lone.map(c=>'<option value="'+c.id+'"'+(c.id===g.guess?' selected':'')+'>'+esc(nm(c))+'</option>').join('')+'</select></div>';});h+='</div>';}
+if(lone.length){h+='<p style="margin-top:12px"><b>Люди без единой связи ('+lone.length+'):</b></p><div class="lklone" style="max-height:20vh;overflow:auto">'+lone.slice(0,40).map(p=>'<div><a href="#" data-p="'+p.id+'">'+esc(nm(p))+'</a></div>').join('')+(lone.length>40?'<div>… и ещё '+(lone.length-40)+'</div>':'')+'</div><p style="opacity:.7;font-size:12.5px">Это нормально для только что добавленных людей; остальных привяжите через «Связать с существующим».</p>';}
+B.innerHTML=h;B.querySelectorAll('a[data-p]').forEach(a=>a.onclick=e=>{e.preventDefault();d.close();goPerson(people.get(+a.dataset.p));});
+if(br.length){const bt=document.createElement('button');bt.type='button';bt.textContent='Исправить';bt.className='primary';bt.style.marginTop='10px';bt.onclick=async()=>{if(typeof RO!=='undefined'&&RO){toast('Режим просмотра: изменения отключены',3000);return;}
+let n=0;for(const s of B.querySelectorAll('select[data-g]')){const g=gr[+s.dataset.g],cid=+s.value;if(!cid||!people.has(cid))continue;for(const pid of g.pars){await addRel(pid,cid,'parent');}n++;}
+for(const r of brokenRels())await dropRel(r);draw();d.close();toast('Привязано детей: '+n+'. Пустые связи удалены.',5000);};B.appendChild(bt);}}
+window.__brokenRels=brokenRels;window.__openLinks=openLinks;
+after('bGaps27',mkItem('bLinks401','⛓︎','Проверка связей…','Пустые связи и люди без родственников; исправление детей, потерявших родителей'),openLinks);
+
 /* ===== v3.4: перегруппировка меню «Файл» и «Инструменты» ===== */
 (function regroupMenus(){const G=id=>document.getElementById(id),sep=()=>{const d=document.createElement('div');d.className='msep';return d;};
 const head=t=>{const b=document.createElement('button');b.type='button';b.className='subhead';b.innerHTML='<span class="mi">▸</span><span></span>';b.lastChild.textContent=t;const sub=document.createElement('div');sub.className='sub';b.addEventListener('click',e=>{e.stopPropagation();b.classList.toggle('open');sub.classList.toggle('open');});return[b,sub];};
@@ -2435,7 +2470,7 @@ if(expH&&impH){const expS=expH.nextElementSibling,impS=impH.nextElementSibling;i
 fill(expS,['bExp','bEnc','bGedExp','bCsvExp27','bIcs','bView','bPriv27']);fill(impS,['bImp','bGedImp','bCsvImp27','bMerge27','bCmp27']);
 rebuild('fileMenu',[G('bPrint'),G('bPdf'),G('bPoster27'),sep(),expH,expS,impH,impS,G('bRestore'),sep(),G('bBook')]);}
 const PINK='toolPins',readPins=()=>{try{const a=JSON.parse(localStorage.getItem(PINK)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}};
-const TG=[['Проверка и анализ',['bCheck','bDup','bStats','bGaps27','bSize27','bFilt27','bTags']],['Родство',['bRel','bFan','bSosa27','bChrono27']],['Даты и места',['bBday','bCal27','bPlaces','bMap27']],['Родственники',['bQa27','bQi27','bTasks27']]];
+const TG=[['Проверка и анализ',['bCheck','bDup','bStats','bGaps27','bLinks401','bSize27','bFilt27','bTags']],['Родство',['bRel','bFan','bSosa27','bChrono27']],['Даты и места',['bBday','bCal27','bPlaces','bMap27']],['Родственники',['bQa27','bQi27','bTasks27']]];
 const groups=TG.map(([t,ids])=>{const[b,s]=head(t);return{b,s,ids};}),allIds=TG.flatMap(g=>g[1]);
 const PIN='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M15 3l6 6-1.6.9-3.2 3.2.4 4.5-1.6 1.6-3.7-3.7-5.4 5.4-1.2-1.2 5.4-5.4L6.4 10.6 8 9l4.5.4 3.2-3.2L15 3z"/></svg>';
 const toggle=id=>{const pins=readPins(),k=pins.indexOf(id);if(k>=0)pins.splice(k,1);else pins.push(id);try{localStorage.setItem(PINK,JSON.stringify(pins));}catch(e){}renderTools();};
@@ -2447,6 +2482,27 @@ for(const g of groups){const rest=g.ids.filter(i=>!pins.includes(i));g.s.replace
 rebuild('toolMenu',list);}
 renderTools();window.__renderTools=renderTools;
 })();
+
+/* ===== v4.0.1: журнал ошибок ===== */
+(function(){const L=window.__errLog,fmt=t=>new Date(t).toLocaleString('ru-RU');
+const seen=()=>{try{return +localStorage.getItem('errSeen')||0;}catch(e){return 0;}};
+const it=mkItem('bErrLog','⚠︎','Журнал ошибок','Технические ошибки программы и отчёт для разработчика');after('bHelp',it,openErrLog);
+function updLbl(){const n=L.filter(e=>e.t>seen()).length;it.lastChild.textContent='Журнал ошибок'+(n?' ('+n+')':'');}
+let lastToast=0;window.addEventListener('errlog',()=>{updLbl();if(Date.now()-lastToast>60000){lastToast=Date.now();toast('Произошла ошибка. Подробности: Настройки → Журнал ошибок',5000);}});updLbl();
+function report(){const nb=__brokenRels().length;let s='Генеалогическое древо '+APP_VERSION+' ('+APP_DATE+')\nБраузер: '+navigator.userAgent+'\nЛюдей: '+people.size+', связей: '+rels.length+', пустых связей: '+nb+'\nЗаписей в журнале: '+L.length+'\n\n';
+L.slice().reverse().forEach((e,i)=>{s+=(i+1)+'. '+fmt(e.t)+(e.n>1?' (×'+e.n+')':'')+' ['+e.k+'] '+e.m+'\n   '+(e.s||'')+'\n   '+(e.st||'')+'\n   Перед этим нажимали: '+(e.bc||'—')+'\n';});if(!L.length)s+='Ошибок не зафиксировано.\n';return s;}
+function openErrLog(){try{localStorage.setItem('errSeen',String(Date.now()));}catch(e){}updLbl();
+const d=mkDlg('eldlg','Журнал ошибок',720),B=d.querySelector('.v27b');
+B.innerHTML='<p style="margin:0 0 8px;opacity:.75;font-size:13px">Здесь копятся технические сбои программы (только в этом браузере). В отчёт попадают версия, браузер, число людей и связей и тексты ошибок; имён и данных людей в нём нет. Если что-то сломалось, нажмите «Скопировать отчёт» и пришлите его.</p><div class="elb" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"></div><div class="elist" style="max-height:46vh;overflow:auto;font-size:12.5px"></div>';
+const bar=B.querySelector('.elb'),ls=B.querySelector('.elist');
+const mk=(t,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;bar.appendChild(b);return b;};
+mk('Скопировать отчёт',async()=>{const t=report();try{await navigator.clipboard.writeText(t);toast('Отчёт скопирован',3000);}catch(e){download('family_tree_error_report.txt',new Blob([t],{type:'text/plain;charset=utf-8'}));toast('Отчёт сохранён файлом',3000);}});
+mk('Скачать .txt',()=>download('family_tree_error_report.txt',new Blob([report()],{type:'text/plain;charset=utf-8'})));
+mk('Проверка связей…',()=>{d.close();__openLinks();});
+mk('Очистить',()=>{L.length=0;try{localStorage.setItem('errLog','[]');}catch(e){}updLbl();ls.innerHTML='<p>Журнал пуст.</p>';});
+ls.innerHTML=L.length?L.slice().reverse().map(e=>'<div style="margin:6px 0;padding:6px 8px;border:1px solid rgba(128,128,128,.35);border-radius:6px"><div><b>'+esc(e.m)+'</b>'+(e.n>1?' <span style="opacity:.7">×'+e.n+'</span>':'')+'</div><div style="opacity:.7">'+esc(fmt(e.t))+' · '+esc(e.k)+(e.s?' · '+esc(e.s):'')+'</div>'+(e.bc?'<div style="opacity:.7">Перед этим: '+esc(e.bc)+'</div>':'')+'</div>').join(''):'<p>Ошибок не зафиксировано.</p>';}
+window.__errReport=report;})();
+setTimeout(()=>{try{if(!(typeof RO!=='undefined'&&RO)&&people.size&&__brokenRels().length)toast('Найдены пустые связи: возможно, у детей потерялись родители. Откройте «Инструменты → Проверка связей»',10000);}catch(e){}},4500);
 })();
 </script>
 </body></html>
