@@ -313,7 +313,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='3.5.1',APP_DATE='17.12.2026';
+const APP_VERSION='3.5.2',APP_DATE='17.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -2315,7 +2315,7 @@ const TG=[['Проверка и анализ',['bCheck','bDup','bStats','bFilt27
 const groups=TG.map(([t,ids])=>{const[b,s]=head(t);return{b,s,ids};}),allIds=TG.flatMap(g=>g[1]);
 const PIN='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M15 3l6 6-1.6.9-3.2 3.2.4 4.5-1.6 1.6-3.7-3.7-5.4 5.4-1.2-1.2 5.4-5.4L6.4 10.6 8 9l4.5.4 3.2-3.2L15 3z"/></svg>';
 const toggle=id=>{const pins=readPins(),k=pins.indexOf(id);if(k>=0)pins.splice(k,1);else pins.push(id);try{localStorage.setItem(PINK,JSON.stringify(pins));}catch(e){}renderTools();};
-for(const id of allIds){const e=G(id);if(!e||e.querySelector('.pin'))continue;const p=document.createElement('span');p.className='pin';p.setAttribute('role','button');p.innerHTML=PIN;p.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault();toggle(id);});e.appendChild(p);}
+for(const id of allIds){const e=G(id);if(!e||e.querySelector('.pin'))continue;const p=document.createElement('span');p.className='pin';p.setAttribute('role','button');p.innerHTML=PIN;p.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault();toggle(id);});e.insertBefore(p,e.firstChild);}
 function renderTools(){const pins=readPins().filter((i,k,a)=>allIds.includes(i)&&G(i)&&a.indexOf(i)===k);
 for(const id of allIds){const e=G(id);if(!e)continue;const p=e.querySelector('.pin'),on=pins.includes(id);if(p){p.classList.toggle('on',on);p.title=on?'Открепить':'Закрепить вверху меню';}}
 const list=[G('bLay'),sep(),...pins.map(G)];if(pins.length)list.push(sep());
