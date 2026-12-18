@@ -150,7 +150,7 @@ body.ro #hlNew,body.ro #bMerge27,body.ro #bQi27,body.ro #galRec,body.ro #xHist{d
 #collbar{position:fixed;top:72px;left:12px;background:#b4690e;color:#fff;padding:6px 10px;border-radius:16px;display:none;z-index:7;font-size:14px;gap:10px;align-items:center}#collbar button{border:0;border-radius:10px;padding:3px 10px;background:#fff;color:#7a4608;cursor:pointer;font-weight:600}
 </style></head><body>
 <div id="bar">
-<div id="barL"><span class="mwrap" id="fileWrap"><button id="bFile" title="Печать, экспорт, импорт, семейная книга, восстановление из копии">🗎︎<span class="lbl"> Файл</span> ▾</button><div class="mmenu" id="fileMenu"><button id="bPrint" title="Печать всего древа на одном листе A4"><span class="mi">⎙︎</span><span>Печать</span></button><button id="bPdf" title="Сохранить всё древо в PDF-файл"><span class="mi">▤︎</span><span>PDF</span></button><div class="msep"></div><button type="button" class="subhead"><span class="mi">▸</span><span>Экспорт</span></button><div class="sub"><button id="bExp" title="Скачать полную копию древа (с фото и документами) в JSON-файл"><span class="mi">↗︎</span><span>Полная копия (JSON)</span></button><button id="bEnc" title="Зашифрованная копия (AES-256), открывается только с паролем"><span class="mi">⚷︎</span><span>Зашифрованная копия (пароль)</span></button><button id="bGedExp" title="Сохранить в стандартном формате .ged для других программ"><span class="mi">↗︎</span><span>GEDCOM для других программ</span></button><button id="bIcs" title="Дни рождения, годовщины и дни памяти для Google Календаря и телефона"><span class="mi">▦︎</span><span>Календарь (.ics)</span></button><button id="bView" title="Один HTML-файл с древом без редактирования — для родственников"><span class="mi">◫︎</span><span>Версия для чтения</span></button></div><button type="button" class="subhead"><span class="mi">▸</span><span>Импорт</span></button><div class="sub"><button id="bImp" title="Загрузить древо из файла JSON или GEDCOM"><span class="mi">↙︎</span><span>Из файла (JSON, GEDCOM, шифр.)</span></button><button id="bGedImp" title="Загрузить людей из файла .ged"><span class="mi">↙︎</span><span>Только из GEDCOM</span></button></div><button id="bRestore" title="Загрузить древо из последней копии в папке"><span class="mi">⟲︎</span><span>Восстановить из копии</span></button><div class="msep"></div><button id="bBook" title="Книга с оформлением: обложка, оглавление, схема, страница на каждого человека; печать в PDF"><span class="mi">❏︎</span><span>Семейная книга…</span></button></div></span><button id="bSave" title="Записать резервную копию (данные, фото и документы) в папку с программой. Shift — выбрать другую папку"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 3h13l3 3v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM7 4v5h9V4H7zm5 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> Записать</button><button id="bAdd" title="Создать новую карточку человека">+ Человек</button><span class="mwrap" id="toolWrap"><button id="bTools" title="Раскладка, проверки, родство, статистика, места, фильтры">🛠︎<span class="lbl"> Инструменты</span><span id="toolBadge"></span> ▾</button><div class="mmenu" id="toolMenu"><button id="bLay" title="Расставить карточки по поколениям автоматически"><span class="mi">⊞︎</span><span>Авто-раскладка</span></button><div class="msep"></div><button id="bCheck" title="Найти нестыковки: даты, возраст родителей, союзы, циклы"><span class="mi">✔︎</span><span>Проверка данных</span></button><button id="bDup" title="Найти похожие карточки и при необходимости объединить"><span class="mi">⧉︎</span><span>Поиск дубликатов</span></button><div class="msep"></div><button id="bBday" title="Дни рождения, годовщины свадеб и дни памяти на ближайшее время"><span class="mi"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg></span><span>Ближайшие даты</span></button><button id="bRel" title="Определить родство между двумя людьми"><span class="mi">⇄︎</span><span>Кем приходится…</span></button><button id="bFan" title="Круговая схема предков выбранного человека, сохранение в PNG"><span class="mi">◔︎</span><span>Веер предков</span></button><button id="bStats" title="Сводка по древу: поколения, сроки жизни, полнота данных"><span class="mi">≡︎</span><span>Статистика</span></button><button id="bPlaces" title="Все места рождения, смерти и событий с переходом на карту"><span class="mi">⌖︎</span><span>Места</span></button><button id="bTags" title="Показать только людей с выбранной меткой"><span class="mi">⚑︎</span><span>Метки и фильтр…</span></button></div></span><span class="mwrap" id="setWrap"><button id="bSet" title="Тема, линии, мини-карта, автозапись, несколько древ, свои поля">⚙︎<span class="lbl"> Настройки</span> ▾</button><div class="mmenu" id="setMenu"><button id="bTheme" title="Светлая / тёмная тема"><span class="mi">◐︎</span><span>Тема</span></button><button id="bLines" title="Линии связей: плавные изгибы / прямые углы"><span class="mi">∿︎</span><span>Линии</span></button><button id="bMini" title="Показать или скрыть мини-карту в углу экрана"><span class="mi">▭︎</span><span>Мини-карта: выкл</span></button><div class="msep"></div><button id="bAuto" title="Сама записывать копию в папку через минуту после изменений"><span class="mi">↻︎</span><span>Автозапись копий: вкл</span></button><button id="bTrees" title="Отдельные древа: своя семья, семья супруга и т. д."><span class="mi">❖︎</span><span>Несколько древ…</span></button><button id="bFields" title="Добавить свои поля в карточку: профессия, религия и т. д."><span class="mi">☰︎</span><span>Свои поля…</span></button><div class="msep"></div><button id="bHelp" title="Инструкция по работе с программой (F1)"><span class="mi">?</span><span>Справка</span></button><button id="bAbout" title="Версия и информация о программе"><span class="mi">ⓘ︎</span><span>О программе</span></button></div></span><button id="bUndo" title="Отменить последнее действие (Ctrl+Z)" disabled>↶︎</button><button id="bRedo" title="Повторить отменённое (Ctrl+Y)" disabled>↷︎</button></div>
+<div id="barL"><span class="mwrap" id="fileWrap"><button id="bFile" title="Печать, экспорт, импорт, семейная книга, восстановление из копии">🗎︎<span class="lbl"> Файл</span> ▾</button><div class="mmenu" id="fileMenu"><button id="bPrint" title="Печать всего древа на одном листе A4"><span class="mi">⎙︎</span><span>Печать</span></button><button id="bPdf" title="Сохранить всё древо в PDF-файл"><span class="mi">▤︎</span><span>PDF</span></button><div class="msep"></div><button type="button" class="subhead"><span class="mi">▸</span><span>Экспорт</span></button><div class="sub"><button id="bExp" title="Скачать полную копию древа (с фото и документами) в JSON-файл"><span class="mi">↗︎</span><span>Полная копия (JSON)</span></button><button id="bEnc" title="Зашифрованная копия (AES-256), открывается только с паролем"><span class="mi">⚷︎</span><span>Зашифрованная копия (пароль)</span></button><button id="bGedExp" title="Сохранить в стандартном формате .ged для других программ"><span class="mi">↗︎</span><span>GEDCOM для других программ</span></button><button id="bIcs" title="Дни рождения, годовщины и дни памяти для Google Календаря и телефона"><span class="mi">▦︎</span><span>Календарь (.ics)</span></button><button id="bView" title="Один HTML-файл с древом без редактирования — для родственников"><span class="mi">◫︎</span><span>Версия для чтения</span></button></div><button type="button" class="subhead"><span class="mi">▸</span><span>Импорт</span></button><div class="sub"><button id="bImp" title="Загрузить древо из файла JSON или GEDCOM"><span class="mi">↙︎</span><span>Из файла (JSON, GEDCOM, шифр.)</span></button><button id="bGedImp" title="Загрузить людей из файла .ged"><span class="mi">↙︎</span><span>Только из GEDCOM</span></button></div><button id="bRestore" title="Загрузить древо из последней копии в папке"><span class="mi">⟲︎</span><span>Восстановить из копии</span></button><div class="msep"></div><button id="bBook" title="Книга с оформлением: обложка, оглавление, схема, страницы людей и указатели; листы A4 и A5, печать дома или в типографии"><span class="mi">❏︎</span><span>Семейная книга…</span></button></div></span><button id="bSave" title="Записать резервную копию (данные, фото и документы) в папку с программой. Shift — выбрать другую папку"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 3h13l3 3v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM7 4v5h9V4H7zm5 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg> Записать</button><button id="bAdd" title="Создать новую карточку человека">+ Человек</button><span class="mwrap" id="toolWrap"><button id="bTools" title="Раскладка, проверки, родство, статистика, места, фильтры">🛠︎<span class="lbl"> Инструменты</span><span id="toolBadge"></span> ▾</button><div class="mmenu" id="toolMenu"><button id="bLay" title="Расставить карточки по поколениям автоматически"><span class="mi">⊞︎</span><span>Авто-раскладка</span></button><div class="msep"></div><button id="bCheck" title="Найти нестыковки: даты, возраст родителей, союзы, циклы"><span class="mi">✔︎</span><span>Проверка данных</span></button><button id="bDup" title="Найти похожие карточки и при необходимости объединить"><span class="mi">⧉︎</span><span>Поиск дубликатов</span></button><div class="msep"></div><button id="bBday" title="Дни рождения, годовщины свадеб и дни памяти на ближайшее время"><span class="mi"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg></span><span>Ближайшие даты</span></button><button id="bRel" title="Определить родство между двумя людьми"><span class="mi">⇄︎</span><span>Кем приходится…</span></button><button id="bFan" title="Круговая схема предков выбранного человека, сохранение в PNG"><span class="mi">◔︎</span><span>Веер предков</span></button><button id="bStats" title="Сводка по древу: поколения, сроки жизни, полнота данных"><span class="mi">≡︎</span><span>Статистика</span></button><button id="bPlaces" title="Все места рождения, смерти и событий с переходом на карту"><span class="mi">⌖︎</span><span>Места</span></button><button id="bTags" title="Показать только людей с выбранной меткой"><span class="mi">⚑︎</span><span>Метки и фильтр…</span></button></div></span><span class="mwrap" id="setWrap"><button id="bSet" title="Тема, линии, мини-карта, автозапись, несколько древ, свои поля">⚙︎<span class="lbl"> Настройки</span> ▾</button><div class="mmenu" id="setMenu"><button id="bTheme" title="Светлая / тёмная тема"><span class="mi">◐︎</span><span>Тема</span></button><button id="bLines" title="Линии связей: плавные изгибы / прямые углы"><span class="mi">∿︎</span><span>Линии</span></button><button id="bMini" title="Показать или скрыть мини-карту в углу экрана"><span class="mi">▭︎</span><span>Мини-карта: выкл</span></button><div class="msep"></div><button id="bAuto" title="Сама записывать копию в папку через минуту после изменений"><span class="mi">↻︎</span><span>Автозапись копий: вкл</span></button><button id="bTrees" title="Отдельные древа: своя семья, семья супруга и т. д."><span class="mi">❖︎</span><span>Несколько древ…</span></button><button id="bFields" title="Добавить свои поля в карточку: профессия, религия и т. д."><span class="mi">☰︎</span><span>Свои поля…</span></button><div class="msep"></div><button id="bHelp" title="Инструкция по работе с программой (F1)"><span class="mi">?</span><span>Справка</span></button><button id="bAbout" title="Версия и информация о программе"><span class="mi">ⓘ︎</span><span>О программе</span></button></div></span><button id="bUndo" title="Отменить последнее действие (Ctrl+Z)" disabled>↶︎</button><button id="bRedo" title="Повторить отменённое (Ctrl+Y)" disabled>↷︎</button></div>
 <div id="barR"><span id="bk" title="Состояние резервной копии в папке"></span><span id="st"></span><input id="q" title="Введите часть имени и нажмите Enter (клавиша / — перейти к поиску)" placeholder="Поиск по имени…"></div>
 <input type="file" id="fImp" accept=".json,.ged,.gedcom" hidden>
 </div>
@@ -243,12 +243,16 @@ body.ro #hlNew,body.ro #bMerge27,body.ro #bQi27,body.ro #galRec,body.ro #xHist{d
 <dialog id="bkdlg"><form method="dialog" style="width:min(580px,94vw)"><b style="font-size:17px">Семейная книга</b>
 <div class="row"><label>Название</label><input id="bkTitle"></div>
 <div class="row"><label>Подзаголовок</label><input id="bkSub" placeholder="например: История рода Петровых"></div>
-<div class="row"><label>Оформление</label><select id="bkTheme"><option value="classic">Классика: тёплые тона, рамка</option><option value="modern">Современное: зелёное</option><option value="mono">Строгое чёрно-белое (экономно для печати)</option></select></div>
+<div class="row"><label>Формат листа</label><select id="bkPaper"><option value="a4">A4 (210×297 мм)</option><option value="a5">A5 (148×210 мм)</option></select></div>
+<div class="row"><label>Печать</label><select id="bkFor"><option value="home">Дома, на принтере</option><option value="print">В типографии (зеркальные поля, кратно 4 страницам)</option></select></div>
+<div class="row"><label>Цвет</label><select id="bkColor"><option value="color">Цветная</option><option value="bw">Чёрно-белая (фото в градациях серого)</option></select></div>
+<div class="row"><label>Оформление</label><select id="bkTheme"><option value="classic">Классика: тёплые тона, рамка</option><option value="modern">Современное: зелёное</option></select></div>
+<div class="row"><label>Размещение</label><select id="bkLay"><option value="auto">Автоматически (короткие карточки подряд)</option><option value="page">Каждый человек с новой страницы</option></select></div>
 <div class="row"><label>Шрифт</label><select id="bkFont"><option value="serif">С засечками (книжный)</option><option value="sans">Без засечек</option></select></div>
 <div class="row"><label>Порядок</label><select id="bkOrder"><option value="gen">По поколениям (главы)</option><option value="birth">По году рождения</option><option value="alpha">По алфавиту</option></select></div>
-<div style="margin:8px 0;line-height:1.9"><label><input type="checkbox" id="bkTree"> страница со схемой рода</label><br><label><input type="checkbox" id="bkNotes"> рассказы (заметки)</label><br><label><input type="checkbox" id="bkSrc"> источники сведений</label><br><label><input type="checkbox" id="bkGal"> фотографии и документы</label><br><label><input type="checkbox" id="bkNew"> каждый человек с новой страницы</label><br><label id="bkHlL"><input type="checkbox" id="bkHl"> только подсвеченная ветка</label></div>
-<div style="font-size:13px;opacity:.75;line-height:1.5">Книга откроется в предпросмотре. Нажмите «Печать / PDF» и выберите «Сохранить как PDF»: текст в файле можно будет выделять и копировать. Ссылки на родственников в PDF кликабельны.</div>
-<div class="ft"><button value="cancel">Отмена</button><button type="button" id="bkQuick" title="Страницы-картинки, текст нельзя выделить">Быстрый PDF</button><button type="button" id="bkGo" style="background:#52796f;color:#fff;border-color:#52796f">Предпросмотр</button></div></form></dialog>
+<div style="margin:8px 0;line-height:1.9"><label><input type="checkbox" id="bkTree"> схема рода (на листах, при большом древе на нескольких)</label><br><label><input type="checkbox" id="bkNotes"> рассказы (заметки)</label><br><label><input type="checkbox" id="bkSrc"> источники сведений</label><br><label><input type="checkbox" id="bkGal"> фотографии и документы</label><br><label><input type="checkbox" id="bkIdx"> указатели имён и мест</label><br><label id="bkHlL"><input type="checkbox" id="bkHl"> только подсвеченная ветка</label></div>
+<div style="font-size:13px;opacity:.75;line-height:1.5">Книга собирается из настоящих листов: страницы видны в предпросмотре так же, как будут напечатаны. Нажмите «Печать / PDF», выберите «Сохранить как PDF» (размер листа задан книгой, поля «Нет», фон включить). Текст в PDF выделяется, ссылки кликабельны.</div>
+<div class="ft"><button value="cancel">Отмена</button><button type="button" id="bkGo" style="background:#52796f;color:#fff;border-color:#52796f">Предпросмотр</button></div></form></dialog>
 <dialog id="hdlg"><form method="dialog" style="width:min(960px,96vw)"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">Справка</b><button value="cancel" style="border:0;background:none;font-size:18px;cursor:pointer;color:inherit" title="Закрыть">✕</button></div>
 <div style="display:flex;gap:16px;margin-top:8px;height:min(70vh,640px)"><div id="hNav"></div><div id="hBody"></div></div></form></dialog>
 <dialog id="rdlg"><form method="dialog" style="width:min(520px,88vw)"><b>Кем приходится</b>
@@ -329,7 +333,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='4.1.0',APP_DATE='18.12.2026';
+const APP_VERSION='4.2.0',APP_DATE='18.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -1332,89 +1336,176 @@ const BK_TH={classic:{acc:'#7a4e2d',acc2:'#b08d57',bg:'#fffaf0',ink:'#2b2118',ru
 modern:{acc:'#2f6f62',acc2:'#52796f',bg:'#ffffff',ink:'#1f2a2e',rule:'#b9d2cb',fh:"'Segoe UI',Arial,'Noto Sans',sans-serif"},
 mono:{acc:'#222222',acc2:'#666666',bg:'#ffffff',ink:'#111111',rule:'#999999',fh:"Georgia,'Times New Roman',serif"}};
 const BK_FONT={serif:"Georgia,'Times New Roman','PT Serif',serif",sans:"'Segoe UI',Arial,'Noto Sans',sans-serif"};
-let bkLife=p=>{const b=(p.birth||'').slice(0,4),d=(p.death||'').slice(0,4);if(p.death||p.deathUnk)return(b||'?')+' — '+(d||'?');return b?'род. '+b:'';};
-function bkOpts(){let o={};try{o=JSON.parse(localStorage.getItem('bkOpts')||'{}');}catch(e){}return Object.assign({title:'Семейная книга',sub:'',theme:'classic',font:'serif',order:'gen',tree:true,notes:true,src:true,gal:true,newpage:true,onlyHl:false},o);}
-function bkRead(){const o={title:$('#bkTitle').value.trim()||'Семейная книга',sub:$('#bkSub').value.trim(),theme:$('#bkTheme').value,font:$('#bkFont').value,order:$('#bkOrder').value,tree:$('#bkTree').checked,notes:$('#bkNotes').checked,src:$('#bkSrc').checked,gal:$('#bkGal').checked,newpage:$('#bkNew').checked,onlyHl:$('#bkHl').checked};localStorage.setItem('bkOpts',JSON.stringify(o));return o;}
+let bkLife=p=>{const qy=k=>{const y=(p[k]||'').slice(0,4);return y?((p[k+'Q']==='abt'?'ок. ':p[k+'Q']==='bef'?'до ':p[k+'Q']==='aft'?'после ':'')+y):'';};const b=qy('birth'),d=qy('death');if(p.death||p.deathUnk)return(b||'?')+' — '+(d||'?');return b?'род. '+b:'';};
+function bkOpts(){let o={};try{o=JSON.parse(localStorage.getItem('bkOpts')||'{}');}catch(e){}if(o.layout===undefined&&o.newpage===false)o.layout='auto';if(o.theme==='mono'){o.theme='classic';if(!o.color)o.color='bw';}return Object.assign({title:'Семейная книга',sub:'',paper:'a4',purpose:'home',color:'color',layout:'auto',index:true,theme:'classic',font:'serif',order:'gen',tree:true,notes:true,src:true,gal:true,onlyHl:false},o);}
+function bkRead(){const o={title:$('#bkTitle').value.trim()||'Семейная книга',sub:$('#bkSub').value.trim(),paper:$('#bkPaper').value,purpose:$('#bkFor').value,color:$('#bkColor').value,layout:$('#bkLay').value,index:$('#bkIdx').checked,theme:$('#bkTheme').value,font:$('#bkFont').value,order:$('#bkOrder').value,tree:$('#bkTree').checked,notes:$('#bkNotes').checked,src:$('#bkSrc').checked,gal:$('#bkGal').checked,onlyHl:$('#bkHl').checked};localStorage.setItem('bkOpts',JSON.stringify(o));return o;}
+
+/* ===== v4.2: семейная книга по листам ===== */
+const BK_PP={a4:{w:210,h:297,fs:10.4,lh:1.5,ph:[36,48],gal:46,top:20,bot:22,side:18,gut:23,out:15,hf:9,lab:27,ie:5.2},
+a5:{w:148,h:210,fs:9.2,lh:1.45,ph:[27,36],gal:33,top:15,bot:17,side:13,gut:17,out:11,hf:7,lab:22,ie:4.8}};
+const BK_PAL={classic:{acc:'#7a4e2d',acc2:'#b08d57',bg:'#fffdf8',ink:'#2b2118',rule:'#d6c29a',tint:'#f7f0e1'},
+modern:{acc:'#2f6f62',acc2:'#52796f',bg:'#ffffff',ink:'#1f2a2e',rule:'#b9d2cb',tint:'#eef5f3'},
+mono:{acc:'#1a1a1a',acc2:'#555555',bg:'#ffffff',ink:'#111111',rule:'#8a8a8a',tint:'#ffffff'}};
+function bkChunks(t,max){const out=[];let s=String(t||'').trim();while(s.length>max){let cut=-1;const re=/[.!?…»”)]\s+/g;let m;while((m=re.exec(s))&&m.index+m[0].length<=max)cut=m.index+m[0].length;if(cut<max*.4){const sp=s.lastIndexOf(' ',max);cut=sp>max*.4?sp+1:max;}out.push(s.slice(0,cut).trim());s=s.slice(cut).trim();}if(s)out.push(s);return out;}
+function bkCss(o,P,pal,fb,fh,G){const bw=o.color==='bw',w=P.w,h=P.h;
+const pos=(cls,l)=>`.pg.${cls} .in,.pg.${cls} .hd,.pg.${cls} .ft{left:${l}mm}`;
+return `:root{--acc:${pal.acc};--acc2:${pal.acc2};--bg:${pal.bg};--ink:${pal.ink};--rule:${pal.rule};--tint:${pal.tint};--fh:${fh};--fb:${fb}}
+@page{size:${w}mm ${h}mm;margin:0}
+*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#d9d5cc;color:var(--ink);font:${P.fs}pt/${P.lh} var(--fb);hyphens:auto;-webkit-hyphens:auto}
+.pg{position:relative;width:${w}mm;height:${h}mm;background:var(--bg);overflow:hidden;margin:8mm auto;box-shadow:0 2px 14px rgba(0,0,0,.28);break-after:page;page-break-after:always}
+.pg:last-child{break-after:auto;page-break-after:auto}
+@media print{body{background:none}.pg{margin:0;box-shadow:none}}
+.pg .in{position:absolute;top:${P.top}mm;width:${G.cw}mm;height:${G.ch}mm;overflow:hidden}
+.pg .hd,.pg .ft{position:absolute;width:${G.cw}mm;font:italic ${P.fs-1.6}pt var(--fb);color:var(--acc2)}
+.pg .hd{top:${P.hf}mm;border-bottom:.25mm solid var(--rule);padding-bottom:1mm;display:flex;justify-content:space-between;gap:4mm}
+.pg .ft{bottom:${P.hf}mm;text-align:center;font-style:normal;font-size:${P.fs-.4}pt;color:var(--acc)}
+${pos('R',G.lR)}${pos('L',G.lL)}
+${G.print?'.pg.R .ft{text-align:right}.pg.L .ft{text-align:left}':''}
+.b{display:flow-root}
+a{color:inherit;text-decoration:none}
+.chap{padding:${P.h>250?18:10}mm 0 6mm;text-align:center}.chap .rn{font:700 ${P.h>250?46:34}pt/1 var(--fh);color:var(--acc2);opacity:.55}.chap h1{font:700 ${P.h>250?27:21}pt/1.15 var(--fh);color:var(--acc);margin:2mm 0 2mm}.chap .n{font-style:italic;color:var(--acc2)}.chap .hr{width:42mm;height:.5mm;background:var(--acc2);margin:4mm auto 0}
+.pn{padding-bottom:1.5mm}.pn.sep{border-top:.35mm solid var(--rule);padding-top:5mm;margin-top:3mm}
+.ph{display:flex;gap:6mm;align-items:flex-end;padding-bottom:3mm;border-bottom:.35mm solid var(--rule);margin-bottom:3mm}
+.pf{width:${P.ph[0]}mm;height:${P.ph[1]}mm;flex:none;border:.4mm solid var(--acc2);padding:.9mm;background:#fff}.pf img{width:100%;height:100%;object-fit:cover;display:block}
+.ini{width:${P.ph[0]*.55}mm;height:${P.ph[0]*.55}mm;flex:none;border-radius:50%;border:.4mm solid var(--acc2);display:flex;align-items:center;justify-content:center;font:700 ${P.h>250?22:17}pt var(--fh);color:var(--acc);background:var(--tint)}
+.pt{flex:1;min-width:0}.pt h2{font:700 ${P.h>250?19:15.5}pt/1.15 var(--fh);color:var(--acc);margin:0 0 1.2mm}.life{font:italic ${P.h>250?12:10.5}pt var(--fh);color:var(--acc2)}.aka{font-size:.88em;color:var(--acc2);margin-top:.8mm}.pt .orn{color:var(--acc2);margin-top:1mm;font-size:11pt}
+dl.fx{display:grid;grid-template-columns:max-content 1fr;gap:.6mm 4mm;margin:0 0 2.5mm;padding:2.2mm 3.2mm;background:var(--tint);border-left:.9mm solid var(--acc2)}
+dl.fx dt{color:var(--acc2);font-weight:700;font-size:.9em}dl.fx dd{margin:0}
+.fam .fr{display:flex;gap:3mm;padding:.8mm 0;border-bottom:.2mm dotted var(--rule)}.fam .fr b{flex:none;width:${P.lab}mm;color:var(--acc2);font-size:.9em}.fam .fr span{flex:1;min-width:0}
+h3.sh{font:700 ${P.fs+1}pt var(--fh);color:var(--acc);text-transform:uppercase;letter-spacing:.07em;margin:4mm 0 1.5mm;display:flex;align-items:center;gap:3mm}h3.sh::after{content:'';flex:1;border-top:.3mm solid var(--rule)}
+.ev{display:flex;gap:3mm;padding:.5mm 0 .5mm 3mm;margin-left:1.5mm;border-left:.5mm solid var(--acc2);position:relative}.ev::before{content:'';position:absolute;left:-1.25mm;top:2.1mm;width:2mm;height:2mm;border-radius:50%;background:var(--acc2)}.ev .d{flex:none;width:${P.lab-4}mm;font-weight:700;color:var(--acc)}
+.sp p{margin:0 0 1.6mm;text-align:justify;text-indent:5mm}.sp p.c{text-indent:0}.sp p.dc::first-letter{font:700 2.7em/.8 var(--fh);float:left;color:var(--acc);padding:.8mm 1.4mm 0 0}
+.sr{font-size:.92em;color:#444;padding:.2mm 0 .2mm 4mm;position:relative}.sr::before{content:'•';position:absolute;left:0;color:var(--acc2)}
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:4mm;padding-bottom:2mm}figure.gi{margin:0;break-inside:avoid}figure.gi img{width:100%;height:${P.gal}mm;object-fit:contain;background:var(--tint);border:.3mm solid var(--rule);display:block}figure.gi figcaption{font-size:.82em;text-align:center;color:var(--acc2);height:4.5mm;overflow:hidden}
+.tc h4{font:700 ${P.fs+.6}pt var(--fh);color:var(--acc);margin:3mm 0 1mm;border-bottom:.3mm solid var(--rule)}.te{display:flex;align-items:baseline;gap:1.5mm;height:${P.ie+.6}mm;line-height:${P.ie+.6}mm;overflow:hidden;white-space:nowrap}.te a{flex:none;max-width:78%;overflow:hidden;text-overflow:ellipsis}.te i{flex:1;border-bottom:.25mm dotted var(--acc2);transform:translateY(-.8mm)}.te s{text-decoration:none;color:var(--acc2);font-size:.88em}.te b{flex:none;font-weight:400;color:var(--acc)}
+.th{font:700 ${P.h>250?24:19}pt/1.2 var(--fh);color:var(--acc);margin:0 0 4mm;height:${P.h>250?14:11}mm}
+.cols{column-count:2;column-gap:8mm;column-fill:auto}.ie{display:flex;align-items:baseline;gap:1.5mm;height:${P.ie}mm;line-height:${P.ie}mm;overflow:hidden;white-space:nowrap;break-inside:avoid}.ie span{flex:none;max-width:80%;overflow:hidden;text-overflow:ellipsis}.ie i{flex:1;border-bottom:.25mm dotted var(--acc2);transform:translateY(-.8mm)}.ie b{flex:none;font-weight:400;color:var(--acc);font-size:.92em}
+.cv{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:${P.h>250?35:24}mm ${P.h>250?30:20}mm}.cv::before{content:'';position:absolute;inset:${P.h>250?12:9}mm;border:.55mm solid var(--acc2)}.cv::after{content:'';position:absolute;inset:${P.h>250?15:11.5}mm;border:.2mm solid var(--acc2)}
+.cv .orn{font-size:${P.h>250?46:34}pt;color:var(--acc2);margin-bottom:10mm}.cv h1{font:700 ${P.h>250?38:28}pt/1.15 var(--fh);color:var(--acc);margin:0}.cv .hr{width:55mm;height:.6mm;background:var(--acc2);margin:10mm 0}.cv .sub{font:italic ${P.h>250?17:13}pt var(--fh);color:var(--acc2);margin-bottom:5mm}.cv .sub2{font-size:${P.h>250?13:10.5}pt;color:var(--ink)}.cv .foot{position:absolute;bottom:${P.h>250?24:18}mm;left:0;right:0;font-size:${P.h>250?10:8.5}pt;color:var(--acc2)}
+.nt{padding-top:4mm}.nt .ln{height:${P.ie+2.2}mm;border-bottom:.2mm solid var(--rule)}.nt h3{font:italic 13pt var(--fh);color:var(--acc2);text-align:center;margin:0 0 4mm}
+.tl{position:absolute;left:0;top:0;transform-origin:0 0}.tl img{width:100%;height:100%;display:block}
+${bw?'.pf img,figure.gi img{filter:grayscale(1)}.pf{background:#fff}.ini{background:#fff}':''}`;}
+async function bkMeasure(css,cwmm,htmls){const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-99999px;top:0;width:'+(cwmm+20)+'mm;height:800px;border:0;visibility:hidden';document.body.appendChild(fr);
+const d=fr.contentDocument;d.open();const px='data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+d.write('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><style>'+css+'</style></head><body><div style="width:'+cwmm+'mm">'+htmls.map(x=>'<div class="b">'+x.replace(/src="data:[^"]*"/g,'src="'+px+'"')+'</div>').join('')+'</div></body></html>');d.close();
+await new Promise(r=>setTimeout(r,80));if(d.fonts&&d.fonts.ready)try{await d.fonts.ready;}catch(e){}
+const hs=[...d.querySelectorAll('body>div>.b')].map(e=>e.getBoundingClientRect().height);fr.remove();return hs;}
+function bkPack(items,hs,cap,base,recto){const pages=[];let cur=null,y=0;const np=()=>{cur={idx:[]};pages.push(cur);y=0;};
+for(let i=0;i<items.length;i++){const b=items[i];let need=hs[i];if(b.keep){let j=i;while(items[j].keep&&j+1<items.length&&j-i<3){j++;need+=hs[j];}}
+const forced=cur&&cur.idx.length>0&&(b.brk==='page'||b.brk==='recto'||(b.brk==='soft'&&y>cap*.5));
+if(!cur||forced||(y+need>cap&&cur.idx.length>0)){np();if(recto&&b.brk==='recto'&&((base+pages.length)%2===0)){cur.blank=true;np();}}
+cur.idx.push(i);y+=hs[i];}return pages;}
 async function bkHtml(o,progress){
-const T=BK_TH[o.theme]||BK_TH.classic,fb=BK_FONT[o.font]||BK_FONT.serif;
+const P=BK_PP[o.paper]||BK_PP.a4,bw=o.color==='bw',print=o.purpose==='print',th=BK_TH[bw?'mono':(o.theme==='modern'?'modern':'classic')],pal=BK_PAL[bw?'mono':(o.theme==='modern'?'modern':'classic')],fb=BK_FONT[o.font]||BK_FONT.serif,fh=th.fh;
+const G={print,cw:P.w-(print?P.gut+P.out:2*P.side),ch:P.h-P.top-P.bot,lR:print?P.gut:P.side,lL:print?P.out:P.side};
+const css=bkCss(o,P,pal,fb,fh,G),capPx=(G.ch-1.5)*96/25.4;
 let list=[...people.values()];if(o.onlyHl&&hl)list=list.filter(p=>hl.set.has(p.id));
 const inSet=new Set(list.map(p=>p.id)),gen=computeGen(),nameSort=(a,b)=>fullName(a).localeCompare(fullName(b),'ru');
 let chapters=[];
 if(o.order==='gen'){const m=new Map();for(const p of list){const g=gen.get(p.id)||0;if(!m.has(g))m.set(g,[]);m.get(g).push(p);}
-const rom=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];[...m.keys()].sort((a,b)=>a-b).forEach((g,i)=>chapters.push({t:'Поколение '+(rom[i]||i+1),ps:m.get(g).sort((a,b)=>(a.birth||'9999').localeCompare(b.birth||'9999')||nameSort(a,b))}));}
+const rom=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV'];[...m.keys()].sort((a,b)=>a-b).forEach((g,i)=>chapters.push({t:'Поколение '+(rom[i]||i+1),rn:rom[i]||String(i+1),ps:m.get(g).sort((a,b)=>(a.birth||'9999').localeCompare(b.birth||'9999')||nameSort(a,b))}));}
 else if(o.order==='birth')chapters=[{t:'Люди рода по году рождения',ps:list.sort((a,b)=>(a.birth||'9999').localeCompare(b.birth||'9999')||nameSort(a,b))}];
 else chapters=[{t:'Люди рода по алфавиту',ps:list.sort(nameSort)}];
 const link=id=>{const p=people.get(id);if(!p)return'';return inSet.has(id)?'<a href="#p'+id+'">'+bkEsc(fullName(p))+'</a>':bkEsc(fullName(p));};
 const names=ids=>[...new Set(ids)].filter(i=>people.has(i));
-const person=p=>{let h='<section class="person'+(o.newpage?' np':'')+'" id="p'+p.id+'">';
-if(p.photo)h+='<figure class="photo"><img src="'+p.photo+'" alt=""></figure>';
-h+='<h2>'+bkEsc(fullName(p))+'</h2>';const lf=bkLife(p);if(lf)h+='<div class="life">'+bkEsc(lf)+'</div>';
-const f=[];const add=(k,v)=>{if(v)f.push('<dt>'+bkEsc(k)+'</dt><dd>'+bkEsc(v)+'</dd>');};
+const rich=p=>!!p.photo||(p.notes||'').length>350||(p.events||[]).length>3||(p.gallery||[]).length>0;
+const blocks=[];let curCh='';
+const push=(html,opt)=>{blocks.push(Object.assign({html,ch:curCh},opt||{}));};
+const maxChunk=P.h>250?520:380;
+for(const ch of chapters){curCh=ch.t;
+push('<div class="chap">'+(ch.rn?'<div class="rn">'+bkEsc(ch.rn)+'</div>':'')+'<h1>'+bkEsc(ch.t)+'</h1><div class="n">человек: '+ch.ps.length+'</div><div class="hr"></div></div>',{brk:print?'recto':'page',cls:'chap',keep:true});
+let firstP=true;
+for(const p of ch.ps){const lf=bkLife(p),f=[];const add=(k,v)=>{if(v)f.push('<dt>'+bkEsc(k)+'</dt><dd>'+bkEsc(v)+'</dd>');};
 add('Пол',p.gender==='М'?'мужской':p.gender==='Ж'?'женский':'');add('Родился(ась)',[dBirth(p),p.place].filter(Boolean).join(', '));add('Умер(ла)',[dDeath(p),p.deathPlace].filter(Boolean).join(', '));add('Захоронение',p.burial);
 const ag=ageOf(p);if(ag)add(p.death?'Прожито':'Возраст',ag.n+' '+yearsWord(ag.n)+(ag.approx?' (по годам)':''));
 if((p.tags||[]).length)add('Метки',p.tags.join(', '));for(const k of Object.keys(p.custom||{}))add(k,p.custom[k]);
-if(f.length)h+='<dl class="facts">'+f.join('')+'</dl>';
 const par=names(parentsOf(p.id)),sps=names(spousesOf(p.id)),chs=names(rels.filter(r=>r.kind==='parent'&&r.a===p.id).map(r=>r.b)),sib=names(par.flatMap(a=>rels.filter(r=>r.kind==='parent'&&r.a===a).map(r=>r.b)).filter(i=>i!==p.id));
-if(par.length||sps.length||chs.length||sib.length){h+='<h3>Семья</h3><dl class="facts">';
-if(par.length)h+='<dt>Родители</dt><dd>'+par.map(link).join(', ')+'</dd>';
-if(sps.length)h+='<dt>Супруг(а)</dt><dd>'+sps.map(s=>link(s)+bkEsc(spouseSuffix(spouseRel(p.id,s)))).join('<br>')+'</dd>';
-if(chs.length)h+='<dt>Дети</dt><dd>'+chs.map(link).join(', ')+'</dd>';
-if(sib.length)h+='<dt>Братья и сёстры</dt><dd>'+sib.map(link).join(', ')+'</dd>';h+='</dl>';}
+const fam=[];const fr=(k,v)=>fam.push('<div class="fr"><b>'+k+'</b><span>'+v+'</span></div>');
+if(par.length)fr('Родители',par.map(link).join(', '));if(sps.length)fr('Супруг(а)',sps.map(s=>link(s)+bkEsc(spouseSuffix(spouseRel(p.id,s)))).join('<br>'));if(chs.length)fr('Дети',chs.map(link).join(', '));if(sib.length)fr('Братья и сёстры',sib.map(link).join(', '));
+const alt=(p.alt||[]).map(a=>a.n).join(', ');
+const ini=(fullName(p).trim()[0]||'?').toUpperCase();
+const head='<div class="pn'+((o.layout==='page'||(o.layout!=='flow'&&rich(p))||firstP)?'':' sep')+'" id="p'+p.id+'"><div class="ph">'+(p.photo?'<figure class="pf" style="margin:0"><img src="'+p.photo+'" alt=""></figure>':'<div class="ini">'+bkEsc(ini)+'</div>')+'<div class="pt"><h2>'+bkEsc(fullName(p))+'</h2>'+(lf?'<div class="life">'+bkEsc(lf)+'</div>':'')+(alt?'<div class="aka">также: '+bkEsc(alt)+'</div>':'')+'<div class="orn">❦</div></div></div>'+(f.length?'<dl class="fx">'+f.join('')+'</dl>':'')+'</div>';
+const pb=o.layout==='page'?'page':(rich(p)?'soft':undefined);
+push(head,{pid:p.id,brk:firstP?undefined:pb,keep:true,cls:'head'});
+fam.forEach(r=>push('<div class="fam">'+r+'</div>'));
 const ev=(p.events||[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-if(ev.length){h+='<h3>События жизни</h3><ul class="tl">'+ev.map(e=>'<li><span class="d">'+bkEsc(fmtDate(e.date)||'—')+'</span><span>'+bkEsc([e.type,e.place,e.text].filter(Boolean).join(' · '))+'</span></li>').join('')+'</ul>';}
-if(o.notes&&p.notes)h+='<h3>Рассказ</h3><div class="notes">'+p.notes.split(/\n+/).map(t=>'<p>'+bkEsc(t)+'</p>').join('')+'</div>';
+if(ev.length){push('<h3 class="sh">События жизни</h3>',{keep:true});ev.forEach(e=>push('<div class="ev"><span class="d">'+bkEsc(fmtDate(e.date)||'—')+'</span><span>'+bkEsc([e.type,e.place,e.text].filter(Boolean).join(' · '))+'</span></div>'));}
+if(o.notes&&p.notes){push('<h3 class="sh">Рассказ</h3>',{keep:true});let fp=true;for(const para of p.notes.split(/\n+/).filter(t=>t.trim())){bkChunks(para,maxChunk).forEach((c,i)=>{push('<div class="sp"><p class="'+(i>0||!fp?'c ':'')+(fp&&i===0?'dc':'')+'">'+bkEsc(c)+'</p></div>');});fp=false;}}
 if(o.src){const sr=[p.birthSrc&&'Рождение: '+p.birthSrc,p.deathSrc&&'Смерть: '+p.deathSrc,p.sources&&'Прочее: '+p.sources];for(const s of sps){const r=spouseRel(p.id,s);if(r&&r.src)sr.push('Союз с '+fullName(people.get(s))+': '+r.src);}
-const s2=sr.filter(Boolean);if(s2.length)h+='<h3>Источники</h3><ul class="src">'+s2.map(t=>'<li>'+bkEsc(t)+'</li>').join('')+'</ul>';}
+const s2=sr.filter(Boolean);if(s2.length){push('<h3 class="sh">Источники</h3>',{keep:true});s2.forEach(t=>push('<div class="sr">'+bkEsc(t)+'</div>'));}}
 if(o.gal){const g=p.gallery||[],gi=g.filter(x=>(x.mime||'').startsWith('image/')),gd=g.filter(x=>!(x.mime||'').startsWith('image/'));
-if(gi.length)h+='<h3>Фотографии</h3><div class="gal">'+gi.map(x=>'<figure><img src="'+x.data+'" alt=""><figcaption>'+bkEsc(x.cap||x.name)+'</figcaption></figure>').join('')+'</div>';
-if(gd.length)h+='<h3>Документы</h3><ul class="src">'+gd.map(x=>'<li>'+bkEsc((x.cap?x.cap+' — ':'')+x.name)+'</li>').join('')+'</ul>';}
-return h+'</section>';};
-let treeImg='';if(o.tree){const c=await renderAll(3600,o.onlyHl&&hl?hl.set:null);if(c)treeImg=c.toDataURL('image/jpeg',.88);}
+if(gi.length){push('<h3 class="sh">Фотографии</h3>',{keep:true});for(let i=0;i<gi.length;i+=2)push('<div class="gr">'+gi.slice(i,i+2).map(x=>'<figure class="gi"><img src="'+x.data+'" alt=""><figcaption>'+bkEsc(x.cap||x.name||'')+'</figcaption></figure>').join('')+'</div>');}
+if(gd.length){push('<h3 class="sh">Документы</h3>',{keep:true});gd.forEach(x=>push('<div class="sr">'+bkEsc((x.cap?x.cap+' — ':'')+x.name)+'</div>'));}}
+firstP=false;}}
+if(progress)progress(1,3);await new Promise(r=>setTimeout(r));
+// схема рода: плитки
+let tiles=[];
+if(o.tree){const ps=list.filter(p=>p.x!=null);if(ps.length){const M=40,minx=Math.min(...ps.map(p=>p.x))-M,miny=Math.min(...ps.map(p=>p.y))-M,wW=Math.max(...ps.map(p=>p.x))+CW+M-minx,hW=Math.max(...ps.map(p=>p.y))+CH+M-miny;
+const availW=G.ch,availH=G.cw,ov=8;let cardMm=P.h>250?34:27,cols,rows;
+for(let it=0;it<8;it++){const k=cardMm/CW,wm=wW*k,hm=hW*k;cols=Math.max(1,Math.ceil((wm-ov)/(availW-ov)));rows=Math.max(1,Math.ceil((hm-ov)/(availH-ov)));if(cols*rows<=12||cardMm<=18)break;cardMm*=.85;}
+const k=cardMm/CW,wm=wW*k,hm=hW*k;if(cols*rows===1){const f=Math.min(availW/wm,availH/hm,1.6);cardMm*=f;}
+const kk=cardMm/CW,Wm=wW*kk,Hm=hW*kk,pxmm=Math.min(9,7800/Math.max(Wm,Hm));
+const cv0=await renderAll(Math.ceil(Math.max(Wm,Hm)*pxmm),o.onlyHl&&hl?hl.set:null);
+if(cv0){const sc=cv0.width/Wm;const tw=Math.round(availW*sc),th2=Math.round(availH*sc);
+for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const sx=Math.round(c*(availW-(cols>1?ov:0))*sc),sy=Math.round(r*(availH-(rows>1?ov:0))*sc);const t=document.createElement('canvas');t.width=tw;t.height=th2;const g=t.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,tw,th2);g.drawImage(cv0,sx,sy,tw,th2,0,0,tw,th2);tiles.push({url:t.toDataURL('image/jpeg',.86),c:c+1,r:r+1,cols,rows});}}}}
+// оглавление
+const tocB=[];
+for(const ch of chapters){tocB.push({html:'<div class="tc"><h4>'+bkEsc(ch.t)+'</h4></div>',keep:true,t:1});ch.ps.forEach(p=>tocB.push({html:'<div class="te" data-p="'+p.id+'"><a href="#p'+p.id+'">'+bkEsc(fullName(p))+'</a><i></i><s>'+bkEsc(bkLife(p))+'</s><b>000</b></div>',t:1,pid:p.id}));}
+const headTitle='<h1 class="th">Оглавление</h1>';
+const mh=await bkMeasure(css,G.cw,[headTitle,...tocB.map(b=>b.html),...blocks.map(b=>b.html)]);
+if(progress)progress(2,3);
+const hT=mh[0],hToc=mh.slice(1,1+tocB.length),hBody=mh.slice(1+tocB.length);
+hBody.forEach((v,i)=>{if(v>capPx){blocks[i].html='<div style="max-height:'+Math.floor(capPx)+'px;overflow:hidden">'+blocks[i].html+'</div>';hBody[i]=capPx;}});
+const tocItems=[{html:headTitle,keep:true},...tocB];const tocPages=bkPack(tocItems,[hT,...hToc],capPx,0,false);
+const front=1+(print?1:0)+tocPages.length+tiles.length;
+const bodyPages=bkPack(blocks,hBody,capPx,front,print);
+const startPg=new Map(),pgOf=[];bodyPages.forEach((pg,k)=>pg.idx.forEach(i=>{if(blocks[i].pid!=null&&!startPg.has(blocks[i].pid))startPg.set(blocks[i].pid,front+k+1);}));
+// указатели
+const idxPages=[];let nextNo=front+bodyPages.length+1;
+const mkIndex=(title,ent)=>{if(!ent.length||!o.index)return;if(print&&nextNo%2===0){idxPages.push({blank:true});nextNo++;}
+const rowsFirst=Math.floor((G.ch-(P.h>250?18:15))/P.ie),rowsOther=Math.floor(G.ch/P.ie);let k=0,pgn=0;
+while(k<ent.length){const rr=(pgn===0?rowsFirst:rowsOther);const cap=rr*2,sl=ent.slice(k,k+cap);k+=cap;
+idxPages.push({html:(pgn===0?'<h1 class="th">'+bkEsc(title)+'</h1>':'')+'<div class="cols" style="height:'+(rr*P.ie)+'mm">'+sl.map(e=>'<div class="ie"><span>'+bkEsc(e.n)+'</span><i></i><b>'+e.p+'</b></div>').join('')+'</div>',title:title});nextNo++;pgn++;}};
+const nm=[...startPg.entries()].map(([id,pg])=>({n:fullName(people.get(id)),p:pg})).sort((a,b)=>a.n.localeCompare(b.n,'ru'));
+mkIndex('Указатель имён',nm);
+const plc=new Map();for(const p of list){const pg=startPg.get(p.id);if(!pg)continue;const ps=[p.place,p.deathPlace,p.burial,...(p.events||[]).map(e=>e.place)].filter(Boolean);for(const pl of ps){const key=norm(pl);if(!plc.has(key))plc.set(key,{n:pl.trim(),s:new Set()});plc.get(key).s.add(pg);}}
+const pl=[...plc.values()].map(x=>({n:x.n,p:[...x.s].sort((a,b)=>a-b).slice(0,5).join(', ')+(x.s.size>5?'…':'')})).sort((a,b)=>a.n.localeCompare(b.n,'ru'));
+mkIndex('Указатель мест',pl);
+let total=front+bodyPages.length+idxPages.length;
+// сборка
+const out=[];const sheet=(n,cls,inner,hd,ft)=>'<section class="pg '+((n%2)?'R':'L')+(cls?' '+cls:'')+'" data-n="'+n+'">'+(hd?'<div class="hd">'+hd+'</div>':'')+(inner==null?'':'<div class="in">'+inner+'</div>')+(ft===false?'':'<div class="ft">'+n+'</div>')+'</section>';
 const today=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
-let body='<section class="cover"><div class="orn">❦</div><h1>'+bkEsc(o.title)+'</h1><div class="hr"></div>'+(o.sub?'<div class="sub">'+bkEsc(o.sub)+'</div>':'')+(treeName?'<div class="sub2">'+bkEsc(treeName)+'</div>':'')+'<div class="foot">Составлено '+today+' · человек в книге: '+list.length+'</div></section>';
-body+='<section class="toc"><h1 class="chap first">Оглавление</h1>';
-if(treeImg)body+='<div class="tocrow"><a href="#tree">Схема рода</a></div>';
-for(const ch of chapters){body+='<h4>'+bkEsc(ch.t)+'</h4><ul>'+ch.ps.map(p=>'<li><a href="#p'+p.id+'">'+bkEsc(fullName(p))+'</a><span>'+bkEsc(bkLife(p))+'</span></li>').join('')+'</ul>';}body+='</section>';
-if(treeImg)body+='<section class="treepg" id="tree"><h1 class="chap nobreak">Схема рода</h1><img src="'+treeImg+'" alt=""></section>';
-let n=0;for(const ch of chapters){body+='<h1 class="chap">'+bkEsc(ch.t)+'</h1>';for(const p of ch.ps){body+=person(p);n++;if(progress&&n%5===0){progress(n,list.length);await new Promise(r=>setTimeout(r));}}}
-const css=`:root{--acc:${T.acc};--acc2:${T.acc2};--bg:${T.bg};--ink:${T.ink};--rule:${T.rule};--fh:${T.fh};--fb:${fb}}
-@page{size:A4;margin:20mm 17mm 22mm;@bottom-center{content:counter(page);font:10pt ${fb};color:${T.acc}}@top-center{content:"${bkEsc(o.title).replace(/"/g,'')}";font:italic 9pt ${fb};color:${T.acc2}}}
-@page :first{margin:0;@bottom-center{content:none}@top-center{content:none}}
-@page tree{size:A4 landscape;margin:12mm}
-*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#e9e6df;color:var(--ink);font:11.5pt/1.55 var(--fb)}
-.cover,.toc,.treepg,.person,.chap{background:var(--bg)}
-.cover{position:relative;width:210mm;height:297mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:35mm 30mm;break-after:page;margin:0 auto}
-.cover::before{content:'';position:absolute;inset:12mm;border:1.6px solid var(--acc2)}.cover::after{content:'';position:absolute;inset:15mm;border:.6px solid var(--acc2)}
-.cover .orn{font-size:46pt;color:var(--acc2);margin-bottom:12mm}.cover h1{font:700 40pt/1.15 var(--fh);color:var(--acc);margin:0}.cover .hr{width:60mm;height:2px;background:var(--acc2);margin:12mm 0}
-.cover .sub{font:italic 18pt/1.4 var(--fh);color:var(--ink)}.cover .sub2{margin-top:6mm;font-size:13pt;color:var(--acc2)}.cover .foot{position:absolute;bottom:26mm;left:0;right:0;font-size:10.5pt;color:var(--acc2)}
-.toc{max-width:210mm;margin:0 auto;padding:0 0 10mm;break-after:page}.chap{font:700 26pt/1.2 var(--fh);color:var(--acc);text-align:center;margin:0 auto;padding:30mm 0 8mm;max-width:210mm;break-before:page;break-after:avoid}
-.chap::after{content:'';display:block;width:40mm;height:2px;background:var(--acc2);margin:5mm auto 0}.chap.first,.chap.nobreak{break-before:auto;padding-top:0}
-.toc h4{font:700 14pt var(--fh);color:var(--acc);margin:7mm 0 2mm;border-bottom:1px solid var(--rule);break-after:avoid}.toc ul{list-style:none;margin:0;padding:0;columns:2;column-gap:10mm}
-.toc li{display:flex;justify-content:space-between;gap:6px;break-inside:avoid;padding:.6mm 0;font-size:10.5pt}.toc li span{color:var(--acc2);font-size:9.5pt;white-space:nowrap}.tocrow{margin:3mm 0;font-size:11pt}
-a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--acc2)}.toc a{border:0}
-.treepg{page:tree;break-before:page;text-align:center}.treepg img{max-width:100%;max-height:148mm;object-fit:contain}
-.person{max-width:210mm;margin:0 auto;padding:0 0 6mm}.person.np{break-before:page}.chap+.person.np{break-before:auto}.person h2{font:700 25pt/1.2 var(--fh);color:var(--acc);margin:0;break-after:avoid}
-.life{font:italic 13pt var(--fh);color:var(--acc2);margin:1.5mm 0 5mm}.photo{float:right;width:50mm;margin:0 0 4mm 7mm;padding:2.2mm;background:#fff;border:1px solid var(--rule);box-shadow:1.5px 2px 5px #0002}.photo img{display:block;width:100%;height:auto}
-.person h3{font:700 13pt var(--fh);color:var(--acc);border-bottom:1px solid var(--rule);margin:6mm 0 2.5mm;padding-bottom:1mm;break-after:avoid;clear:none}
-dl.facts{display:grid;grid-template-columns:36mm 1fr;gap:1.2mm 5mm;margin:0}dl.facts dt{color:var(--acc);font-weight:600}dl.facts dd{margin:0}
-.tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:28mm 1fr;gap:4mm;padding:.8mm 0;break-inside:avoid}.tl .d{color:var(--acc);font-weight:600}
-.notes p{margin:0 0 2.5mm;text-align:justify;hyphens:auto}.notes p:first-of-type::first-letter{font:700 2.7em/.85 var(--fh);float:left;color:var(--acc);margin:.08em .1em 0 0}
-ul.src{margin:0;padding-left:5mm;font-size:10pt;color:#444}.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.gal figure{margin:0;break-inside:avoid}.gal img{width:100%;height:44mm;object-fit:cover;border:1px solid var(--rule);background:#fff}.gal figcaption{font-size:9pt;color:#555;margin-top:1mm}
-@media screen{body{padding:12mm 0}.cover,.toc,.treepg,.person,.chap{box-shadow:0 1px 6px #0002}.person,.toc{padding:14mm 16mm}.chap{padding-top:14mm}.treepg{padding:10mm}.cover{margin-bottom:6mm}.toc,.person,.treepg,.chap{margin-bottom:6mm}}`;
-return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>'+bkEsc(o.title)+'</title><style>'+css+'</style></head><body>'+body+'</body></html>';}
+out.push('<section class="pg R cv" data-n="1"><div class="orn">❦</div><h1>'+bkEsc(o.title)+'</h1><div class="hr"></div>'+(o.sub?'<div class="sub">'+bkEsc(o.sub)+'</div>':'')+(treeName?'<div class="sub2">'+bkEsc(treeName)+'</div>':'')+'<div class="foot">Составлено '+today+' · человек в книге: '+list.length+'</div></section>');
+let n=1;if(print){n++;out.push('<section class="pg L" data-n="2"></section>');}
+const ttl=bkEsc(o.title),hdrFor=(num,chapTitle)=>print?((num%2)?'<span></span><span>'+bkEsc(chapTitle||'')+'</span>':'<span>'+ttl+'</span><span></span>'):'<span>'+ttl+'</span><span>'+bkEsc(chapTitle||'')+'</span>';
+tocPages.forEach((pg,k)=>{n++;const inner=pg.idx.map(i=>{const b=tocItems[i];let h=b.html;if(b.pid!=null)h=h.replace('<b>000</b>','<b>'+(startPg.get(b.pid)||'')+'</b>');return '<div class="b">'+h+'</div>';}).join('');out.push(sheet(n,'',inner,hdrFor(n,'Оглавление')));});
+tiles.forEach((t,k)=>{n++;const lab='Схема рода'+(tiles.length>1?' · лист '+(k+1)+' из '+tiles.length+' (ряд '+t.r+', столбец '+t.c+')':'');
+out.push(sheet(n,'',`<div class="tl" style="width:${G.ch}mm;height:${G.cw}mm;transform:translateX(${G.cw}mm) rotate(90deg)"><img src="${t.url}" alt=""></div>`,hdrFor(n,lab)));});
+let lastCh='';
+bodyPages.forEach((pg,k)=>{n++;if(pg.blank){out.push('<section class="pg '+((n%2)?'R':'L')+'" data-n="'+n+'"></section>');return;}
+const first=blocks[pg.idx[0]];const chap=first.ch;const opener=first.cls==='chap';
+out.push(sheet(n,'',pg.idx.map(i=>'<div class="b">'+blocks[i].html+'</div>').join(''),opener?'':hdrFor(n,chap)));});
+idxPages.forEach(ip=>{n++;if(ip.blank){out.push('<section class="pg '+((n%2)?'R':'L')+'" data-n="'+n+'"></section>');return;}out.push(sheet(n,'',ip.html,hdrFor(n,ip.title)));});
+if(print){while(out.length%4!==0){n++;const k=out.length;out.push('<section class="pg '+((n%2)?'R':'L')+'" data-n="'+n+'"><div class="in nt"><h3>Для заметок</h3>'+Array.from({length:Math.floor((G.ch-14)/(P.ie+2.2))},()=>'<div class="ln"></div>').join('')+'</div></section>');}}
+const pw=P.w*96/25.4;
+const js='<scr'+'ipt>(function(){var W='+(pw+30)+';function f(){document.body.style.zoom=Math.min(1,document.documentElement.clientWidth/W)}f();addEventListener("resize",f);addEventListener("beforeprint",function(){document.body.style.zoom=1});addEventListener("afterprint",f)})()</scr'+'ipt>';
+return '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>'+bkEsc(o.title)+'</title><style>'+css+'</style></head><body>'+out.join('\n')+js+'</body></html>';}
+
 let _bkHtml='';
 const bkOv=document.createElement('div');bkOv.id='bkOv';bkOv.style.cssText='position:fixed;inset:0;z-index:25;background:#2b2f33;display:none;flex-direction:column';
-bkOv.innerHTML='<div style="display:flex;gap:8px;padding:8px;background:#11161a;align-items:center;color:#fff"><b style="margin-right:auto">Предпросмотр книги</b><span style="font-size:13px;opacity:.8">«Печать» → в окне выберите «Сохранить как PDF», поля «Нет», фон включить</span><button id="bkPrint" type="button">Печать / PDF</button><button id="bkSaveH" type="button">Скачать HTML</button><button id="bkClose" type="button">Закрыть</button></div><iframe id="bkFr" style="flex:1;border:0;background:#e9e6df"></iframe>';
+bkOv.innerHTML='<div style="display:flex;gap:8px;padding:8px;background:#11161a;align-items:center;color:#fff"><b style="margin-right:auto">Предпросмотр книги</b><span style="font-size:13px;opacity:.8">«Печать» → «Сохранить как PDF»; размер листа задан книгой, поля «Нет», фон включить</span><button id="bkPrint" type="button">Печать / PDF</button><button id="bkSaveH" type="button">Скачать HTML</button><button id="bkClose" type="button">Закрыть</button></div><iframe id="bkFr" style="flex:1;border:0;background:#e9e6df"></iframe>';
 document.body.appendChild(bkOv);
 bkOv.querySelectorAll('button').forEach(b=>b.style.cssText='padding:6px 12px;border:0;border-radius:5px;background:#52796f;color:#fff;cursor:pointer');
 $('#bkClose').onclick=()=>{bkOv.style.display='none';$('#bkFr').srcdoc='';_bkHtml='';};
 $('#bkPrint').onclick=()=>{const w=$('#bkFr').contentWindow;w.focus();w.print();};
 $('#bkSaveH').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([_bkHtml],{type:'text/html;charset=utf-8'}));a.download='family-book-'+new Date().toISOString().slice(0,10)+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000);};
+const syncBk=()=>{const bw=$('#bkColor').value==='bw';$('#bkTheme').disabled=bw;$('#bkTheme').style.opacity=bw?.5:1;};
+$('#bkColor').onchange=syncBk;
 $('#bBook').onclick=()=>{if(!people.size){toast('Древо пока пустое',2000);return;}const o=bkOpts();$('#bkTitle').value=o.title;$('#bkSub').value=o.sub;$('#bkTheme').value=o.theme;$('#bkFont').value=o.font;$('#bkOrder').value=o.order;
-$('#bkTree').checked=o.tree;$('#bkNotes').checked=o.notes;$('#bkSrc').checked=o.src;$('#bkGal').checked=o.gal;$('#bkNew').checked=o.newpage;$('#bkHl').checked=o.onlyHl&&!!hl;$('#bkHl').disabled=!hl;$('#bkHlL').style.opacity=hl?1:.5;$('#bkdlg').showModal();};
+$('#bkPaper').value=o.paper;$('#bkFor').value=o.purpose;$('#bkColor').value=o.color;$('#bkLay').value=o.layout;$('#bkIdx').checked=o.index;$('#bkTree').checked=o.tree;$('#bkNotes').checked=o.notes;$('#bkSrc').checked=o.src;$('#bkGal').checked=o.gal;syncBk();$('#bkHl').checked=o.onlyHl&&!!hl;$('#bkHl').disabled=!hl;$('#bkHlL').style.opacity=hl?1:.5;$('#bkdlg').showModal();};
 $('#bkGo').onclick=async()=>{const o=bkRead();$('#bkdlg').close();toast('Верстаю книгу…',60000);
 try{_bkHtml=await bkHtml(o,(i,n)=>toast('Верстаю книгу: '+i+' из '+n,60000));$('#bkFr').srcdoc=_bkHtml;bkOv.style.display='flex';toast('Книга готова. Проверьте вид и нажмите «Печать / PDF».',4000);}catch(e){toast('Не удалось собрать книгу: '+e.message,6000);}};
-$('#bkQuick').onclick=async()=>{bkRead();$('#bkdlg').close();toast('Собираю PDF…',60000);try{const b=await makeBook((i,n)=>{if(i%5===0)toast('Собираю PDF: '+i+' из '+n,60000);});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='family-book-'+new Date().toISOString().slice(0,10)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000);toast('PDF сохранён: '+(b.size/1048576).toFixed(1)+' МБ',5000);}catch(e){toast('Не удалось: '+e.message,6000);}};
 </script>
 <script>
 
@@ -1581,7 +1672,14 @@ const HELP=[
 {t:'Печать, книга, обмен',h:`<h3>Печать и PDF</h3>
 <p><b>Файл → Печать</b> и <b>Файл → PDF</b> выводят всё древо на один лист A4 (если включена подсветка ветки, программа спросит, печатать ли только её). Для большого древа есть <b>Файл → Плакат, PNG, SVG…</b>: PDF-плакат режет древо на листы A4 (укажите число листов по ширине), их можно распечатать и склеить; PNG даёт картинку большого размера; SVG векторный файл, не теряющий качества при увеличении.</p>
 <h3>Семейная книга</h3>
-<p><b>Файл → Семейная книга…</b>: обложка, оглавление, схема рода, главы и страница на каждого человека (фото, факты, семья, события, рассказ, источники). Можно выбрать название, оформление (классика, современное, строгое чёрно-белое), шрифт и порядок (по поколениям, по году рождения, по алфавиту). После <b>«Предпросмотр»</b> нажмите <b>«Печать / PDF»</b> и в окне печати выберите «Сохранить как PDF». Текст в таком PDF можно выделять, а ссылки на родственников кликабельны. Кнопка <b>«Быстрый PDF»</b> собирает книгу из картинок: быстрее, но текст выделить нельзя.</p>
+<p><b>Файл → Семейная книга…</b> собирает книгу из настоящих листов: в предпросмотре страницы выглядят так, как будут напечатаны. В окне настроек можно выбрать:</p>
+<ul><li><b>Формат листа:</b> A4 или A5.</li>
+<li><b>Печать:</b> «дома, на принтере» или «в типографии». Для типографии поля делаются зеркальными (внутреннее больше внешнего для переплёта), главы начинаются с правой страницы, число страниц дополняется до кратного четырём листами «Для заметок», номер страницы стоит у внешнего края.</li>
+<li><b>Цвет:</b> цветная или чёрно-белая (без заливок, фото в серых тонах, экономно для печати). Для цветной книги есть оформления «Классика» и «Современное».</li>
+<li><b>Размещение:</b> «автоматически» (люди с фото, длинным рассказом, многими событиями или галереей начинаются с новой страницы, если она уже заполнена больше чем наполовину; короткие карточки идут подряд, и пустых полустраниц почти нет) или «каждый человек с новой страницы».</li>
+<li><b>Порядок:</b> по поколениям (главы), по году рождения или по алфавиту; <b>шрифт</b> и состав: схема рода, рассказы, источники, фото и документы, указатели, только подсвеченная ветка.</li></ul>
+<p>В книге есть обложка, оглавление с номерами страниц, схема рода, главы и страницы людей (фото, факты, семья, события, рассказ, источники, фотографии), указатель имён и указатель мест с номерами страниц. Схема рода печатается на листах, повёрнутых так, чтобы читаться на обычной странице; большое древо делится на несколько листов с перекрытием 8 мм (его можно склеить), на каждом листе подписан номер и положение. Длинные рассказы переходят на следующую страницу по абзацам и предложениям.</p>
+<p>После <b>«Предпросмотр»</b> нажмите <b>«Печать / PDF»</b> и выберите «Сохранить как PDF»: размер листа задан самой книгой, поля выбирайте «Нет», фон включите. Текст в PDF можно выделять и искать, ссылки на родственников кликабельны. Кнопка «Быстрый PDF» убрана: единый вариант точнее и красивее. Если в книге скрыты живые люди (см. «Скрывать живых при экспорте»), они не попадают в неё.</p>
 <h3>Обмен с другими программами</h3>
 <ul><li><b>GEDCOM</b> (Файл → Экспорт или Импорт): стандартный формат других генеалогических программ. Фото и документы в него не входят.</li>
 <li><b>Таблица (CSV для Excel)</b>: <b>Файл → Экспорт → Таблица</b> сохраняет список людей (имя, пол, даты и места, метки, заметки, ID родителей и супругов). <b>Файл → Импорт и копии → Из таблицы (CSV)</b> добавляет людей к текущему древу: в первой строке нужны заголовки «Фамилия», «Имя» (или один столбец «ФИО»), по желанию «Отчество», «Пол», «Дата рождения», «Место рождения», «Дата смерти» и другие. Если есть столбец ID и столбцы с ID родителей или супругов, связи восстановятся. После импорта нажмите «Авто-раскладка». Импорт можно отменить кнопкой ↶.</li>
