@@ -959,7 +959,7 @@ renderTools();window.__renderTools=renderTools;
 const seen=()=>{try{return +localStorage.getItem('errSeen')||0;}catch(e){return 0;}};
 const it=mkItem('bErrLog','⚠︎','Журнал ошибок','Технические ошибки программы и отчёт для разработчика');after('bHelp',it,openErrLog);
 function updLbl(){const n=L.filter(e=>e.t>seen()).length;it.lastChild.textContent='Журнал ошибок'+(n?' ('+n+')':'');}
-let lastToast=0;window.addEventListener('errlog',()=>{updLbl();if(Date.now()-lastToast>60000){lastToast=Date.now();toast('Произошла ошибка. Подробности: Настройки → Журнал ошибок',5000);}});updLbl();
+let lastToast=0;window.addEventListener('errlog',()=>{updLbl();if(Date.now()-lastToast>60000){lastToast=Date.now();toast('Произошла ошибка. Подробности: Настройки → О программе → Журнал ошибок',5000);}});updLbl();
 function report(){const nb=__brokenRels().length;let s='Генеалогическое древо '+APP_VERSION+' ('+APP_DATE+')\nБраузер: '+navigator.userAgent+'\nЛюдей: '+people.size+', связей: '+rels.length+', пустых связей: '+nb+'\nЗаписей в журнале: '+L.length+'\n\n';
 L.slice().reverse().forEach((e,i)=>{s+=(i+1)+'. '+fmt(e.t)+(e.n>1?' (×'+e.n+')':'')+' ['+e.k+'] '+e.m+'\n   '+(e.s||'')+'\n   '+(e.st||'')+'\n   Перед этим нажимали: '+(e.bc||'—')+'\n';});if(!L.length)s+='Ошибок не зафиксировано.\n';return s;}
 function openErrLog(){try{localStorage.setItem('errSeen',String(Date.now()));}catch(e){}updLbl();
