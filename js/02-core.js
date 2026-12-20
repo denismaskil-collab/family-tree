@@ -65,7 +65,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='4.6.1',APP_DATE='20.12.2026';
+const APP_VERSION='4.7.0',APP_DATE='21.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -229,17 +229,50 @@ $('#bZo').onclick=()=>zoomAt(cv.clientWidth/2,cv.clientHeight/2,.8);
 
 function updateAct(){renderInfo();const a=$('#act');
 if(!sel||!people.has(sel)){a.style.display='none';a.dataset.sel='';return;}
-const key=sel+':'+msel.size+':'+(hl?hl.mode+hl.root:'')+':'+(window.__collKey?__collKey(sel):'');
+const key=sel+':'+msel.size+':'+(hl?hl.mode+hl.root:'')+':'+(window.__collKey?__collKey(sel):'')+':'+(localStorage.getItem('actPins')||'');
 if(a.dataset.sel===key){a.style.display='flex';return;}a.dataset.sel=key;a.style.display='flex';a.innerHTML='';
-const mk=(t,fn,cls)=>{const b=document.createElement('button');b.textContent=t;b.title=ACT_TIPS[t]||'';b.onclick=fn;if(cls)b.className=cls;a.appendChild(b);};
+const mk=(t,fn,cls)=>{const b=document.createElement('button');b.textContent=t;b.title=ACT_TIPS[t]||'';b.onclick=fn;if(cls)b.className=cls;a.appendChild(b);return b;};
 if(msel.size>1){const l=document.createElement('span');l.textContent='Выбрано: '+msel.size;l.style.cssText='align-self:center;margin:0 6px';a.appendChild(l);
 if(msel.size===2)mk('Родство между ними…',()=>openPair([...msel]));mk('В новое древо…',()=>extractBranch(new Set(msel),'Выбранные'));mk('Сбросить выбор',()=>{msel.clear();draw();});
 mk('Удалить выбранных',async()=>{if(confirm('Удалить выбранных ('+msel.size+') и все их связи?')){for(const id of [...msel])await deletePerson(id);msel.clear();sel=null;draw();}},'del');return;}
+const ACTK='actPins';
+const readActPins=()=>{try{const v=JSON.parse(localStorage.getItem(ACTK)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+const acts=[];
+acts.push({id:'link',t:'Связать с существующим…',f:()=>linkExisting(sel)});
+acts.push({id:'rel',t:'Кем приходится…',f:()=>openRel(sel)});
+acts.push({id:'anc',t:'Предки',f:()=>setHl('anc',sel)});
+acts.push({id:'desc',t:'Потомки',f:()=>setHl('desc',sel)});
+acts.push({id:'blood',t:'Кровные',f:()=>setBlood(sel)});
+if(window.collBtns)collBtns((t,f)=>acts.push({id:/ветк/.test(t)?'col':'focus',t,f}),sel);
+acts.push({id:'del',t:'Удалить',cls:'del',f:async()=>{if(confirm('Удалить «'+fullName(people.get(sel))+'» и все его связи?')){await deletePerson(sel);sel=null;a.dataset.sel='';draw();}}});
+const pins=readActPins();
 mk('Редактировать',()=>editPerson(sel));mk('+ Родитель',()=>addRelNew(sel,'parent'));mk('+ Ребёнок',()=>addRelNew(sel,'child'));
-mk('+ Супруг(а)',()=>addRelNew(sel,'spouse'));mk('+ Брат/сестра',()=>addRelNew(sel,'sibling'));mk('Связать с существующим',()=>linkExisting(sel));
-mk('Кем приходится…',()=>openRel(sel));mk('Предки',()=>setHl('anc',sel));mk('Потомки',()=>setHl('desc',sel));mk('Кровные',()=>setBlood(sel));if(window.collBtns)collBtns(mk,sel);
+mk('+ Супруг(а)',()=>addRelNew(sel,'spouse'));mk('+ Брат/сестра',()=>addRelNew(sel,'sibling'));
+for(const x of acts)if(pins.includes(x.id))mk(x.t,x.f,x.cls);
 if(hl)mk('Снять подсветку',()=>clearHl());
-mk('Удалить',async()=>{if(confirm('Удалить «'+fullName(people.get(sel))+'» и все его связи?')){await deletePerson(sel);sel=null;a.dataset.sel='';draw();}},'del');}
+const more=mk('Ещё ▾',e=>{e.stopPropagation();openActMore(more,acts);},'more');more.title='Остальные действия с карточкой. Булавка рядом с пунктом выносит его на панель';}
+const ACT_PIN='<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M15 3l6 6-1.6.9-3.2 3.2.4 4.5-1.6 1.6-3.7-3.7-5.4 5.4-1.2-1.2 5.4-5.4L6.4 10.6 8 9l4.5.4 3.2-3.2L15 3z"/></svg>';
+function closeActMore(){const m=document.getElementById('actMore');if(m)m.remove();}
+function openActMore(btn,acts){closeActMore();const m=document.createElement('div');m.id='actMore';
+const save=v=>{try{localStorage.setItem('actPins',JSON.stringify(v));}catch(e){}};
+const cur=()=>{try{const v=JSON.parse(localStorage.getItem('actPins')||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
+const refresh=()=>{const a=$('#act');a.dataset.sel='';updateAct();fill();place();};
+const fill=()=>{const pins=cur();m.innerHTML='';
+for(const x of acts){const row=document.createElement('div');row.className='ai'+(x.cls?' '+x.cls:'');
+const b=document.createElement('button');b.type='button';b.textContent=x.t;b.title=ACT_TIPS[x.t]||ACT_TIPS[x.t.replace('…','')]||'';b.onclick=()=>{closeActMore();x.f();};
+const p=document.createElement('span');const on=pins.includes(x.id);p.className='apin'+(on?' on':'');p.innerHTML=ACT_PIN;p.setAttribute('role','button');p.title=on?'Открепить от панели':'Закрепить на панели';
+p.onclick=e=>{e.stopPropagation();const v=cur(),k=v.indexOf(x.id);if(k>=0)v.splice(k,1);else v.push(x.id);save(v);refresh();};
+row.append(b,p);m.appendChild(row);}
+const sep=document.createElement('div');sep.className='asep';m.appendChild(sep);
+const r=document.createElement('button');r.type='button';r.className='areset';r.textContent='Сбросить панель';r.disabled=!pins.length;r.title='Открепить все пункты: на панели останутся «Редактировать» и «+»';
+r.onclick=()=>{save([]);refresh();};m.appendChild(r);};
+const place=()=>{const q=btn.isConnected?btn:document.querySelector('#act .more');if(!q)return;const rc=q.getBoundingClientRect();m.style.visibility='hidden';document.body.appendChild(m);
+const w=m.offsetWidth,h=m.offsetHeight;let x=Math.max(4,Math.min(rc.left,innerWidth-w-4));let y=rc.top-h-6;if(y<4)y=Math.min(rc.bottom+6,innerHeight-h-4);m.style.left=x+'px';m.style.top=Math.max(4,y)+'px';m.style.visibility='';};
+fill();document.body.appendChild(m);place();
+const off=ev=>{if(!m.isConnected){document.removeEventListener('mousedown',off,true);document.removeEventListener('keydown',key,true);return;}if(!m.contains(ev.target)){closeActMore();}};
+const key=ev=>{if(ev.key==='Escape'){ev.stopPropagation();closeActMore();}};
+setTimeout(()=>{document.addEventListener('mousedown',off,true);document.addEventListener('keydown',key,true);},0);}
+
 
 function resizeImage(file,m0){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const m=m0||600,k=Math.min(1,m/Math.max(im.width,im.height));
 const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.85));};im.onerror=rej;im.src=fr.result;};fr.onerror=rej;fr.readAsDataURL(file);});}

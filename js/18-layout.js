@@ -1,7 +1,7 @@
 /* ===== v4.4: раскладка по семьям ===== */
 (function(){
 const classicLayout=autoLayout;
-const layoutMode=()=>localStorage.getItem('layoutMode')==='classic'?'classic':'family';
+const layoutMode=()=>'family';try{localStorage.removeItem('layoutMode');}catch(e){}
 const UW=n=>n*CW+(n-1)*GX;
 const bKey=id=>{const p=people.get(id);return(p&&p.birth&&/^\d/.test(p.birth))?String(p.birth):'9999';};
 const nKey=id=>fullName(people.get(id)).toLowerCase();
@@ -52,7 +52,4 @@ let x=L.pos.get(id)-L.minx,y=(L.gen.get(id)-L.k0)*(CH+GY);
 if(onlyNew){p.x=null;[x,y]=freeSpot(x,y);}
 p.x=x;p.y=y;await savePerson(p);}
 draw();};
-const b=document.getElementById('bLayMode');
-if(b){const upd=()=>{b.querySelector('span:last-child').textContent='Раскладка: '+(layoutMode()==='family'?'по семьям':'классическая');};upd();
-b.onclick=()=>{localStorage.setItem('layoutMode',layoutMode()==='family'?'classic':'family');upd();toast('Раскладка: '+(layoutMode()==='family'?'по семьям':'классическая')+'. Нажмите «Инструменты → Авто-раскладка», чтобы применить.',4500);};}
 })();

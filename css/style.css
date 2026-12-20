@@ -128,3 +128,25 @@ body.ro #hlNew,body.ro #bMerge27,body.ro #bQi27,body.ro #galRec,body.ro #xHist{d
 @media(hover:none){#toolMenu .pin{opacity:.55}}
 
 #collbar{position:fixed;top:72px;left:12px;background:#b4690e;color:#fff;padding:6px 10px;border-radius:16px;display:none;z-index:7;font-size:14px;gap:10px;align-items:center}#collbar button{border:0;border-radius:10px;padding:3px 10px;background:#fff;color:#7a4608;cursor:pointer;font-weight:600}
+
+#act .more{background:#2f3e46}
+#actMore{position:fixed;z-index:30;min-width:250px;max-width:94vw;background:#fffffff2;border-radius:8px;box-shadow:0 4px 18px #0005;padding:5px;display:flex;flex-direction:column;gap:1px}
+#actMore .ai{display:flex;align-items:center;border-radius:5px}
+#actMore .ai:hover{background:#52796f22}
+#actMore .ai button{flex:1;text-align:left;padding:7px 10px;border:0;background:none;color:#222;cursor:pointer;font:inherit;border-radius:5px}
+#actMore .ai.del button{color:#b23a48;font-weight:600}
+#actMore .apin{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;cursor:pointer;color:#52796f;opacity:0;border-radius:5px}
+#actMore .ai:hover .apin,#actMore .apin.on{opacity:1}
+#actMore .apin.on{color:#fff;background:#52796f}
+#actMore .apin:hover{background:#52796f33}
+#actMore .apin.on:hover{background:#3d5f56}
+#actMore .asep{height:1px;background:#0002;margin:4px 2px}
+#actMore .areset{padding:7px 10px;border:0;background:none;color:#222;cursor:pointer;font:inherit;text-align:left;border-radius:5px}
+#actMore .areset:hover:not(:disabled){background:#52796f22}
+#actMore .areset:disabled{opacity:.4;cursor:default}
+@media (hover:none){#actMore .apin{opacity:1}}
+body.dark #actMore{background:#262c31f2;color:#e6e6e6}
+body.dark #actMore .ai button,body.dark #actMore .areset{color:#e6e6e6}
+body.dark #actMore .ai.del button{color:#ff8a96}
+body.dark #actMore .ai:hover{background:#ffffff14}
+body.ro #actMore{display:none!important}

@@ -322,12 +322,13 @@ function cardText(p){const L=[fullName(p)];if(p.gender)L.push('Пол: '+(p.gend
 if(p.birth||p.birthUnk||p.place)L.push('Родился(ась): '+[dBirth(p),p.place].filter(Boolean).join(', '));if(p.death||p.deathUnk||p.deathPlace)L.push('Умер(ла): '+[dDeath(p),p.deathPlace].filter(Boolean).join(', '));if(p.burial)L.push('Захоронение: '+p.burial);
 const nm=ids=>[...new Set(ids)].map(i=>people.get(i)).filter(Boolean).map(fullName).join('; ');const par=nm(parentsOf(p.id)),sp=nm(spousesOf(p.id)),ch=nm(rels.filter(r=>r.kind==='parent'&&r.a===p.id).map(r=>r.b));
 if(par)L.push('Родители: '+par);if(sp)L.push('Супруг(а): '+sp);if(ch)L.push('Дети: '+ch);if((p.tags||[]).length)L.push('Метки: '+p.tags.join(', '));if(p.notes)L.push('Заметки: '+p.notes);return L.join('\n');}
-function cardItems(p){const id=p.id,pl=p.place||p.deathPlace,sur=p.last||p.maiden,tg=(p.tags||[])[0];
+function cardItems(p){const coll=[];if(window.collBtns)collBtns((t,fn)=>coll.push({t,f:fn}),p.id);const id=p.id,pl=p.place||p.deathPlace,sur=p.last||p.maiden,tg=(p.tags||[])[0];
 const like=[pl?{t:'Из того же места ('+pl+')',f:()=>openFilters({pl})}:null,sur?{t:'С той же фамилией ('+sur+')',f:()=>openFilters({q:sur})}:null,tg?{t:'С такой же меткой ('+tg+')',f:()=>openFilters({tag:tg})}:null].filter(Boolean);
 return[{t:'Редактировать',f:()=>editPerson(id)},
 {t:'Добавить',sub:[{t:'Родителя',f:()=>addRelNew(id,'parent')},{t:'Ребёнка',f:()=>addRelNew(id,'child')},{t:'Супруга(у)',f:()=>addRelNew(id,'spouse')},{t:'Брата или сестру',f:()=>addRelNew(id,'sibling')}]},
 {t:'Связать с существующим…',f:()=>linkExisting(id)},{t:'Кем приходится…',f:()=>openRel(id)},'-',
-{t:'Подсветить',sub:[{t:'Предков',f:()=>setHl('anc',id)},{t:'Потомков',f:()=>setHl('desc',id)},{t:'Только предков (остальных скрыть)',f:()=>{setHl('anc',id);hlHide=true;$('#hlOnly').textContent='Показать всех';draw();}},{t:'Только потомков (остальных скрыть)',f:()=>{setHl('desc',id);hlHide=true;$('#hlOnly').textContent='Показать всех';draw();}}]},
+{t:'Подсветить',sub:[{t:'Предков',f:()=>setHl('anc',id)},{t:'Потомков',f:()=>setHl('desc',id)},{t:'Кровных',f:()=>setBlood(id)},{t:'Только предков (остальных скрыть)',f:()=>{setHl('anc',id);hlHide=true;$('#hlOnly').textContent='Показать всех';draw();}},{t:'Только потомков (остальных скрыть)',f:()=>{setHl('desc',id);hlHide=true;$('#hlOnly').textContent='Показать всех';draw();}}]},
+...coll,
 {t:'Нумерация предков отсюда…',f:()=>{sel=id;openSosa();}},{t:'Цвета по линиям предков отсюда',f:()=>{sel=id;rootC=id;setMode('line');}},'-',
 {t:'Задача по поиску…',f:()=>openTasks(id)},like.length?{t:'Найти похожих',sub:like}:null,
 {t:'Копировать',sub:[{t:'Имя',f:()=>copyText(fullName(p),'Имя скопировано')},{t:'Данные текстом',f:()=>copyText(cardText(p),'Данные скопированы')},{t:'Карточку (для вставки на схему)',f:()=>{CLIP=JSON.parse(JSON.stringify(p));copyText(cardText(p),'Карточка скопирована: правый щелчок по пустому месту → «Вставить»');}}]},
