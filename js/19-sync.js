@@ -48,7 +48,7 @@ if(p.del.length)parts.push('удалённых людей: '+p.del.length);if(p.
 let text='В папке «'+esc(dir.name)+'» лежит <b>более новая копия</b> древа: сохранена '+when+' на '+who+' (людей в ней: '+info.count+', у вас сейчас: '+people.size+').<br><br>Что в ней нового для вас: '+parts.join(', ')+'.<br><br>';
 text+=info.localAhead?'Здесь тоже есть изменения, которых в копии нет. <b>«Объединить»</b> сохранит и ваши правки, и чужие, а спорные карточки покажет для выбора. <b>«Загрузить копию»</b> заменит ваши данные копией (ваши правки останутся только в запасном файле в папке my_copies).':'Ваших изменений с прошлой синхронизации здесь нет, поэтому копию можно просто загрузить. <b>«Объединить»</b> тоже безопасно.';
 if(!info.hasBase)text+='<br><br>Это первая проверка на этом устройстве: что новее, определено по датам правок карточек.';
-const load={t:'Загрузить копию',f:()=>doLoad(info,dir)},merge={t:'Объединить',f:()=>doMerge(info,dir)},skip={t:'Пропустить',f:()=>{markSkip(info.stamp);closeOv();toast('Копия не загружена. Загрузить позже: «Файл → Проверить новую копию в папке». Следующая запись в папку не потеряет её: она будет сохранена в папке unseen_copies.',9000);}};
+const load={t:'Загрузить копию',f:()=>doLoad(info,dir)},merge={t:'Объединить',f:()=>doMerge(info,dir)},skip={t:'Пропустить',f:()=>{markSkip(info.stamp);closeOv();toast('Копия не загружена. Загрузить позже: «Файл → Импорт и копии → Объединить с… → Копия в папке». Следующая запись в папку не потеряет её: она будет сохранена в папке unseen_copies.',9000);}};
 const order=info.localAhead?[merge,load,skip]:[load,merge,skip];
 ov('fresh45','Копия в папке новее',text,order.map((b,i)=>[b.t,b.f,i>0]));return true;}
 
@@ -72,7 +72,7 @@ if(perm!=='granted'){if(mode==='manual'){try{perm=await dir.requestPermission({m
 const info=await inspect(dir,mode==='manual');
 if(mode!=='bg')startPending=false;
 if(!info){if(mode==='manual')toast('В папке нет копии новее ваших данных',3500);return;}
-if(mode==='bg'){if(bgSeen!==info.stamp&&!skipped(info.stamp)){bgSeen=info.stamp;toast('В папке появилась более новая копия. «Файл → Проверить новую копию в папке».',9000);updBk('● в папке новая копия');}return;}
+if(mode==='bg'){if(bgSeen!==info.stamp&&!skipped(info.stamp)){bgSeen=info.stamp;toast('В папке появилась более новая копия. «Файл → Импорт и копии → Объединить с… → Копия в папке».',9000);updBk('● в папке новая копия');}return;}
 if(mode==='start'&&skipped(info.stamp))return;
 if(!offer(info,dir)&&mode==='manual')toast('Закройте открытое окно и повторите',3500);}
 catch(e){if(mode==='manual')toast('Не удалось проверить папку: '+e.message,5000);}
@@ -96,10 +96,6 @@ setTimeout(()=>check('start'),1800);setInterval(()=>{if(document.hidden)return;c
 const pr=localStorage.getItem('pendingReturn');if(pr){localStorage.removeItem('pendingReturn');let o=null;try{o=JSON.parse(pr);}catch(e){}if(o)setTimeout(()=>runReturn(o),2200);}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(startPending?'start':'bg');});
 
-const rb=document.getElementById('bRestore');
-if(rb&&window.showDirectoryPicker){const b=document.createElement('button');b.id='bFresh45';b.title='Посмотреть, не лежит ли в папке копия новее: например, сохранённая на другом компьютере. Программа предложит загрузить или объединить';
-b.innerHTML='<span class="mi">⟳︎</span><span>Проверить новую копию в папке</span>';rb.after(b);b.onclick=()=>check('manual');}
-
 /* ----- возврат вынесенной ветки ----- */
 function rawOpen(name){return new Promise((res,rej)=>{const r=indexedDB.open(name);r.onsuccess=()=>{const d=r.result;if(!d.objectStoreNames.contains('persons')||!d.objectStoreNames.contains('meta')){d.close();rej(new Error('древо не найдено'));}else res(d);};r.onerror=()=>rej(r.error);});}
 const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
@@ -112,26 +108,14 @@ async function runReturn(o){for(let i=0;i<40&&V4.ovOpen;i++)await sleep(500);
 if(V4.RO){toast('Древо открыто только для просмотра: возврат ветки не выполнен. Возьмите управление и повторите из ветки.',9000);return;}
 let br;try{br=await readTree(o.from);}catch(e){toast('Не удалось прочитать ветку: '+e.message,7000);return;}
 if(!br.people.length){toast('В ветке нет людей',4000);return;}
-const R={people:br.people,rels:br.rels,tomb:Array.isArray(br.tomb)?br.tomb:[]},same=br.origin&&br.origin.db===curDb()&&br.syncBase;
-const base=same?br.syncBase:minMap(R),old=V4.SYNC;V4.setSync(base);
-V3.openMerge(R,'ветки «'+o.name+'»');const d=document.getElementById('mgdlg');
-const done=async()=>{if(V4.SYNC===base){V4.setSync(old);toast('Возврат ветки отменён: в этом древе ничего не изменилось. Повторить можно из ветки: «Настройки → Вернуть ветку в другое древо».',8000);return;}
-const bm={},byU=new Map([...people.values()].map(p=>[uidOf(p),p]));for(const r of br.people){const u=uidOf(r),l=byU.get(u);bm[u]=l?(l.upd||0):(r.upd||0);}
-try{await writeBranchBase(o.from,bm,{db:curDb(),name:thisName(),t:Date.now()});}catch(e){}
-toast('Ветка «'+o.name+'» возвращена в древо «'+thisName()+'». Ветка осталась как есть; при следующем возврате будут показаны только новые правки. Отменить слияние: ↶.',10000);};
-if(d)d.addEventListener('close',done);else done();}
+relatedMerge({kind:'tree',db:o.from,br,name:o.name,R:{people:br.people,rels:br.rels,tomb:Array.isArray(br.tomb)?br.tomb:[]},label:'ветки «'+o.name+'»'});}
 async function startReturn(){if(V4.RO){toast('Режим просмотра: изменения отключены',3500);return;}
 const trees=trList().filter(t=>t.db!==curDb());if(!trees.length){toast('Других деревьев нет. Сначала вынесите ветку: выделите ветку и нажмите «В новое древо…».',7000);return;}
 const origin=await metaGet('origin');if(origin)trees.sort((a,b)=>(b.db===origin.db)-(a.db===origin.db));
 const d=mkDlg('rbdlg','Вернуть ветку в другое древо',560),B=d.querySelector('.v27b');
 B.innerHTML='<p class="v27n">Правки этой ветки (новые люди, изменённые карточки, связи, удаления) будут показаны в выбранном древе в окне слияния. Ничего не изменится, пока вы не нажмёте «Применить слияние», а после этого слияние можно отменить кнопкой ↶. Сама ветка останется как есть.</p>';
 for(const t of trees){const b=document.createElement('button');b.type='button';b.className='v27btn';b.style.cssText='display:block;margin:6px 0';b.textContent='В древо «'+t.name+'»'+(origin&&origin.db===t.db?' (откуда вынесена ветка)':'');
-b.onclick=()=>{d.close();if(!confirm('Открыть древо «'+t.name+'» и показать слияние с веткой «'+thisName()+'»?'))return;
-localStorage.setItem('pendingReturn',JSON.stringify({from:curDb(),name:thisName(),t:Date.now()}));localStorage.setItem('curDb',t.db);location.reload();};B.appendChild(b);}}
-const tb=document.getElementById('bTrees');
-if(tb){const b=document.createElement('button');b.id='bRetBr45';b.title='Показать правки этой ветки в основном древе (слияние по постоянным номерам людей) и применить их';
-b.innerHTML='<span class="mi">⤴︎</span><span>Вернуть ветку в другое древо…</span>';tb.after(b);b.onclick=startReturn;}
-
+b.onclick=()=>{d.close();sendTo(t);};B.appendChild(b);}}
 /* ----- добавить отдельное (чужое) дерево ----- */
 function foreignize(R){const used=new Set(),mk=()=>{let u;do{u='f'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);}while(used.has(u));used.add(u);return u;};
 const ps=R.people.map(p=>({...p,uid:mk()}));
@@ -146,12 +130,51 @@ const done=async()=>{if(V4.SYNC===empty){V4.setSync(old);return;}
 const ns={...old};for(const p of people.values())if(!(p.uid in ns))ns[p.uid]=p.upd||0;V4.setSync(ns);await metaSet('syncBase',ns);
 const n=people.size-before;toast('Добавлено людей: '+n+'. Они стоят отдельной группой справа. Одних и тех же людей объедините через «Инструменты → Проверка и анализ → Поиск дубликатов». Отменить: ↶.',12000);};
 if(d)d.addEventListener('close',done);else done();}
-async function addTreeStart(){if(V4.RO){toast('Режим просмотра: изменения отключены',3500);return;}
-const d=mkDlg('atdlg','Добавить другое дерево',560),B=d.querySelector('.v27b');
-B.innerHTML='<p class="v27n">Все люди из другого дерева добавятся к этому как <b>новые</b>, отдельной группой справа: программа не будет искать у них общих номеров с вашими людьми, поэтому путаницы не будет. Перед применением вы увидите план, а после можно отменить кнопкой ↶. Одних и тех же людей потом легко найти через «Поиск дубликатов».</p>';
-const mkb=(t,fn)=>{const b=document.createElement('button');b.type='button';b.className='v27btn';b.style.cssText='display:block;margin:6px 0';b.textContent=t;b.onclick=fn;B.appendChild(b);};
-for(const t of trList().filter(x=>x.db!==curDb()))mkb('Дерево «'+t.name+'» (из списка «Несколько древ…»)',async()=>{d.close();try{const br=await readTree(t.db);addTreeFromData({people:br.people,rels:br.rels},'«'+t.name+'»');}catch(e){toast('Не удалось прочитать дерево: '+e.message,6000);}});
-mkb('Файл JSON (полная копия другого дерева)…',()=>{d.close();const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files[0];if(!f)return;let R;try{R=JSON.parse(await f.text());}catch(e){toast('Не удалось прочитать файл. Зашифрованную копию сначала откройте через «Файл → Импорт и копии → Из файла» в отдельном дереве.',8000);return;}addTreeFromData(R,'из файла «'+f.name+'»');};i.click();});}
-const ab=document.getElementById('bAddTree45');if(ab)ab.onclick=addTreeStart;
-window.__v45={foreignize,addTreeFromData,addTreeStart,sigOf,inspect,check,runReturn,startReturn,readTree};
+
+/* ----- мастер «Объединить с…» ----- */
+const sameName=(a,b)=>{const n=s=>String(s||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();return n(a.last)===n(b.last)&&n(a.first)===n(b.first);};
+function analyze(R){const by=new Map([...people.values()].map(p=>[uidOf(p),p])),n=R.people.length;let common=0,same=0;
+for(const r of R.people){const l=by.get(uidOf(r));if(!l)continue;common++;if(sameName(l,r)||!(l.first||l.last)||!(r.first||r.last))same++;}
+if(!common)return{mode:'new',why:'Общих людей (по номерам) нет: похоже, это другое, независимое дерево.'};
+if(same/common>=0.6)return{mode:'uid',why:'Общих людей: '+common+' из '+n+', имена у '+same+' совпадают. Похоже, это то же дерево или его копия.'};
+return{mode:'new',why:'Номера совпали у '+common+' человек, но имена различаются у '+(common-same)+': скорее всего, это разные деревья (так бывает у деревьев из старых версий).'};}
+function mergedBase(R){const old=V4.SYNC||{},by=new Map([...people.values()].map(p=>[uidOf(p),p])),o={};
+for(const r of R.people){const u=uidOf(r);if(u in old)o[u]=old[u];else{const l=by.get(u);o[u]=l?Math.min(l.upd||0,r.upd||0):0;}}return o;}
+async function updateBranchBase(db,br){const bm={},by=new Map([...people.values()].map(p=>[uidOf(p),p]));
+for(const r of br.people){const u=uidOf(r),l=by.get(u);bm[u]=l?(l.upd||0):(r.upd||0);}
+try{await writeBranchBase(db,bm,{db:curDb(),name:thisName(),t:Date.now()});}catch(e){}}
+function relatedMerge(src){if(V4.RO){toast('Режим просмотра: изменения отключены',3500);return;}
+const R=src.R,old=V4.SYNC,br=src.br,sameOrigin=!!(src.kind==='tree'&&br&&br.origin&&br.origin.db===curDb()&&br.syncBase);
+const base=sameOrigin?br.syncBase:mergedBase(R);V4.setSync(base);
+V3.openMerge(R,src.label);const d=document.getElementById('mgdlg');
+const done=async()=>{if(V4.SYNC===base){V4.setSync(old);toast('Слияние отменено: в этом древе ничего не изменилось.',5000);return;}
+if(src.kind==='tree'&&br&&(!br.origin||br.origin.db===curDb()))await updateBranchBase(src.db,br);
+toast(sameOrigin?'Ветка «'+src.name+'» возвращена в древо «'+thisName()+'». Ветка осталась как есть; при следующем возврате будут показаны только новые правки. Отменить: ↶.':'Слияние выполнено. Отменить: ↶.',9000);};
+if(d)d.addEventListener('close',done);else done();}
+async function loadTreeSrc(t){const br=await readTree(t.db);return{kind:'tree',db:t.db,br,name:t.name,R:{people:br.people,rels:br.rels,tomb:Array.isArray(br.tomb)?br.tomb:[]},label:'дерева «'+t.name+'»'};}
+function sendTo(t){if(!confirm('Открыть древо «'+t.name+'» и показать слияние с веткой «'+thisName()+'»?'))return;
+localStorage.setItem('pendingReturn',JSON.stringify({from:curDb(),name:thisName(),t:Date.now()}));localStorage.setItem('curDb',t.db);location.reload();}
+function stage2(src){const R=src.R;if(!R||!Array.isArray(R.people)||!R.people.length||!Array.isArray(R.rels)){toast('В источнике нет людей или он не читается',5000);return;}
+const a=analyze(R);let mode=a.mode;const d=mkDlg('mgw46b','Как объединить',620),B=d.querySelector('.v27b');
+B.innerHTML='<p class="v27n">Источник: <b>'+esc(src.label)+'</b>. Людей в нём: '+R.people.length+', у вас сейчас: '+people.size+'.</p><p class="v27n">'+esc(a.why)+' Режим определён автоматически, его можно переключить.</p>';
+const opts=[['uid','Это то же дерево или его копия: сопоставить людей по номерам и объединить. Ваши правки сохраняются, новые люди добавляются, спорные карточки вы выберете сами.'],['new','Это другое дерево: добавить всех как новых отдельной группой справа. Ничего не сопоставляется; повторяющихся людей потом найдёт «Поиск дубликатов».']];
+for(const[v,t]of opts){const lb=document.createElement('label');lb.style.cssText='display:flex;gap:8px;margin:8px 0;cursor:pointer;align-items:flex-start';const rd=document.createElement('input');rd.type='radio';rd.name='mgw46m';rd.checked=mode===v;rd.onchange=()=>{mode=v;};lb.append(rd,document.createTextNode(t));B.appendChild(lb);}
+const ft=d.querySelector('.ft'),ok=document.createElement('button');ok.type='button';ok.textContent='Показать план';
+ok.onclick=()=>{d.close();if(mode==='uid')relatedMerge(src);else addTreeFromData(R,src.label);};ft.prepend(ok);}
+async function wizard(pre){if(V4.RO){toast('Режим просмотра: изменения отключены',3500);return;}
+if(pre&&pre.tree){const t=trList().find(x=>x.db===pre.tree);if(!t)return;try{stage2(await loadTreeSrc(t));}catch(e){toast('Не удалось прочитать дерево: '+e.message,6000);}return;}
+const d=mkDlg('mgw46','Объединить с…',600),B=d.querySelector('.v27b');
+B.innerHTML='<p class="v27n">Выберите, откуда взять людей. Программа сама определит, это копия вашего дерева (людей сопоставят по номерам) или другое дерево (всех добавят как новых); результат можно переключить. Ничего не применится, пока вы не подтвердите план, а после применения можно отменить кнопкой ↶. Чтобы <b>заменить</b> всё дерево, используйте «Из файла» или «Восстановить из копии».</p>';
+const mkb=(t,fn)=>{const b=document.createElement('button');b.type='button';b.className='v27btn';b.style.cssText='display:block;margin:6px 0;text-align:left';b.textContent=t;b.onclick=fn;B.appendChild(b);};
+const origin=await metaGet('origin'),others=trList().filter(x=>x.db!==curDb()),ot=origin&&others.find(x=>x.db===origin.db);
+if(ot)mkb('Вернуть эту ветку в древо «'+ot.name+'» (откуда она вынесена)',()=>{d.close();sendTo(ot);});
+if(window.showDirectoryPicker)mkb('Копия в папке записи (проверить, нет ли новее)',()=>{d.close();check('manual');});
+mkb('Файл JSON (полная копия)…',()=>{d.close();const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files[0];if(!f)return;let R;try{R=JSON.parse(await f.text());}catch(e){toast('Не удалось прочитать файл. Зашифрованную копию сначала откройте через «Файл → Импорт и копии → Из файла» в отдельном дереве.',8000);return;}stage2({kind:'file',R,label:'из файла «'+f.name+'»'});};i.click();});
+for(const t of others)mkb('Дерево «'+t.name+'» из списка «Несколько древ…»'+(ot&&ot.db===t.db?' (откуда вынесена эта ветка)':''),async()=>{d.close();try{stage2(await loadTreeSrc(t));}catch(e){toast('Не удалось прочитать дерево: '+e.message,6000);}});}
+const mb=document.getElementById('bMerge46');if(mb)mb.onclick=()=>wizard();
+['bMerge27','bAddTree45'].forEach(i=>{const e=document.getElementById(i);if(e)e.remove();});
+if(typeof renderTrees==='function'){const _rt=renderTrees;renderTrees=function(){_rt.apply(this,arguments);const rows=[...document.querySelectorAll('#trList .dup')],l=trList();
+rows.forEach((row,i)=>{const t=l[i];if(!t||t.db===curDb())return;const b=document.createElement('button');b.type='button';b.textContent='Влить в текущее древо…';b.title='Объединить это древо с открытым сейчас';b.onclick=()=>{document.getElementById('trdlg').close();wizard({tree:t.db});};row.appendChild(b);});};}
+
+window.__v45={wizard,analyze,relatedMerge,stage2,foreignize,addTreeFromData,sigOf,inspect,check,runReturn,startReturn,readTree};
 })();

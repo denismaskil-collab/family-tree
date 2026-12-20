@@ -389,7 +389,7 @@ function roBar(text){let b=document.getElementById('ro27');if(!b){b=document.cre
 b.innerHTML='<span></span><button type="button">Взять управление</button>';b.firstChild.textContent=text;b.lastChild.onclick=()=>takeOver();b.style.display='flex';}
 function enterRO(why){RO=true;closeOv();document.body.classList.add('ro');roBar('Режим просмотра: '+why+' Изменения не сохраняются.');}
 function leaveRO(){RO=false;document.body.classList.remove('ro');const b=document.getElementById('ro27');if(b)b.style.display='none';}
-async function takeOver(){if(!confirm('Взять управление древом на этом устройстве?\n\nЕсли на другом устройстве были изменения, программа предложит загрузить или объединить новую копию из папки (также: «Файл → Проверить новую копию в папке»). Работать с двух устройств одновременно нельзя: последняя запись затрёт предыдущую.'))return;
+async function takeOver(){if(!confirm('Взять управление древом на этом устройстве?\n\nЕсли на другом устройстве были изменения, программа предложит загрузить или объединить новую копию из папки (также: «Файл → Импорт и копии → Объединить с…»). Работать с двух устройств одновременно нельзя: последняя запись затрёт предыдущую.'))return;
 if(tabBlocked){toast('Сначала закройте программу в другой вкладке',3500);return;}
 const dir=await getDirL();if(dir){try{if((await dir.queryPermission({mode:'readwrite'}))!=='granted')await dir.requestPermission({mode:'readwrite'});await writeLock(dir);mine=true;dirH=dir;}catch(e){toast('Не удалось записать замок в папку: '+e.message,4000);}}
 closeOv();leaveRO();since=Date.now();toast('Управление взято. Программа проверит, нет ли в папке копии новее.',6000);}
@@ -926,7 +926,7 @@ const left=[...m.querySelectorAll('button')].filter(b=>!b.classList.contains('su
 const fm=G('fileMenu'),tm=G('toolMenu');if(!fm||!tm)return;
 const heads=[...fm.querySelectorAll('.subhead')],expH=heads[0],impH=heads[1];
 if(expH&&impH){const expS=expH.nextElementSibling,impS=impH.nextElementSibling;impH.lastChild.textContent='Импорт и копии';
-fill(expS,['bExp','bEnc','bGedExp','bGedCompat','bCsvExp27','bIcs','bView','bPriv27']);fill(impS,['bImp','bGedImp','bCsvImp27','bMerge27','bAddTree45','bCmp27']);
+fill(expS,['bExp','bEnc','bGedExp','bGedCompat','bCsvExp27','bIcs','bView','bPriv27']);fill(impS,['bImp','bGedImp','bCsvImp27','bMerge46','bCmp27']);
 rebuild('fileMenu',[G('bPrint'),G('bPdf'),G('bPoster27'),sep(),expH,expS,impH,impS,G('bRestore'),sep(),G('bBook')]);}
 const PINK='toolPins',readPins=()=>{try{const a=JSON.parse(localStorage.getItem(PINK)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}};
 const TG=[['Проверка и анализ',['bCheck','bDup','bStats','bGaps27','bLinks401','bSize27','bFilt27','bTags']],['Родство',['bRel','bFan','bSosa27','bChrono27']],['Даты и места',['bBday','bCal27','bPlaces','bMap27']],['Родственники',['bQa27','bQi27','bTasks27']],['Поиск предков',['bSites410']]];
