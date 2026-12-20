@@ -150,3 +150,10 @@ body.dark #actMore .ai button,body.dark #actMore .areset{color:#e6e6e6}
 body.dark #actMore .ai.del button{color:#ff8a96}
 body.dark #actMore .ai:hover{background:#ffffff14}
 body.ro #actMore{display:none!important}
+
+#colFly{position:fixed;z-index:2147483001;min-width:190px;background:#fff;color:#111;border:1px solid #8886;border-radius:8px;box-shadow:0 6px 24px #0005;padding:4px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+#colFly button{display:flex;gap:8px;align-items:center;text-align:left;padding:7px 10px;border:0;border-radius:5px;background:none;color:inherit;cursor:pointer;font:inherit}
+#colFly button:hover{background:#52796f33}
+#colFly .ck{width:14px;color:#52796f;font-weight:700}
+body.dark #colFly{background:#2b3238;color:#eee;border-color:#555}
+body.dark #colFly .ck{color:#9fd3c7}

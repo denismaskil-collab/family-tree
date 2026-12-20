@@ -166,7 +166,7 @@ function updLegend(){let el=document.getElementById('lg27');if(cmode==='off'||!l
 if(!el){el=document.createElement('div');el.id='lg27';document.body.appendChild(el);}el.style.display='block';el.innerHTML='<b>'+esc(MODES.find(m=>m[0]===cmode)[1])+'</b>'+leg.map(([c,t])=>'<div><i style="background:'+c+'"></i>'+esc(t)+'</div>').join('');}
 window.cardColor=p=>{if(cmode==='off')return'';if(cmode==='line'&&sel&&people.has(sel))rootC=sel;const k=cmode+'|'+rev+'|'+(cmode==='line'?rootC:'');if(k!==cKey){cKey=k;rebuildColors();}return pc.get(p.id)||'';};
 function setMode(m){cmode=m;localStorage.setItem('cardColors',m);cKey='';if(m==='off')updLegend();draw();updModeBtn();}
-function updModeBtn(){const b=document.querySelector('#bColors27 span:last-child');if(b)b.textContent='Цвета карточек: '+MODES.find(m=>m[0]===cmode)[1];}
+function updModeBtn(){const b=document.querySelector('#bColors27 span:last-child');if(b)b.textContent='Цвета карточек: '+MODES.find(m=>m[0]===cmode)[1]+' ▸';}
 
 /* ---------- Нумерация предков (Соса — Страдонитц) ---------- */
 let sosa=new Map();
@@ -297,7 +297,20 @@ after('bPdf',mkItem('bPoster27','▣︎','Плакат, PNG, SVG…','Больш
 after('bIcs',mkItem('bCsvExp27','▦︎','Таблица (CSV для Excel)','Список людей в таблице'),()=>{const on=window.__privEnter&&window.__privEnter();try{return exportCsv();}finally{if(on)window.__privLeave();}});
 after('bGedImp',mkItem('bCsvImp27','↙︎','Из таблицы (CSV)','Добавить людей из таблицы Excel или Google Таблиц'),()=>pickFile('.csv,.txt,.tsv,text/csv',importCsv));
 after('bRestore',mkItem('bCmp27','⇆︎','Сравнить с копией…','Показать, что изменилось по сравнению с файлом копии'),openCompare);
-after('bMini',mkItem('bColors27','◍︎','Цвета карточек: выкл','Цветная полоса на карточках: по фамилии, меткам или линиям предков'),()=>{const i=MODES.findIndex(m=>m[0]===cmode);setMode(MODES[(i+1)%MODES.length][0]);});
+after('bMini',mkItem('bColors27','◍︎','Цвета карточек: выкл','Цветная полоса на карточках: по фамилии, меткам или линиям предков. Наведите, чтобы выбрать режим'),e=>{e.stopPropagation();if(document.getElementById('colFly')&&Date.now()-colAt>500)colFlyClose();else{colFlyOpen();colSticky=true;}});
+let colT=0,colAt=0,colSticky=false;
+function colFlyClose(){clearTimeout(colT);colSticky=false;const m=document.getElementById('colFly');if(m)m.remove();}
+function colFlyOpen(){clearTimeout(colT);const b=document.getElementById('bColors27');if(!b||document.getElementById('colFly'))return;
+colAt=Date.now();const m=document.createElement('div');m.id='colFly';m.setAttribute('role','menu');
+for(const [k,n] of MODES){const o=document.createElement('button');o.type='button';o.innerHTML='<span class="ck">'+(cmode===k?'✓':'')+'</span><span></span>';o.lastChild.textContent=n.charAt(0).toUpperCase()+n.slice(1);
+o.onclick=ev=>{ev.stopPropagation();setMode(k);colFlyClose();document.getElementById('setMenu').classList.remove('open');};m.appendChild(o);}
+document.body.appendChild(m);const r=b.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;let x=r.right+2,y=r.top;
+if(innerWidth<700||x+w>innerWidth-4){x=Math.max(4,Math.min(r.left+12,innerWidth-w-4));y=r.bottom+2;}
+m.style.left=x+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-h-4))+'px';
+m.onmouseenter=()=>clearTimeout(colT);m.onmouseleave=()=>{if(!colSticky)colT=setTimeout(colFlyClose,250);};}
+{const b=document.getElementById('bColors27');if(b){b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)colFlyOpen();});b.addEventListener('mouseleave',()=>{if(!colSticky)colT=setTimeout(colFlyClose,250);});}
+const sm=document.getElementById('setMenu');if(sm)new MutationObserver(()=>{if(!sm.classList.contains('open'))colFlyClose();}).observe(sm,{attributes:true,attributeFilter:['class']});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')colFlyClose();});}
 after('bFields',mkItem('bLock27','⚿︎','Пароль при запуске…','Защита от случайного просмотра'),openLockSettings);
 updModeBtn();updLockBtn();updTk();if(cmode!=='off')cKey='';
 if(localStorage.getItem(LK)){if(window.crypto&&crypto.subtle)showLock();else document.documentElement.classList.remove('locked');}
@@ -337,9 +350,7 @@ return[{t:'Редактировать',f:()=>editPerson(id)},
 function emptyItems(wx,wy){const pos=r=>{r.x=Math.round(wx-CW/2);r.y=Math.round(wy-CH/2);};const nm=CLIP?fullName(blank(CLIP)):'';
 return[{t:'+ Человек здесь',f:async()=>{const r=await openEditor(blank(),null);if(!r)return;pos(r);await savePerson(r);sel=r.id;$('#act').dataset.sel='';draw();}},
 CLIP?{t:'Вставить карточку: '+(nm.length>26?nm.slice(0,25)+'…':nm),f:async()=>{const c=JSON.parse(JSON.stringify(CLIP));delete c.id;c.pinned=false;pos(c);const p=await savePerson(blank(c));sel=p.id;$('#act').dataset.sel='';draw();toast('Вставлена копия карточки без связей',3000);}}:null,'-',
-{t:'Авто-раскладка',f:()=>$('#bLay').click()},{t:'Показать всё древо',f:fit},hl?{t:'Снять подсветку',f:clearHl}:null,'-',
-{t:'Цвета карточек',sub:MODES.map(([k,n])=>({t:n.charAt(0).toUpperCase()+n.slice(1),chk:cmode===k,f:()=>setMode(k)}))},
-{t:miniOn()?'Скрыть мини-карту':'Показать мини-карту',f:()=>$('#bMini').click()},{t:'Тема: '+(document.body.classList.contains('dark')?'светлая':'тёмная'),f:()=>$('#bTheme').click()}];}
+{t:'Авто-раскладка',f:()=>$('#bLay').click()},{t:'Показать всё древо',f:fit},hl?{t:'Снять подсветку',f:clearHl}:null];}
 function groupItems(){const ids=[...msel],ps=ids.map(i=>people.get(i)).filter(Boolean),mv=ps.filter(p=>!p.pinned&&p.x!=null),allPinned=ps.every(p=>p.pinned);
 const apply=async fn=>{if(mv.length<2){toast('Для выравнивания нужны минимум две незакреплённые карточки',3500);return;}UNDO.push();fn();for(const p of mv)await savePerson(p);draw();};
 const each=async fn=>{UNDO.push();for(const p of ps){fn(p);await savePerson(p);}draw();};

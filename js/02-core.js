@@ -65,7 +65,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='4.7.0',APP_DATE='21.12.2026';
+const APP_VERSION='4.7.1',APP_DATE='21.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -372,7 +372,7 @@ $('#bSave').onclick=e=>saveBackup(e);
 const THEMES={light:{m:'#dbe9fb',f:'#fbe0ea',n:'#eee',edge:'#444',sel:'#d33',line:'#555',sp:'#b03060',div:'#888',text:'#111',sub:'#444'},
 dark:{m:'#27425e',f:'#5a2d44',n:'#3a4046',edge:'#8a9199',sel:'#ff6b6b',line:'#9aa3ab',sp:'#e0709a',div:'#8a8f94',text:'#f0f0f0',sub:'#bbb'}};
 let T=THEMES.light;
-function setTheme(name,redraw){T=THEMES[name];document.body.classList.toggle('dark',name==='dark');localStorage.setItem('theme',name);if(redraw)draw();}
+function setTheme(name,redraw){T=THEMES[name];{const s=document.querySelector('#bTheme span:last-child');if(s)s.textContent='Тёмная тема: '+(name==='dark'?'вкл':'выкл');}document.body.classList.toggle('dark',name==='dark');localStorage.setItem('theme',name);if(redraw)draw();}
 setTheme(localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),false);
 $('#bTheme').onclick=()=>setTheme(document.body.classList.contains('dark')?'light':'dark',true);
 
