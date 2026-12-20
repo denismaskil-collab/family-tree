@@ -389,10 +389,10 @@ function roBar(text){let b=document.getElementById('ro27');if(!b){b=document.cre
 b.innerHTML='<span></span><button type="button">Взять управление</button>';b.firstChild.textContent=text;b.lastChild.onclick=()=>takeOver();b.style.display='flex';}
 function enterRO(why){RO=true;closeOv();document.body.classList.add('ro');roBar('Режим просмотра: '+why+' Изменения не сохраняются.');}
 function leaveRO(){RO=false;document.body.classList.remove('ro');const b=document.getElementById('ro27');if(b)b.style.display='none';}
-async function takeOver(){if(!confirm('Взять управление древом на этом устройстве?\n\nЕсли на другом устройстве были изменения, сначала загрузите их: «Файл → Восстановить из копии». Работать с двух устройств одновременно нельзя: последняя запись затрёт предыдущую.'))return;
+async function takeOver(){if(!confirm('Взять управление древом на этом устройстве?\n\nЕсли на другом устройстве были изменения, программа предложит загрузить или объединить новую копию из папки (также: «Файл → Проверить новую копию в папке»). Работать с двух устройств одновременно нельзя: последняя запись затрёт предыдущую.'))return;
 if(tabBlocked){toast('Сначала закройте программу в другой вкладке',3500);return;}
 const dir=await getDirL();if(dir){try{if((await dir.queryPermission({mode:'readwrite'}))!=='granted')await dir.requestPermission({mode:'readwrite'});await writeLock(dir);mine=true;dirH=dir;}catch(e){toast('Не удалось записать замок в папку: '+e.message,4000);}}
-closeOv();leaveRO();since=Date.now();toast('Управление взято. Перед работой загрузите свежую копию, если её менял другой компьютер.',6000);}
+closeOv();leaveRO();since=Date.now();toast('Управление взято. Программа проверит, нет ли в папке копии новее.',6000);}
 function conflict(l,why){if(ovOpen||RO)return;const n=esc(l.name||'другое устройство'),a=ageTxt2(Date.now()-l.beat);
 const text=(why==='lost'?'Другое устройство <b>«'+n+'»</b> взяло управление этим древом (сигнал '+a+' назад).':'Это древо сейчас открыто на другом устройстве: <b>«'+n+'»</b> (последний сигнал '+a+' назад).')+'<br><br>Если вы закрыли древо там, подождите до 3 минут: замок снимется сам. Работа с одним древом на двух устройствах сразу может затереть изменения.';
 ov('flk','Древо занято',text,[['Проверить снова',()=>{closeOv();tick();}],['Только просмотр',()=>enterRO('древо занято устройством «'+(l.name||'?')+'».'),true],[why==='lost'?'Взять управление':'Всё равно открыть',()=>takeOver(),true]]);}
@@ -444,7 +444,7 @@ async function extractBranch(ids,label){if(!ids||!ids.size)return;
 const nm=prompt('Название нового древа ('+ids.size+' чел.):',String(label||'Ветка').slice(0,60));if(!nm||!nm.trim())return;
 const ps=[...ids].map(i=>people.get(i)).filter(Boolean),set=new Set(ps.map(p=>p.id)),rs=rels.filter(r=>set.has(r.a)&&set.has(r.b)),dbn='familytree_'+Date.now();
 try{const nd=await new Promise((res,rej)=>{const r=indexedDB.open(dbn,2);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('persons',{keyPath:'id',autoIncrement:true});d.createObjectStore('rels',{keyPath:'id',autoIncrement:true});d.createObjectStore('meta');};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
-await new Promise((res,rej)=>{const t=nd.transaction(['persons','rels'],'readwrite');ps.forEach(p=>t.objectStore('persons').put(p));rs.forEach(r=>t.objectStore('rels').put(r));t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);});nd.close();}
+await new Promise((res,rej)=>{const t=nd.transaction(['persons','rels','meta'],'readwrite');ps.forEach(p=>t.objectStore('persons').put(p));rs.forEach(r=>t.objectStore('rels').put(r));const ms=t.objectStore('meta'),sb={};ps.forEach(p=>{if(p.uid)sb[p.uid]=p.upd||0;});ms.put(sb,'syncBase');ms.put({db:curDb(),name:((trList().find(x=>x.db===curDb())||{}).name)||'Основное древо',t:Date.now()},'origin');t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);});nd.close();}
 catch(e){toast('Не удалось создать древо: '+e.message,6000);return;}
 const l=trList();l.push({db:dbn,name:nm.trim()});localStorage.setItem('trees',JSON.stringify(l));
 toast('Создано древо «'+nm.trim()+'»: '+ps.length+' чел., связей '+rs.length+'. В этом древе ничего не изменилось.',7000);
@@ -926,7 +926,7 @@ const left=[...m.querySelectorAll('button')].filter(b=>!b.classList.contains('su
 const fm=G('fileMenu'),tm=G('toolMenu');if(!fm||!tm)return;
 const heads=[...fm.querySelectorAll('.subhead')],expH=heads[0],impH=heads[1];
 if(expH&&impH){const expS=expH.nextElementSibling,impS=impH.nextElementSibling;impH.lastChild.textContent='Импорт и копии';
-fill(expS,['bExp','bEnc','bGedExp','bGedCompat','bCsvExp27','bIcs','bView','bPriv27']);fill(impS,['bImp','bGedImp','bCsvImp27','bMerge27','bCmp27']);
+fill(expS,['bExp','bEnc','bGedExp','bGedCompat','bCsvExp27','bIcs','bView','bPriv27']);fill(impS,['bImp','bGedImp','bCsvImp27','bMerge27','bAddTree45','bCmp27']);
 rebuild('fileMenu',[G('bPrint'),G('bPdf'),G('bPoster27'),sep(),expH,expS,impH,impS,G('bRestore'),sep(),G('bBook')]);}
 const PINK='toolPins',readPins=()=>{try{const a=JSON.parse(localStorage.getItem(PINK)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}};
 const TG=[['Проверка и анализ',['bCheck','bDup','bStats','bGaps27','bLinks401','bSize27','bFilt27','bTags']],['Родство',['bRel','bFan','bSosa27','bChrono27']],['Даты и места',['bBday','bCal27','bPlaces','bMap27']],['Родственники',['bQa27','bQi27','bTasks27']],['Поиск предков',['bSites410']]];
@@ -978,4 +978,5 @@ if(!(hit(a,b)||hit(b,a)))continue;const ya=+(a.birth||'').slice(0,4)||0,yb=+(b.b
 out.push({a,b,score:3,why:['имя совпадает с вариантом написания']});have.add(key);}}catch(e){}return out.sort((x,y)=>y.score-x.score).slice(0,60);};}
 
 setTimeout(()=>{try{if(!(typeof RO!=='undefined'&&RO)&&people.size&&__brokenRels().length)toast('Найдены пустые связи: возможно, у детей потерялись родители. Откройте «Инструменты → Проверка связей»',10000);}catch(e){}},4500);
+window.__v4={esc,ov,closeOv,mkDlg,fmtDT,metaGet,metaSet,getDirL,trkStr,relKey,lockOn,devName,devId:()=>devId,setSync:v=>{SYNC=v;},get SYNC(){return SYNC;},get RO(){return RO;},get ovOpen(){return ovOpen;},get mine(){return mine;}};
 })();
