@@ -346,7 +346,7 @@ return[{t:'Редактировать',f:()=>editPerson(id)},
 {t:'Задача по поиску…',f:()=>openTasks(id)},like.length?{t:'Найти похожих',sub:like}:null,
 {t:'Копировать',sub:[{t:'Имя',f:()=>copyText(fullName(p),'Имя скопировано')},{t:'Данные текстом',f:()=>copyText(cardText(p),'Данные скопированы')},{t:'Карточку (для вставки на схему)',f:()=>{CLIP=JSON.parse(JSON.stringify(p));copyText(cardText(p),'Карточка скопирована: правый щелчок по пустому месту → «Вставить»');}}]},
 {t:p.pinned?'Открепить карточку':'Закрепить карточку',f:async()=>{p.pinned=!p.pinned;await savePerson(p);draw();toast(p.pinned?'Карточка закреплена: её нельзя случайно сдвинуть':'Карточка откреплена',2500);}},'-',
-{t:'Удалить…',danger:true,f:async()=>{if(confirm('Удалить «'+fullName(p)+'» и все его связи?')){await deletePerson(id);sel=null;$('#act').dataset.sel='';draw();}}}];}
+{t:'Удалить…',danger:true,f:async()=>{if(await askBox('Удалить «'+fullName(p)+'» и все его связи?',{ok:'Удалить',danger:true})){await deletePerson(id);sel=null;$('#act').dataset.sel='';draw();}}}];}
 function emptyItems(wx,wy){const pos=r=>{r.x=Math.round(wx-CW/2);r.y=Math.round(wy-CH/2);};const nm=CLIP?fullName(blank(CLIP)):'';
 return[{t:'+ Человек здесь',f:async()=>{const r=await openEditor(blank(),null);if(!r)return;pos(r);await savePerson(r);sel=r.id;$('#act').dataset.sel='';draw();}},
 CLIP?{t:'Вставить карточку: '+(nm.length>26?nm.slice(0,25)+'…':nm),f:async()=>{const c=JSON.parse(JSON.stringify(CLIP));delete c.id;c.pinned=false;pos(c);const p=await savePerson(blank(c));sel=p.id;$('#act').dataset.sel='';draw();toast('Вставлена копия карточки без связей',3000);}}:null,'-',
@@ -362,7 +362,7 @@ return[ids.length===2?{t:'Родство между ними…',f:()=>openPair(
 {t:'Убрать метку…',f:async()=>{const have=[...new Set(ps.flatMap(p=>p.tags||[]))];if(!have.length){toast('У выбранных нет меток',2500);return;}const v=(prompt('Какую метку убрать у выбранных?\nЕсть: '+have.join(', '))||'').trim();if(v){await each(p=>{p.tags=(p.tags||[]).filter(t=>t!==v);});toast('Метка «'+v+'» убрана',2500);}}},
 {t:'Задача для выбранных…',f:async()=>{const v=(prompt('Задача по поиску для выбранных ('+ids.length+' чел.):')||'').trim();if(v){await each(p=>{p.tasks=[...(p.tasks||[]),{id:Date.now()+Math.random(),text:v,done:false,due:'',created:Date.now()}];});toast('Задача добавлена каждому',2500);}}},
 {t:allPinned?'Открепить выбранных':'Закрепить выбранных',f:()=>each(p=>{p.pinned=!allPinned;})},'-',
-{t:'Удалить выбранных…',danger:true,f:async()=>{if(confirm('Удалить выбранных ('+ids.length+') и все их связи?')){for(const id of ids)await deletePerson(id);msel.clear();sel=null;draw();}}}];}
+{t:'Удалить выбранных…',danger:true,f:async()=>{if(await askBox('Удалить выбранных ('+ids.length+') и все их связи?',{ok:'Удалить',danger:true})){for(const id of ids)await deletePerson(id);msel.clear();sel=null;draw();}}}];}
 function openCtx(ox,oy,cx,cy){if(isLocked())return;cmClose();const p=hit(ox,oy),[wx,wy]=toWorld(ox,oy);let items;
 if(p){if(msel.size>1&&msel.has(p.id)){sel=p.id;draw();items=groupItems();}else{msel.clear();sel=p.id;draw();items=cardItems(p);}}else items=emptyItems(wx,wy);cmShow(cx,cy,items);}
 cv.addEventListener('contextmenu',e=>{e.preventDefault();if(Date.now()-cmAt<900&&cmOpen())return;openCtx(e.offsetX,e.offsetY,e.clientX,e.clientY);});

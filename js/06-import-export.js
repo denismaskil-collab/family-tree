@@ -1,7 +1,7 @@
 /* ===== Импорт JSON / GEDCOM ===== */
 async function importJsonText(text,label){let data;try{data=JSON.parse(text);if(!Array.isArray(data.people)||!Array.isArray(data.rels))throw 0;}catch(e){toast('Не удалось прочитать файл',4000);return;}
 const withPh=data.people.filter(p=>p.photo).length;
-if(!confirm(`Заменить текущее древо данными ${label} (${data.people.length} чел., фото: ${withPh})?\nДействие можно отменить кнопкой ↶.`))return;
+if(!await askBox(`Заменить текущее древо данными ${label} (${data.people.length} чел., фото: ${withPh})?\nДействие можно отменить кнопкой ↶.`,{ok:'Заменить',danger:true}))return;
 const snap=UNDO.snap();await tx('persons','readwrite',s=>s.clear());await tx('rels','readwrite',s=>s.clear());
 for(const p of data.people)await tx('persons','readwrite',s=>s.put(p));for(const r of data.rels)await tx('rels','readwrite',s=>s.put(r));
 if(Array.isArray(data.dupIgnore))localStorage.setItem(dupKey(),JSON.stringify([...new Set([...dupU(),...data.dupIgnore.filter(s=>typeof s==='string')])]));
@@ -47,8 +47,8 @@ stack.length=lv;if(lv===0)recs.push(n);else if(stack[lv-1])stack[lv-1].kids.push
 const gk=(n,t)=>n.kids.find(k=>k.tag===t),gks=(n,t)=>n.kids.filter(k=>k.tag===t),gv=(n,t)=>{const k=gk(n,t);return k?k.val.trim():'';};
 async function importGed(text){const recs=parseGed(text),indi=recs.filter(r=>r.tag==='INDI'),fam=recs.filter(r=>r.tag==='FAM');
 if(!indi.length){toast('В файле GEDCOM не найдено людей',4000);return;}
-const replace=people.size?confirm(`Файл GEDCOM: ${indi.length} чел., ${fam.length} семей.\n\nOK — заменить текущее древо.\nОтмена — выбрать другой вариант.`):true;
-if(people.size&&!replace&&!confirm('Добавить людей из файла к текущему древу (возможны дубликаты — потом их можно найти в «Поиск дубликатов»)?'))return;
+const replace=people.size?await askBox(`Файл GEDCOM: ${indi.length} чел., ${fam.length} семей.\n\nЗаменить текущее древо этими данными?\nЕсли нет — дальше можно добавить людей из файла к текущему древу.`,{ok:'Заменить древо',cancel:'Не заменять',danger:true}):true;
+if(people.size&&!replace&&!await askBox('Добавить людей из файла к текущему древу (возможны дубликаты — потом их можно найти в «Поиск дубликатов»)?',{ok:'Добавить'}))return;
 const snap=UNDO.snap();if(replace&&people.size){await tx('persons','readwrite',s=>s.clear());await tx('rels','readwrite',s=>s.clear());people=new Map();rels=[];}
 const idOf=new Map();
 for(const n of indi){const p=blank({});const names=gks(n,'NAME');

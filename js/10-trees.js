@@ -6,7 +6,7 @@ const b=document.createElement('b');b.textContent=t.name+(cur?'  — откры�
 const btn=(txt,fn)=>{const x=document.createElement('button');x.type='button';x.textContent=txt;x.onclick=fn;d.appendChild(x);};
 if(!cur)btn('Открыть',()=>{localStorage.setItem('trees',JSON.stringify(l));localStorage.setItem('curDb',t.db);location.reload();});
 btn('Переименовать',()=>{const v=prompt('Новое название:',t.name);if(v&&v.trim()){t.name=v.trim();localStorage.setItem('trees',JSON.stringify(l));renderTrees();}});
-if(!cur&&l.length>1)btn('Удалить',()=>{if(confirm('Удалить древо «'+t.name+'» вместе со всеми данными? Это нельзя отменить.')){try{indexedDB.deleteDatabase(t.db);}catch(e){}l.splice(i,1);localStorage.setItem('trees',JSON.stringify(l));renderTrees();}});
+if(!cur&&l.length>1)btn('Удалить',async()=>{if(await askBox('Удалить древо «'+t.name+'» вместе со всеми данными? Это нельзя отменить.',{ok:'Удалить',danger:true})){try{indexedDB.deleteDatabase(t.db);}catch(e){}l.splice(i,1);localStorage.setItem('trees',JSON.stringify(l));renderTrees();}});
 box.appendChild(d);});}
 $('#bTrees').onclick=()=>{renderTrees();$('#trdlg').showModal();};
 $('#trNew').onclick=()=>{const v=prompt('Название нового древа (например, «Семья жены»):');if(!v||!v.trim())return;const l=trList();const t={db:'familytree_'+Date.now(),name:v.trim()};l.push(t);localStorage.setItem('trees',JSON.stringify(l));localStorage.setItem('curDb',t.db);alert('Откроется новое пустое древо.\nДля записи копий выберите для него отдельную папку (кнопка «Записать» с Shift).');location.reload();};

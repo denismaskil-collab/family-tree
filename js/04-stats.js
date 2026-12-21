@@ -58,8 +58,8 @@ const nm=p=>fullName(p)+(p.birth?' ('+fdp(p,'birth')+')':'');t.textContent=nm(d.
 const w=document.createElement('div');w.style.opacity='.7';w.textContent=d.why.join('; ');el.appendChild(w);
 const btn=(txt,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=txt;b.onclick=fn;el.appendChild(b);};
 btn('Показать 1',()=>{$('#ddlg').close();centerOn(d.a.id);});btn('Показать 2',()=>{$('#ddlg').close();centerOn(d.b.id);});
-btn('Оставить 1, слить 2',async()=>{if(confirm('Объединить: оставить «'+fullName(d.a)+'», вторую карточку удалить, перенеся её связи и данные?')){await mergePeople(d.a.id,d.b.id);openDups();}});
-btn('Оставить 2, слить 1',async()=>{if(confirm('Объединить: оставить «'+fullName(d.b)+'», первую карточку удалить, перенеся её связи и данные?')){await mergePeople(d.b.id,d.a.id);openDups();}});
+btn('Оставить 1, слить 2',async()=>{if(await askBox('Объединить: оставить «'+fullName(d.a)+'», вторую карточку удалить, перенеся её связи и данные?',{ok:'Объединить',danger:true})){await mergePeople(d.a.id,d.b.id);openDups();}});
+btn('Оставить 2, слить 1',async()=>{if(await askBox('Объединить: оставить «'+fullName(d.b)+'», первую карточку удалить, перенеся её связи и данные?',{ok:'Объединить',danger:true})){await mergePeople(d.b.id,d.a.id);openDups();}});
 btn('Это разные люди',()=>{dupIgnoreAdd(d.a,d.b);openDups();});
 box.appendChild(el);}
 if(!$('#ddlg').open)$('#ddlg').showModal();}

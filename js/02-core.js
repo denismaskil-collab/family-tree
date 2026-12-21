@@ -65,7 +65,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='4.8.1',APP_DATE='21.12.2026';
+const APP_VERSION='4.9.0',APP_DATE='21.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -234,7 +234,7 @@ if(a.dataset.sel===key){a.style.display='flex';return;}a.dataset.sel=key;a.style
 const mk=(t,fn,cls)=>{const b=document.createElement('button');b.textContent=t;b.title=ACT_TIPS[t]||'';b.onclick=fn;if(cls)b.className=cls;a.appendChild(b);return b;};
 if(msel.size>1){const l=document.createElement('span');l.textContent='Выбрано: '+msel.size;l.style.cssText='align-self:center;margin:0 6px';a.appendChild(l);
 if(msel.size===2)mk('Родство между ними…',()=>openPair([...msel]));mk('В новое древо…',()=>extractBranch(new Set(msel),'Выбранные'));mk('Сбросить выбор',()=>{msel.clear();draw();});
-mk('Удалить выбранных',async()=>{if(confirm('Удалить выбранных ('+msel.size+') и все их связи?')){for(const id of [...msel])await deletePerson(id);msel.clear();sel=null;draw();}},'del');return;}
+mk('Удалить выбранных',async()=>{if(await askBox('Удалить выбранных ('+msel.size+') и все их связи?',{ok:'Удалить',danger:true})){for(const id of [...msel])await deletePerson(id);msel.clear();sel=null;draw();}},'del');return;}
 const ACTK='actPins';
 const readActPins=()=>{try{const v=JSON.parse(localStorage.getItem(ACTK)||'[]');return Array.isArray(v)?v:[];}catch(e){return[];}};
 const acts=[];
@@ -244,7 +244,7 @@ acts.push({id:'anc',t:'Предки',f:()=>setHl('anc',sel)});
 acts.push({id:'desc',t:'Потомки',f:()=>setHl('desc',sel)});
 acts.push({id:'blood',t:'Кровные',f:()=>setBlood(sel)});
 if(window.collBtns)collBtns((t,f)=>acts.push({id:/ветк/.test(t)?'col':'focus',t,f}),sel);
-acts.push({id:'del',t:'Удалить',cls:'del',f:async()=>{if(confirm('Удалить «'+fullName(people.get(sel))+'» и все его связи?')){await deletePerson(sel);sel=null;a.dataset.sel='';draw();}}});
+acts.push({id:'del',t:'Удалить',cls:'del',f:async()=>{if(await askBox('Удалить «'+fullName(people.get(sel))+'» и все его связи?',{ok:'Удалить',danger:true})){await deletePerson(sel);sel=null;a.dataset.sel='';draw();}}});
 const pins=readActPins();
 mk('Редактировать',()=>editPerson(sel));mk('+ Родитель',()=>addRelNew(sel,'parent'));mk('+ Ребёнок',()=>addRelNew(sel,'child'));
 mk('+ Супруг(а)',()=>addRelNew(sel,'spouse'));mk('+ Брат/сестра',()=>addRelNew(sel,'sibling'));
@@ -298,7 +298,7 @@ const renderRels=()=>{rl.innerHTML='';if(!pid)return;for(const r of rels.filter(
 const t=r.kind==='spouse'?'супруг(а): ':(r.b===pid?'родитель: ':'ребёнок: ');const li=document.createElement('li');const sp=document.createElement('span');sp.textContent=t+fullName(o)+(r.kind==='spouse'?spouseSuffix(r):'');
 const bx=document.createElement('span');
 if(r.kind==='spouse'){const e=document.createElement('button');e.type='button';e.textContent='✎';e.title='Статус, даты и источник союза (брак, развод)';e.style.color='#2a6f97';e.onclick=async()=>{await editSpouseRel(r);renderRels();draw();};bx.appendChild(e);}
-const b=document.createElement('button');b.type='button';b.textContent='✕';b.title='Удалить связь';b.onclick=async()=>{if(confirm('Удалить эту связь?')){await delRel(r);renderRels();draw();}};bx.appendChild(b);li.append(sp,bx);rl.appendChild(li);}};
+const b=document.createElement('button');b.type='button';b.textContent='✕';b.title='Удалить связь';b.onclick=async()=>{if(await askBox('Удалить эту связь?',{ok:'Удалить',danger:true})){await delRel(r);renderRels();draw();}};bx.appendChild(b);li.append(sp,bx);rl.appendChild(li);}};
 renderRels();
 dlg.returnValue='';dlg.onclose=()=>{if(dlg.returnValue!=='ok')return resolve(null);const o={...data,photo};if(window.galleryGet)o.gallery=galleryGet();FIELDS.forEach(k=>{const v=f.elements[k].value.trim();if(DATEF.includes(k)){applyDateX(o,k,v,osOn(k));}else o[k]=v;});o.gender=f.elements.gender.value;o.notes=f.elements.notes.value.trim();o.birthUnk=$('#xBU').checked&&!o.birth;o.deathUnk=$('#xDU').checked&&!o.death;if(!o.birthUnk)delete o.birthUnk;if(!o.deathUnk)delete o.deathUnk;resolve(o);};
 dlg.showModal();});}
