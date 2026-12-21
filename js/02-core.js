@@ -65,7 +65,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='4.10.0',APP_DATE='21.12.2026';
+const APP_VERSION='4.10.1',APP_DATE='21.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -351,9 +351,10 @@ function renderInfo(){
 const el=$('#info'),p=sel&&people.get(sel);
 if(!p){el.style.display='none';el.dataset.key='';return;}
 const names=ids=>[...new Set(ids)].map(i=>people.get(i)).filter(Boolean);
+const yrOf=v=>{const m=/^\s*(\d{4})/.exec(v||'');return m?m[1]:'';},lifeYrs=o=>{const b=yrOf(o.birth),d=yrOf(o.death);return b&&d?' ('+b+'–'+d+')':b?' (р. '+b+')':d?' (ум. '+d+')':'';};
 const par=names(parentsOf(p.id)),sp=names(spousesOf(p.id)),ch=names(rels.filter(r=>r.kind==='parent'&&r.a===p.id).map(r=>r.b));
 const sib=names(par.flatMap(a=>rels.filter(r=>r.kind==='parent'&&r.a===a.id).map(r=>r.b)).filter(i=>i!==p.id));
-const key=[p.id,fullName(p),rels.filter(r=>r.kind==='spouse'&&(r.a===p.id||r.b===p.id)).map(r=>(r.status||'')+(r.start||'')+(r.end||'')).join(','),p.gender,p.birth,p.death,p.birthQ,p.birth2,p.birthJ,p.birth2J,p.deathQ,p.death2,p.deathJ,p.death2J,JSON.stringify(p.alt||[]),p.birthUnk,p.deathUnk,p.place,p.deathPlace,p.burial,p.notes,(p.photo||'').length,(p.gallery||[]).length,p.birthSrc,p.deathSrc,p.sources,JSON.stringify(p.events||[])+JSON.stringify(p.tasks||[])+(p.tags||[]).join()+JSON.stringify(p.custom||{})+(p.gallery||[]).map(g=>g.cap||'').join(),rels.filter(r=>r.kind==='spouse'&&(r.a===p.id||r.b===p.id)).map(r=>r.src||'').join(),...[par,sp,ch,sib].map(l=>l.map(x=>x.id+fullName(x)).join(','))].join('|');
+const key=[p.id,fullName(p),rels.filter(r=>r.kind==='spouse'&&(r.a===p.id||r.b===p.id)).map(r=>(r.status||'')+(r.start||'')+(r.end||'')).join(','),p.gender,p.birth,p.death,p.birthQ,p.birth2,p.birthJ,p.birth2J,p.deathQ,p.death2,p.deathJ,p.death2J,JSON.stringify(p.alt||[]),p.birthUnk,p.deathUnk,p.place,p.deathPlace,p.burial,p.notes,(p.photo||'').length,(p.gallery||[]).length,p.birthSrc,p.deathSrc,p.sources,JSON.stringify(p.events||[])+JSON.stringify(p.tasks||[])+(p.tags||[]).join()+JSON.stringify(p.custom||{})+(p.gallery||[]).map(g=>g.cap||'').join(),rels.filter(r=>r.kind==='spouse'&&(r.a===p.id||r.b===p.id)).map(r=>r.src||'').join(),...[par,sp,ch,sib].map(l=>l.map(x=>x.id+fullName(x)+lifeYrs(x)).join(','))].join('|');
 el.style.display='block';if(el.dataset.key===key)return;el.dataset.key=key;el.innerHTML='';
 const add=(tag,txt,cls)=>{const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;el.appendChild(n);return n;};
 const x=add('button','✕','x');x.title='Закрыть панель';x.onclick=()=>{sel=null;draw();};
@@ -364,10 +365,10 @@ line('Пол',p.gender==='М'?'мужской':p.gender==='Ж'?'женский':
 line('Родился(ась)',dBirth(p));line('Умер(ла)',dDeath(p));line('Другие имена',(p.alt||[]).map(a=>a.n+' ('+altLabel(a.t).toLowerCase()+')').join('; '));
 const ag=ageOf(p);if(ag)line(p.death?'Прожито':'Возраст',ag.n+' '+yearsWord(ag.n)+(ag.approx?' (по годам)':''));
 line('Место рождения',p.place);line('Место смерти',p.deathPlace);line('Место захоронения',p.burial);
-const nt=p.notes||'';line('Заметки',nt.length>300?nt.slice(0,300)+'…':nt);
+const nt=p.notes||'';if(nt){add('div','Заметки','k');const nd=add('div',nt.length>300?nt.slice(0,300)+'…':nt);nd.style.whiteSpace='pre-wrap';if(nt.length>300){const tg=add('button','Показать полностью','more');tg.type='button';let open=false;tg.onclick=()=>{open=!open;nd.textContent=open?nt:nt.slice(0,300)+'…';tg.textContent=open?'Свернуть':'Показать полностью';};}}
 for(const[t,l]of[['Родители',par],['Супруг(а)',sp],['Дети',ch],['Братья и сёстры',sib]]){if(!l.length)continue;add('div',t,'k');
-const ul=document.createElement('ul');l.forEach(o=>{const li=document.createElement('li');li.textContent=fullName(o)+(t==='Супруг(а)'?spouseSuffix(spouseRel(p.id,o.id)):'');li.title='Перейти к этому человеку на схеме';li.onclick=()=>centerOn(o.id);ul.appendChild(li);});el.appendChild(ul);}
-if(window.infoExtra)infoExtra(el,p,add);const b=add('button','Редактировать','ed');b.title='Открыть полную карточку для редактирования';b.onclick=()=>editPerson(p.id);}
+const ul=document.createElement('ul');l.forEach(o=>{const li=document.createElement('li');li.textContent=fullName(o)+lifeYrs(o)+(t==='Супруг(а)'?spouseSuffix(spouseRel(p.id,o.id)):'');li.title='Перейти к этому человеку на схеме';li.onclick=()=>centerOn(o.id);ul.appendChild(li);});el.appendChild(ul);}
+if(window.infoExtra)infoExtra(el,p,add);const b=add('button','Редактировать','ed');b.title='Открыть полную карточку для редактирования';b.onclick=()=>editPerson(p.id);if(window.infoFinish)infoFinish(el,p);}
 $('#bSave').onclick=e=>saveBackup(e);
 const THEMES={light:{m:'#dbe9fb',f:'#fbe0ea',n:'#eee',edge:'#444',sel:'#d33',line:'#555',sp:'#b03060',div:'#888',text:'#111',sub:'#444'},
 dark:{m:'#27425e',f:'#5a2d44',n:'#3a4046',edge:'#8a9199',sel:'#ff6b6b',line:'#9aa3ab',sp:'#e0709a',div:'#8a8f94',text:'#f0f0f0',sub:'#bbb'}};

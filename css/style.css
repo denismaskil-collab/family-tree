@@ -162,3 +162,17 @@ body.dark #colFly .ck{color:#9fd3c7}
 #vc27{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:51;display:none;gap:12px;align-items:center;flex-wrap:wrap;background:#2a6f97;color:#fff;border-radius:10px;padding:8px 12px;box-shadow:0 4px 14px #0005;max-width:94vw;font-size:14px}
 #vc27 button{padding:6px 12px;border:0;border-radius:6px;background:#fff;color:#1d4e6b;cursor:pointer;font-weight:600}
 #ro27{flex-wrap:wrap}
+
+#info .x{z-index:3}
+#info .ibar{position:sticky;top:-12px;z-index:2;display:flex;gap:5px;flex-wrap:wrap;padding:7px 0;margin:4px 0 2px;background:#fff;border-bottom:1px solid #ddd}
+#info .ibar button{margin:0;padding:5px 7px;border:1px solid #888;border-radius:5px;background:#fff;color:#222;cursor:pointer;font-size:12px;width:auto;white-space:nowrap}
+#info .ibar .ed{flex:1;background:#52796f;color:#fff;border-color:#52796f;font-weight:600;width:auto}
+#info .more{margin:4px 0 0;padding:0;border:0;background:none;color:#1d5a8a;cursor:pointer;font-size:13px;text-decoration:underline}
+body.dark #info .ibar{background:#262c31;border-color:#444}
+body.dark #info .ibar button{background:#333;color:#eee;border-color:#666}
+body.dark #info .ibar .ed{background:#52796f;border-color:#52796f;color:#fff}
+body.dark #info .more{color:#7db7e8}
+#dlg .ft{position:sticky;bottom:-16px;z-index:3;margin:12px 0 -16px;padding:10px 0 16px;background:#fff;border-top:1px solid #ddd}
+body.dark #dlg .ft{background:#262c31;border-color:#444}
+#dlg textarea[name=notes]{resize:vertical;min-height:122px}
+@media(min-width:701px){#info{width:330px}}

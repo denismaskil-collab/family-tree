@@ -46,7 +46,7 @@ try{await autoLayout(true);}catch(e){}
 sel=ids.me!=null?ids.me:sel;fit();draw();toast('Готово: добавлено человек: '+n+'. Остальные сведения можно дополнить в карточках.',6000);};
 d.showModal();}
 window.openFamilyWizard=openFam;
-const it=mkItem('bFam48','👪︎','Быстрый ввод семьи…','Вписать себя, родителей, бабушек и дедушек в одной форме');after('bLay',it,openFam);
+
 // поведение подсказок
 const hint=(m,ms)=>{const e=$('#toast');e.style.bottom='96px';toast(m,ms);setTimeout(()=>{e.style.bottom='';},ms+100);};
 const t0=Date.now();let prev=-1,zeroPolls=0;const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}};
