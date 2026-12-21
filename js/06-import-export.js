@@ -16,7 +16,7 @@ const mo=String(mi+1).padStart(2,'0');if(!m[1])return`${y}-${mo}`;const d=+m[1];
 function gedText(compat){const C=!!compat,L=[],chunk=s=>{const a=[];let t=Array.from(s);while(t.length>180){a.push(t.slice(0,180).join(''));t=t.slice(180);}a.push(t.join(''));return a;};
 const GX=(p,k)=>toGedX(C?{...p,[k+'J']:'',[k+'2J']:''}:p,k);
 const line=(lv,tag,val)=>{if(val==null||val==='')return;String(val).split(/\r?\n/).forEach((s,i)=>{(C?chunk(s):[s]).forEach((c,j)=>{if(i===0&&j===0)L.push(`${lv} ${tag} ${c}`);else if(j===0)L.push(`${lv+1} CONT ${c}`);else L.push(`${lv+1} CONC ${c}`);});});};
-const now=new Date();L.push('0 HEAD','1 SOUR FamilyTreeWeb','2 NAME Family Tree Web','2 VERS '+APP_VERSION,'1 DATE '+toGed(now.toISOString().slice(0,10)),'1 SUBM @U1@','1 FILE family-tree.ged','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8','1 LANG Russian','0 @U1@ SUBM','1 NAME Автор древа');
+const now=new Date();L.push('0 HEAD','1 SOUR FamilyTreeWeb','2 NAME Family Tree Web','2 VERS '+APP_VERSION,'1 DATE '+toGed(now.toISOString().slice(0,10)),'1 SUBM @U1@','1 FILE family-tree.ged','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8','0 @U1@ SUBM','1 NAME Автор древа');
 const fams=new Map(),gf=ids=>{ids=ids.slice().sort((a,b)=>a-b);const k=ids.join('-');if(!fams.has(k))fams.set(k,{ids,ch:[],rel:null});return fams.get(k);};
 for(const r of rels)if(r.kind==='spouse'&&people.has(r.a)&&people.has(r.b))gf([r.a,r.b]).rel=r;
 for(const c of people.keys()){const ps=parentsOf(c).filter(i=>people.has(i));if(!ps.length)continue;let fam=null;
