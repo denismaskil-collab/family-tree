@@ -358,9 +358,9 @@ return[ids.length===2?{t:'Родство между ними…',f:()=>openPair(
 {t:'Выровнять',sub:[{t:'По верхнему краю',f:()=>apply(()=>{const y=Math.min(...mv.map(p=>p.y));mv.forEach(p=>p.y=y);})},{t:'По левому краю',f:()=>apply(()=>{const x=Math.min(...mv.map(p=>p.x));mv.forEach(p=>p.x=x);})},
 {t:'Распределить по горизонтали',f:()=>apply(()=>{const s=[...mv].sort((a,b)=>a.x-b.x),x0=s[0].x,st=Math.max((s[s.length-1].x-x0)/(s.length-1),CW+20);s.forEach((p,i)=>p.x=Math.round(x0+i*st));})},
 {t:'Распределить по вертикали',f:()=>apply(()=>{const s=[...mv].sort((a,b)=>a.y-b.y),y0=s[0].y,st=Math.max((s[s.length-1].y-y0)/(s.length-1),CH+20);s.forEach((p,i)=>p.y=Math.round(y0+i*st));})}]},'-',
-{t:'Добавить метку…',f:async()=>{const v=(prompt('Метка для выбранных ('+ids.length+' чел.):')||'').trim();if(v){await each(p=>{p.tags=[...new Set([...(p.tags||[]),v])];});toast('Метка «'+v+'» добавлена',2500);}}},
-{t:'Убрать метку…',f:async()=>{const have=[...new Set(ps.flatMap(p=>p.tags||[]))];if(!have.length){toast('У выбранных нет меток',2500);return;}const v=(prompt('Какую метку убрать у выбранных?\nЕсть: '+have.join(', '))||'').trim();if(v){await each(p=>{p.tags=(p.tags||[]).filter(t=>t!==v);});toast('Метка «'+v+'» убрана',2500);}}},
-{t:'Задача для выбранных…',f:async()=>{const v=(prompt('Задача по поиску для выбранных ('+ids.length+' чел.):')||'').trim();if(v){await each(p=>{p.tasks=[...(p.tasks||[]),{id:Date.now()+Math.random(),text:v,done:false,due:'',created:Date.now()}];});toast('Задача добавлена каждому',2500);}}},
+{t:'Добавить метку…',f:async()=>{const v=((await askInput('Метка для выбранных ('+ids.length+' чел.):','',{ok:'Добавить'}))||'').trim();if(v){await each(p=>{p.tags=[...new Set([...(p.tags||[]),v])];});toast('Метка «'+v+'» добавлена',2500);}}},
+{t:'Убрать метку…',f:async()=>{const have=[...new Set(ps.flatMap(p=>p.tags||[]))];if(!have.length){toast('У выбранных нет меток',2500);return;}const v=((await askInput('Какую метку убрать у выбранных?\nЕсть: '+have.join(', '),'',{ok:'Убрать'}))||'').trim();if(v){await each(p=>{p.tags=(p.tags||[]).filter(t=>t!==v);});toast('Метка «'+v+'» убрана',2500);}}},
+{t:'Задача для выбранных…',f:async()=>{const v=((await askInput('Задача по поиску для выбранных ('+ids.length+' чел.):','',{ok:'Добавить'}))||'').trim();if(v){await each(p=>{p.tasks=[...(p.tasks||[]),{id:Date.now()+Math.random(),text:v,done:false,due:'',created:Date.now()}];});toast('Задача добавлена каждому',2500);}}},
 {t:allPinned?'Открепить выбранных':'Закрепить выбранных',f:()=>each(p=>{p.pinned=!allPinned;})},'-',
 {t:'Удалить выбранных…',danger:true,f:async()=>{if(await askBox('Удалить выбранных ('+ids.length+') и все их связи?',{ok:'Удалить',danger:true})){for(const id of ids)await deletePerson(id);msel.clear();sel=null;draw();}}}];}
 function openCtx(ox,oy,cx,cy){if(isLocked())return;cmClose();const p=hit(ox,oy),[wx,wy]=toWorld(ox,oy);let items;
@@ -427,7 +427,7 @@ const _ai=window.afterInit;window.afterInit=async function(){if(_ai)await _ai.ap
 window.__lockApi={tick,get mine(){return mine;},get RO(){return RO;}};
 function updLockItem(){const b=document.querySelector('#bFlock27 span:last-child');if(b)b.textContent='Замок между устройствами: '+(lockOn()?'вкл':'выкл');}
 if(window.showDirectoryPicker){after('bAuto',mkItem('bFlock27','🔒︎','Замок между устройствами: вкл','Не даёт открыть древо одновременно на двух устройствах (файл family_tree.lock в папке копий)'),async()=>{const on=localStorage.getItem(APP_LOCK_KEY)!=='off';localStorage.setItem(APP_LOCK_KEY,on?'off':'on');if(on){if(mine&&dirH)await removeLock(dirH);mine=false;}else{skipLock=false;gateShown=false;tick(true);}updLockItem();toast(on?'Замок отключён':'Замок включён',2500);});
-after('bFlock27',mkItem('bDevName27','🖥︎','Имя этого устройства…','Как это устройство будет называться в сообщении о занятом древе'),()=>{const v=prompt('Имя этого устройства (видно на других устройствах):',devName());if(v&&v.trim())localStorage.setItem('deviceName',v.trim());});updLockItem();}
+after('bFlock27',mkItem('bDevName27','🖥︎','Имя этого устройства…','Как это устройство будет называться в сообщении о занятом древе'),async()=>{const v=await askInput('Имя этого устройства (видно на других устройствах):',devName());if(v&&v.trim())localStorage.setItem('deviceName',v.trim());});updLockItem();}
 
 /* ---------- Подсказка «Записать»: куда пишет ---------- */
 (function(){const b=document.getElementById('bSave');if(!b)return;const base=b.title.split('\n')[0];
@@ -453,7 +453,7 @@ const scan=r=>{(r.querySelectorAll?r:document).querySelectorAll(IDS.map(i=>'sele
 scan(document);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)scan(n);}).observe(document.body,{childList:true,subtree:true});})();
 /* ---------- Ветка в новое древо ---------- */
 async function extractBranch(ids,label){if(!ids||!ids.size)return;
-const nm=prompt('Название нового древа ('+ids.size+' чел.):',String(label||'Ветка').slice(0,60));if(!nm||!nm.trim())return;
+const nm=await askInput('Название нового древа ('+ids.size+' чел.):',String(label||'Ветка').slice(0,60),{ok:'Создать'});if(!nm||!nm.trim())return;
 const ps=[...ids].map(i=>people.get(i)).filter(Boolean),set=new Set(ps.map(p=>p.id)),rs=rels.filter(r=>set.has(r.a)&&set.has(r.b)),dbn='familytree_'+Date.now();
 try{const nd=await new Promise((res,rej)=>{const r=indexedDB.open(dbn,2);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('persons',{keyPath:'id',autoIncrement:true});d.createObjectStore('rels',{keyPath:'id',autoIncrement:true});d.createObjectStore('meta');};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
 await new Promise((res,rej)=>{const t=nd.transaction(['persons','rels','meta'],'readwrite');ps.forEach(p=>t.objectStore('persons').put(p));rs.forEach(r=>t.objectStore('rels').put(r));const ms=t.objectStore('meta'),sb={};ps.forEach(p=>{if(p.uid)sb[p.uid]=p.upd||0;});ms.put(sb,'syncBase');ms.put({db:curDb(),name:((trList().find(x=>x.db===curDb())||{}).name)||'Основное древо',t:Date.now()},'origin');t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);});nd.close();}
@@ -717,7 +717,7 @@ outer:for(const d of days){const line=d+' '+MON[mo]+': '+byDay.get(d).map(e=>(e.
 for(const ln of wrapG(g,line,W-2*M)){y+=28;if(y>H-70)break outer;g.fillStyle='#222';g.fillText(ln,M,y);}y+=6;}
 pages.push(c);}
 if(raw)return pages;const out=[];for(const c of pages)out.push({jpg:await jpgBytes(c),w:W,h:H});return pdfFromJpegs(out);}
-async function calendarStart(){const now=new Date(),def=now.getMonth()>=9?now.getFullYear()+1:now.getFullYear(),v=prompt('Календарь на какой год?',String(def));if(!v)return;const y=+v;if(!(y>1900&&y<2200)){toast('Неверный год',3000);return;}
+async function calendarStart(){const now=new Date(),def=now.getMonth()>=9?now.getFullYear()+1:now.getFullYear(),v=await askInput('Календарь на какой год?',String(def),{inputmode:'numeric',ok:'Создать'});if(!v)return;const y=+v;if(!(y>1900&&y<2200)){toast('Неверный год',3000);return;}
 toast('Готовлю календарь…',60000);try{const b=await makeCalendar(y);download('family-calendar-'+y+'.pdf',b);toast('Календарь на '+y+' год сохранён (12 страниц A4)',5000);}catch(e){toast('Не удалось собрать календарь: '+e.message,6000);}}
 window.__v3.makeCalendar=makeCalendar;
 if(document.getElementById('bBday'))after('bBday',mkItem('bCal27','▦︎','Календарь на год (PDF)','Стенной календарь: 12 страниц с днями рождения, памятью и годовщинами'),calendarStart);
@@ -810,7 +810,7 @@ function updCollBar(){let b=document.getElementById('collbar');if(!COL.size&&!FO
 if(!b){b=document.createElement('div');b.id='collbar';b.innerHTML='<span id="collTxt"></span><button type="button" id="collAll">Показать всё</button>';document.body.appendChild(b);b.querySelector('#collAll').onclick=()=>{COL.clear();FOC=null;saveCol();updCollBar();const a=document.getElementById('act');if(a)a.dataset.sel='';draw();};}
 b.style.display='flex';b.querySelector('#collTxt').textContent=[COL.size?'Свёрнуто веток: '+COL.size:'',FOC?'Фокус: '+fullName(people.get(FOC.root)||{})+' (±'+FOC.n+')':''].filter(Boolean).join(' · ');}
 function toggleCol(id){if(COL.has(id))COL.delete(id);else COL.add(id);saveCol();updCollBar();const a=document.getElementById('act');if(a)a.dataset.sel='';draw();}
-function startFocus(id){const v=prompt('Сколько поколений вверх и вниз показать вокруг выбранного?','2');if(v===null)return;const n=Math.max(1,Math.min(10,parseInt(v)||2)),set=new Set([id]);
+async function startFocus(id){const v=await askInput('Сколько поколений вверх и вниз показать вокруг выбранного?','2',{inputmode:'numeric',ok:'Показать'});if(v===null)return;const n=Math.max(1,Math.min(10,parseInt(v)||2)),set=new Set([id]);
 let fr=[id];for(let i=0;i<n;i++){const nx=[];for(const x of fr)for(const p of parentsOf(x))if(!set.has(p)){set.add(p);nx.push(p);}fr=nx;}
 fr=[id];for(let i=0;i<n;i++){const nx=[];for(const x of fr)for(const k of kidsOf(x))if(!set.has(k)){set.add(k);nx.push(k);}fr=nx;}
 for(const x of[...set])for(const sp of spousesOf(x))set.add(sp);

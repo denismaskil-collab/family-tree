@@ -32,7 +32,7 @@ const render=()=>{list.innerHTML='';_gal.forEach((it,i)=>{const row=document.cre
 if(isImg){th=document.createElement('img');th.src=it.data;}else{th=document.createElement('div');th.className='doc';th.textContent=((it.name.split('.').pop())||'файл').slice(0,4).toUpperCase();}
 const nm=document.createElement('span');nm.className='nm';nm.textContent=(it.cap?it.cap+' — ':'')+it.name;nm.title=(it.cap?it.cap+'\n':'')+it.name;row.append(th,nm);
 const btn=(t,tt,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.title=tt;b.onclick=fn;row.appendChild(b);};
-btn('✎','Подпись: кто на снимке, год, где',()=>{const v=prompt('Подпись к файлу (кто, когда, где):',it.cap||'');if(v!==null){it.cap=v.trim();render();}});
+btn('✎','Подпись: кто на снимке, год, где',async()=>{const v=await askInput('Подпись к файлу (кто, когда, где):',it.cap||'',{ok:'Сохранить'});if(v!==null){it.cap=v.trim();render();}});
 if(isImg)btn('★','Сделать главным фото карточки',async()=>{api.setPhoto(await shrinkData(it.data,600));msg.style.color='#2a7';msg.textContent='Главное фото заменено';});
 btn('↗','Открыть',()=>openItem(it));btn('↓','Скачать',()=>downloadItem(it));btn('✕','Убрать из карточки',()=>{_gal.splice(i,1);render();});list.appendChild(row);});};
 render();$('#galAdd').onclick=()=>$('#galFile').click();

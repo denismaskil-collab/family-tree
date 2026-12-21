@@ -65,7 +65,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='4.10.1',APP_DATE='21.12.2026';
+const APP_VERSION='4.11.0',APP_DATE='21.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -318,12 +318,12 @@ else for(const par of parentsOf(pid))await addRel(par,r.id,'parent');
 draw();}
 function linkExisting(pid){const sel_=$('#lWho');sel_.innerHTML='';
 [...people.values()].filter(p=>p.id!==pid).sort((a,b)=>fullName(a).localeCompare(fullName(b),'ru')).forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=fullName(p)+' #'+p.id;sel_.appendChild(o);});
-if(!sel_.options.length){alert('Больше нет людей для связи');return;}
+if(!sel_.options.length){askInfo('Больше нет людей для связи');return;}
 const d=$('#ldlg');d.returnValue='';d.onclose=async()=>{if(d.returnValue!=='ok')return;const o=+sel_.value,k=$('#lKind').value;
 if(k==='parent')await addRel(o,pid,'parent');else if(k==='child')await addRel(pid,o,'parent');else await addRel(pid,o,'spouse');draw();};d.showModal();}
 
 function search(){const q=$('#q').value.trim().toLowerCase();if(!q)return;const p=[...people.values()].find(p=>(fullName(p)+' '+altText(p)).toLowerCase().includes(q));
-if(!p){alert('Не найдено');return;}sel=p.id;view.s=1;view.x=cv.clientWidth/2-(p.x+CW/2);view.y=cv.clientHeight/2-(p.y+CH/2);draw();}
+if(!p){toast('Не найдено',2500);return;}sel=p.id;view.s=1;view.x=cv.clientWidth/2-(p.x+CW/2);view.y=cv.clientHeight/2-(p.y+CH/2);draw();}
 
 function buildData(){return{app:'family-tree',version:1,appVersion:APP_VERSION,people:[...people.values()],rels,dupIgnore:dupU()};}
 function exportData(){const data=buildData();
@@ -433,7 +433,7 @@ $('#bExp').onclick=exportData;$('#bImp').onclick=()=>$('#fImp').click();$('#fImp
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter')search();});
 window.addEventListener('resize',resize);
 
-window.addEventListener('load',async()=>{try{db=await openDB();}catch(e){alert('Браузер не даёт использовать локальную базу (IndexedDB). Откройте файл в обычном (не приватном) окне Chrome, Edge или Firefox.');return;}
+window.addEventListener('load',async()=>{try{db=await openDB();}catch(e){askInfo('Браузер не даёт использовать локальную базу (IndexedDB). Откройте файл в обычном (не приватном) окне Chrome, Edge или Firefox.');return;}
 if(navigator.storage&&navigator.storage.persist)try{await navigator.storage.persist();}catch(e){}
 await loadAll();resize();
 if([...people.values()].some(p=>p.x==null))await autoLayout(true);

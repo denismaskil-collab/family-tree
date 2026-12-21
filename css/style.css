@@ -176,3 +176,12 @@ body.dark #info .more{color:#7db7e8}
 body.dark #dlg .ft{background:#262c31;border-color:#444}
 #dlg textarea[name=notes]{resize:vertical;min-height:122px}
 @media(min-width:701px){#info{width:330px}}
+
+#qres{position:fixed;z-index:60;background:#fff;color:#222;border:1px solid #bbb;border-radius:8px;box-shadow:0 6px 20px #0004;max-height:60vh;overflow:auto;font-size:14px}
+#qres .qr{padding:7px 10px;cursor:pointer;display:flex;flex-direction:column;gap:1px}
+#qres .qr span{font-size:12px;opacity:.7}
+#qres .qr.on,#qres .qr:hover{background:#e3efe9}
+#qres .qn{padding:8px 10px;font-size:13px;opacity:.75}
+body.dark #qres{background:#262c31;color:#e6e6e6;border-color:#555}
+body.dark #qres .qr.on,body.dark #qres .qr:hover{background:#34504a}
+#info .ibar .back{flex:0 0 auto}
