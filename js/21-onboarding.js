@@ -48,11 +48,11 @@ d.showModal();}
 window.openFamilyWizard=openFam;
 const it=mkItem('bFam48','👪︎','Быстрый ввод семьи…','Вписать себя, родителей, бабушек и дедушек в одной форме');after('bLay',it,openFam);
 // поведение подсказок
+const hint=(m,ms)=>{const e=$('#toast');e.style.bottom='96px';toast(m,ms);setTimeout(()=>{e.style.bottom='';},ms+100);};
 const t0=Date.now();let prev=-1,zeroPolls=0;const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}};
 setInterval(()=>{const ro=typeof V4!=='undefined'&&V4&&V4.RO;const n=people.size,ready=Date.now()-t0>1800;
 if(n===0)zeroPolls++;else zeroPolls=0;
 W.style.display=(!ro&&ready&&zeroPolls>=3&&!document.querySelector('dialog[open]'))?'block':'none';
-if(ready&&prev===0&&n===1&&!ls('hintPlus')){ls('hintPlus','1');toast('Щёлкните по карточке: внизу слева появятся кнопки «+ Родитель», «+ Ребёнок», «+ Супруг(а)».',9000);}
-if(ready&&prev===5&&n===6&&!ls('hintSave')){ls('hintSave','1');toast('Данные хранятся только в этом браузере. Нажмите «Записать» и выберите папку для копий или сделайте «Файл → Экспорт → Полная копия».',12000);}
+if(ready&&prev===5&&n===6&&!ls('hintSave')){ls('hintSave','1');hint('Данные хранятся только в этом браузере. Нажмите «Записать» и выберите папку для копий или сделайте «Файл → Экспорт → Полная копия».',12000);}
 prev=n;},500);
 })();
