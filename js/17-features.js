@@ -133,7 +133,7 @@ if(h.includes('родител'))return'parents';if(h.includes('отец'))return
 if(h.startsWith('фамил'))return'last';if(h==='имя')return'first';if(h.startsWith('отчеств'))return'middle';if(h.startsWith('девич'))return'maiden';if(h==='пол')return'gender';return'';}
 async function importCsv(file){const rows=parseCsv(await file.text());if(rows.length<2){toast('В таблице нет данных',4000);return;}
 const cols=rows[0].map(colOf);if(!cols.some(c=>c==='last'||c==='first'||c==='fio')){toast('В первой строке не найдены столбцы «Фамилия» и «Имя» (или «ФИО»)',6000);return;}
-const data=rows.slice(1);if(!confirm('Добавить к текущему древу '+data.length+' чел. из таблицы?\n\nОтменить можно кнопкой ↶.'))return;
+const data=rows.slice(1);if(!await askBox('Добавить к текущему древу '+data.length+' чел. из таблицы?\n\nОтменить можно кнопкой ↶.',{ok:'Добавить'}))return;
 UNDO.push();const idMap=new Map(),made=[];let baseY=80;for(const p of people.values())if(p.y!=null)baseY=Math.max(baseY,p.y+CH+GY);if(!people.size)baseY=80;
 let k=0,bad=0;for(const r of data){const o={};r.forEach((v,i)=>{const c=cols[i];if(c&&String(v).trim())o[c]=String(v).trim();});
 if(o.fio&&!o.last&&!o.first){const w=o.fio.split(/\s+/);o.last=w[0]||'';o.first=w[1]||'';o.middle=w.slice(2).join(' ');}
@@ -401,7 +401,7 @@ function roBar(text){let b=document.getElementById('ro27');if(!b){b=document.cre
 b.innerHTML='<span></span><button type="button">Взять управление</button>';b.firstChild.textContent=text;b.lastChild.onclick=()=>takeOver();b.style.display='flex';}
 function enterRO(why){RO=true;closeOv();document.body.classList.add('ro');roBar('Режим просмотра: '+why+' Изменения не сохраняются.');}
 function leaveRO(){RO=false;document.body.classList.remove('ro');const b=document.getElementById('ro27');if(b)b.style.display='none';}
-async function takeOver(){if(!confirm('Взять управление древом на этом устройстве?\n\nЕсли на другом устройстве были изменения, программа предложит загрузить или объединить новую копию из папки (также: «Файл → Импорт и копии → Объединить с…»). Работать с двух устройств одновременно нельзя: последняя запись затрёт предыдущую.'))return;
+async function takeOver(){if(!await askBox('Взять управление древом на этом устройстве?\n\nЕсли на другом устройстве были изменения, программа предложит загрузить или объединить новую копию из папки (также: «Файл → Импорт и копии → Объединить с…»). Работать с двух устройств одновременно нельзя: последняя запись затрёт предыдущую.',{ok:'Взять управление'}))return;
 if(tabBlocked){toast('Сначала закройте программу в другой вкладке',3500);return;}
 const dir=await getDirL();if(dir){try{if((await dir.queryPermission({mode:'readwrite'}))!=='granted')await dir.requestPermission({mode:'readwrite'});await writeLock(dir);mine=true;dirH=dir;}catch(e){toast('Не удалось записать замок в папку: '+e.message,4000);}}
 closeOv();leaveRO();since=Date.now();toast('Управление взято. Программа проверит, нет ли в папке копии новее.',6000);}
@@ -460,7 +460,7 @@ await new Promise((res,rej)=>{const t=nd.transaction(['persons','rels','meta'],'
 catch(e){toast('Не удалось создать древо: '+e.message,6000);return;}
 const l=trList();l.push({db:dbn,name:nm.trim()});localStorage.setItem('trees',JSON.stringify(l));
 toast('Создано древо «'+nm.trim()+'»: '+ps.length+' чел., связей '+rs.length+'. В этом древе ничего не изменилось.',7000);
-if(confirm('Открыть новое древо «'+nm.trim()+'» сейчас?\n\nДля записи его копий выберите отдельную папку: «Записать» с зажатым Shift.')){localStorage.setItem('curDb',dbn);location.reload();}}
+if(await askBox('Открыть новое древо «'+nm.trim()+'» сейчас?\n\nДля записи его копий выберите отдельную папку: «Записать» с зажатым Shift.',{ok:'Открыть',cancel:'Остаться здесь'})){localStorage.setItem('curDb',dbn);location.reload();}}
 window.extractBranch=extractBranch;
 $('#hlNew').onclick=()=>{if(hl)extractBranch(new Set(hl.set),(hl.mode==='anc'?'Предки: ':'Потомки: ')+fullName(people.get(hl.root)));};
 
@@ -852,7 +852,7 @@ const score=p=>{const it=[!!(p.birth||p.birthUnk),!!p.place,!!p.photo,hasSrc(p)]
 let got=0,tot=0;for(const p of ps){const[a,b]=score(p);got+=a;tot+=b;}const pct=tot?Math.round(got/tot*100):0;
 B.innerHTML='<div style="margin:2px 0 10px"><b>Полнота данных: '+pct+'%</b><div style="height:12px;background:#8883;border-radius:6px;overflow:hidden;margin-top:4px"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,#d9822b,#52a05a)"></div></div><div class="v27n">Учитываются: дата и место рождения, фото, источники, для умерших ещё дата и место смерти или захоронения. Отметка «неизвестна» считается заполнением.</div></div><h4 style="margin:10px 0 4px">Чего не хватает</h4><div id="gpC"></div><h4 style="margin:14px 0 4px">По веткам (по фамилиям)</h4><div id="gpB"></div>';
 const goto=id=>{d.close();centerOn(id);sel=id;draw();};
-const addTasks=async(list,txt)=>{if(RO){toast('Режим просмотра: изменения отключены',3000);return;}if(!list.length||!confirm('Добавить задачу «'+txt+'» '+list.length+' чел.?'))return;pushUndo();for(const p of list){const q=people.get(p.id);q.tasks=[...(q.tasks||[]),{id:Date.now()+Math.random(),text:txt,done:false,due:'',created:Date.now()}];await savePerson(q);}toast('Задачи добавлены: '+list.length,3000);};
+const addTasks=async(list,txt)=>{if(RO){toast('Режим просмотра: изменения отключены',3000);return;}if(!list.length||!await askBox('Добавить задачу «'+txt+'» '+list.length+' чел.?',{ok:'Добавить'}))return;pushUndo();for(const p of list){const q=people.get(p.id);q.tasks=[...(q.tasks||[]),{id:Date.now()+Math.random(),text:txt,done:false,due:'',created:Date.now()}];await savePerson(q);}toast('Задачи добавлены: '+list.length,3000);};
 const C=B.querySelector('#gpC');for(const[t,fn]of CATS){const list=ps.filter(fn);const box=document.createElement('div');box.className='dup';const head=document.createElement('div');head.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap';const b=document.createElement('b');b.textContent=t+': '+list.length;head.appendChild(b);
 if(list.length){const sp=document.createElement('span');sp.style.cssText='margin-left:auto;display:flex;gap:6px';const mk=(x,f)=>{const bt=document.createElement('button');bt.type='button';bt.className='v27btn v27sec';bt.textContent=x;bt.onclick=f;sp.appendChild(bt);};
 const ul=document.createElement('div');ul.style.cssText='display:none;margin-top:6px;font-size:13px;max-height:180px;overflow:auto';list.slice(0,300).forEach(p=>{const a=document.createElement('div');a.textContent=fullName(p)+(p.birth?' ('+p.birth.slice(0,4)+')':'');a.style.cssText='cursor:pointer;padding:2px 0';a.onclick=()=>goto(p.id);ul.appendChild(a);});if(list.length>300){const m=document.createElement('div');m.textContent='… и ещё '+(list.length-300);ul.appendChild(m);}

@@ -23,7 +23,7 @@ if(p.death&&!p.deathQ)ev('d'+p.id,p.death,'День памяти: '+fullName(p),
 for(const r of rels){if(r.kind!=='spouse'||(r.status||'married')!=='married'||r.end||!r.start)continue;const a=people.get(r.a),b=people.get(r.b);if(!a||!b||(!incl&&(isDead(a)||isDead(b))))continue;
 ev('w'+r.id,r.start,'Годовщина свадьбы: '+fullName(a)+' и '+fullName(b),'Союз с '+fmtDate(r.start));}
 L.push('END:VCALENDAR');return{text:L.join('\r\n')+'\r\n',n};}
-$('#bIcs').onclick=()=>{const incl=confirm('Включить в календарь дни рождения и годовщины умерших («было бы…»)?\n\nOK — да, Отмена — только живые.');const r=icsText(incl);
+$('#bIcs').onclick=async()=>{const incl=await askBox('Включить в календарь дни рождения и годовщины умерших («было бы…»)?\n\nЕсли выбрать «Только живые», дни рождения умерших и годовщины в файл не попадут.',{ok:'Включить',cancel:'Только живые'});const r=icsText(incl);
 if(!r.n){toast('Нет событий с полной датой (день, месяц, год)',4000);return;}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.text],{type:'text/calendar;charset=utf-8'}));a.download='family-dates-'+new Date().toISOString().slice(0,10)+'.ics';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 toast('Календарь сохранён: событий '+r.n+'. Откройте файл или импортируйте его в Google Календарь / календарь телефона (повторяется каждый год, напоминание за день в 9:00).',8000);};

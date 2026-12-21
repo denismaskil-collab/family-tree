@@ -152,7 +152,7 @@ if(src.kind==='tree'&&br&&(!br.origin||br.origin.db===curDb()))await updateBranc
 toast(sameOrigin?'Ветка «'+src.name+'» возвращена в древо «'+thisName()+'». Ветка осталась как есть; при следующем возврате будут показаны только новые правки. Отменить: ↶.':'Слияние выполнено. Отменить: ↶.',9000);};
 if(d)d.addEventListener('close',done);else done();}
 async function loadTreeSrc(t){const br=await readTree(t.db);return{kind:'tree',db:t.db,br,name:t.name,R:{people:br.people,rels:br.rels,tomb:Array.isArray(br.tomb)?br.tomb:[]},label:'дерева «'+t.name+'»'};}
-function sendTo(t){if(!confirm('Открыть древо «'+t.name+'» и показать слияние с веткой «'+thisName()+'»?'))return;
+async function sendTo(t){if(!await askBox('Открыть древо «'+t.name+'» и показать слияние с веткой «'+thisName()+'»?',{ok:'Открыть'}))return;
 localStorage.setItem('pendingReturn',JSON.stringify({from:curDb(),name:thisName(),t:Date.now()}));localStorage.setItem('curDb',t.db);location.reload();}
 function stage2(src){const R=src.R;if(!R||!Array.isArray(R.people)||!R.people.length||!Array.isArray(R.rels)){toast('В источнике нет людей или он не читается',5000);return;}
 const a=analyze(R);let mode=a.mode;const d=mkDlg('mgw46b','Как объединить',620),B=d.querySelector('.v27b');

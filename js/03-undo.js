@@ -59,7 +59,7 @@ for(const id of[...set])for(const s of spousesOf(id))set.add(s);
 hl={mode,root,set};$('#hlTxt').textContent=(mode==='anc'?'Предки: ':'Потомки: ')+fullName(people.get(root))+' ('+set.size+' чел.)';$('#hlbar').style.display='block';draw();}
 function clearHl(){hl=null;$('#hlbar').style.display='none';draw();}
 $('#hlX').onclick=clearHl;
-function askOnly(){if(!hl)return null;return confirm('Включена подсветка ветки.\nOK — только выделенная ветка, Отмена — всё древо.')?hl.set:null;}
+async function askOnly(){if(!hl)return null;return (await askBox('Включена подсветка ветки.\nПечатать только выделенную ветку или всё древо?',{ok:'Только ветку',cancel:'Всё древо'}))?hl.set:null;}
 
 /* ===== Кем приходится ===== */
 const G=(B,m,f)=>B.gender==='М'?m:B.gender==='Ж'?f:m+'/'+f;

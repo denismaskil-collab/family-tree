@@ -17,7 +17,7 @@ no.onclick=function(){fin(false);};yes.onclick=function(){fin(true);};
 d.addEventListener('cancel',function(e){e.preventDefault();fin(false);});
 d.addEventListener('click',function(e){if(e.target===d)fin(false);});
 d.addEventListener('keydown',function(e){e.stopPropagation();});
-row.append(no,yes);d.append(p,row);document.body.appendChild(d);
+row.append(yes,no);d.append(p,row);document.body.appendChild(d);
 try{d.showModal();}catch(e){d.setAttribute('open','');}
 no.focus();
 });}

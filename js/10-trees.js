@@ -69,6 +69,6 @@ for(let cp=0;cp<cPages;cp++){const c1=document.createElement('canvas');c1.width=
 const sl=list.slice(cp*rowsPerPage,(cp+1)*rowsPerPage),colW=(W-2*M-40)/2;sl.forEach((p,i)=>{const col=i<45?0:1,row=i%45,x=M+col*(colW+40),yy=M+90+row*30;g1.font='20px Segoe UI,Arial';g1.fillStyle='#111';g1.textAlign='left';g1.fillText(fitTxt(g1,fullName(p),colW-60),x,yy);g1.textAlign='right';g1.fillText(String(start.get(p.id)),x+colW,yy);});
 g1.textAlign='center';g1.fillStyle='#777';g1.font='22px Segoe UI,Arial';g1.fillText(String(2+cp),W/2,H-70);front.push({jpg:await jpgBytes(c1),w:W,h:H});}
 return pdfFromJpegs([...front,...pagesP]);}
-$('#bBook').onclick=async()=>{if(!people.size){toast('Древо пустое',2000);return;}if(people.size>150&&!confirm('В книге будет '+people.size+' страниц и файл может занять десятки мегабайт. Продолжить?'))return;
+$('#bBook').onclick=async()=>{if(!people.size){toast('Древо пустое',2000);return;}if(people.size>150&&!await askBox('В книге будет '+people.size+' страниц и файл может занять десятки мегабайт. Продолжить?',{ok:'Продолжить'}))return;
 toast('Собираю книгу…',60000);try{const b=await makeBook((i,n)=>{if(i%5===0)toast('Собираю книгу: '+i+' из '+n,60000);});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='family-book-'+new Date().toISOString().slice(0,10)+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000);toast('Семейная книга сохранена: '+(b.size/1048576).toFixed(1)+' МБ',5000);}catch(e){toast('Не удалось собрать книгу: '+e.message,6000);}};
 
