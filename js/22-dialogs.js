@@ -30,7 +30,7 @@ return new Promise(function(resolve){
 const prev=document.activeElement,d=__mkAskDlg();
 const p=document.createElement('div');p.style.cssText='white-space:pre-line;line-height:1.45;margin-bottom:10px;font-size:15px';p.textContent=String(text);
 const inp=document.createElement('input');inp.type=o.type||'text';inp.value=def==null?'':String(def);inp.style.cssText='width:100%;box-sizing:border-box;padding:9px;border:1px solid #888;border-radius:6px;background:transparent;color:inherit;font:inherit;margin-bottom:14px';
-if(o.placeholder)inp.placeholder=o.placeholder;if(o.inputmode)inp.inputMode=o.inputmode;if(o.type==='password')inp.autocomplete='new-password';
+if(o.placeholder)inp.placeholder=o.placeholder;if(o.inputmode)inp.inputMode=o.inputmode;inp.autocomplete=o.type==='password'?'new-password':'off';inp.spellcheck=false;
 const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap';
 const no=document.createElement('button');no.type='button';no.textContent=o.cancel||'Отмена';
 const yes=document.createElement('button');yes.type='button';yes.textContent=o.ok||'OK';__askBtns(no,yes);
