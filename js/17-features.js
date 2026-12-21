@@ -398,7 +398,7 @@ for(const[t,fn,sec]of btns){const x=document.createElement('button');x.type='but
 function closeOv(){const e=document.getElementById('flk27');if(e)e.remove();ovOpen=false;document.documentElement.classList.remove('flock');}
 window.addEventListener('keydown',e=>{if(document.getElementById('flk27')&&!(e.target.closest&&e.target.closest('#flk27'))){e.stopImmediatePropagation();e.preventDefault();}},true);
 function roBar(text){let b=document.getElementById('ro27');if(!b){b=document.createElement('div');b.id='ro27';document.body.appendChild(b);}
-b.innerHTML='<span></span><button type="button">Взять управление</button>';b.firstChild.textContent=text;b.lastChild.onclick=()=>takeOver();b.style.display='flex';}
+b.innerHTML='<span></span><button type="button" data-a="v">Показать копию из папки</button><button type="button" data-a="t">Взять управление</button>';b.firstChild.textContent=text;b.querySelector('[data-a=t]').onclick=()=>takeOver();b.querySelector('[data-a=v]').onclick=()=>{if(window.__viewCopy)window.__viewCopy();};b.style.display='flex';}
 function enterRO(why){RO=true;closeOv();document.body.classList.add('ro');roBar('Режим просмотра: '+why+' Изменения не сохраняются.');}
 function leaveRO(){RO=false;document.body.classList.remove('ro');const b=document.getElementById('ro27');if(b)b.style.display='none';}
 async function takeOver(){if(!await askBox('Взять управление древом на этом устройстве?\n\nЕсли на другом устройстве были изменения, программа предложит загрузить или объединить новую копию из папки (также: «Файл → Импорт и копии → Объединить с…»). Работать с двух устройств одновременно нельзя: последняя запись затрёт предыдущую.',{ok:'Взять управление'}))return;
