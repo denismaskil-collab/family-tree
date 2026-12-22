@@ -938,7 +938,7 @@ const left=[...m.querySelectorAll('button')].filter(b=>!b.classList.contains('su
 const fm=G('fileMenu'),tm=G('toolMenu');if(!fm||!tm)return;
 const heads=[...fm.querySelectorAll('.subhead')],expH=heads[0],impH=heads[1];
 if(expH&&impH){const expS=expH.nextElementSibling,impS=impH.nextElementSibling;impH.lastChild.textContent='Импорт и копии';
-fill(expS,['bExp','bEnc','bGedExp','bGedCompat','bCsvExp27','bIcs','bView','bPriv27']);fill(impS,['bImp','bGedImp','bCsvImp27','bMerge46','bCmp27']);
+fill(expS,['bExp','bEnc','bGedExp','bCsvExp27','bIcs','bView','bPriv27']);fill(impS,['bImp','bGedImp','bCsvImp27','bMerge46','bCmp27']);
 rebuild('fileMenu',[G('bPrint'),G('bPdf'),G('bPoster27'),sep(),expH,expS,impH,impS,G('bRestore'),sep(),G('bBook')]);}
 const PINK='toolPins',readPins=()=>{try{const a=JSON.parse(localStorage.getItem(PINK)||'[]');return Array.isArray(a)?a:[];}catch(e){return[];}};
 const TG=[['Проверка и анализ',['bCheck','bDup','bStats','bGaps27','bLinks401','bSize27','bFilt27','bTags']],['Родство',['bRel','bFan','bSosa27','bChrono27']],['Даты и места',['bBday','bCal27','bPlaces','bMap27']],['Родственники',['bQa27','bQi27','bTasks27']],['Поиск предков',['bSites410']]];

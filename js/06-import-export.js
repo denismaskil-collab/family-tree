@@ -65,6 +65,6 @@ let nrel=0;for(const f of fam){const hu=idOf.get(gv(f,'HUSB')),wi=idOf.get(gv(f,
 if(hu&&wi){await addRel(hu,wi,'spouse');const r=spouseRel(hu,wi);const mar=gk(f,'MARR'),dv=gk(f,'DIV');if(mar)r.start=fromGed(gv(mar,'DATE'));if(dv){r.status='divorced';r.end=fromGed(gv(dv,'DATE'));}if(!mar&&!dv&&!f.kids.some(k=>k.tag==='MARR'))r.status='partner';await tx('rels','readwrite',s=>s.put(r));nrel++;}
 for(const c of gks(f,'CHIL')){const ci=idOf.get(c.val.trim());if(!ci)continue;if(hu){await addRel(hu,ci,'parent');nrel++;}if(wi){await addRel(wi,ci,'parent');nrel++;}}}
 await autoLayout(!replace);fit();UNDO.stack=[snap];UNDO.rd=[];updUndo();updateBadge();toast(`GEDCOM загружен: ${indi.length} чел., связей: ${nrel}`,4000);}
-$('#bGedExp').onclick=()=>gedExport(false);$('#bGedCompat').onclick=()=>gedExport(true);
+$('#bGedExp').onclick=()=>gedExport(false);
 $('#bGedImp').onclick=()=>{let i=document.getElementById('fGed');if(!i){i=document.createElement('input');i.type='file';i.id='fGed';i.accept='.ged,.gedcom,.txt';i.hidden=true;document.body.appendChild(i);i.onchange=async e=>{if(e.target.files[0])await importGed(await e.target.files[0].text());e.target.value='';};}i.click();};
 
