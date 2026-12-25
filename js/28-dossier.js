@@ -61,6 +61,8 @@ Promise.resolve(C.place(pl)).then(r=>{if(!d.open)return;r=r||{};ti.textContent=p
 if(r.edit){ed.hidden=false;ed.onclick=async()=>{if(await r.edit()){d.close();__dosMap(pl,C);}};}
 if(r.err){st.textContent=r.err;draw();return;}
 ll=r.ll;if(!ll){st.textContent='Место не найдено на современной карте'+(r.edit?'. Нажмите «Указать, как искать…»: можно задать другое название или координаты.':'.');draw();return;}
+if(!/^https?:$/.test(location.protocol)){cv.style.display='none';[...f.querySelectorAll('button')].forEach(b=>{if(b!==ed)b.style.display='none';});const fr=mk('iframe');fr.style.cssText='width:100%;height:520px;border:0;display:block;background:#cfe3ee';fr.title=pl;fr.referrerPolicy='strict-origin-when-cross-origin';
+fr.src='https://www.openstreetmap.org/export/embed.html?bbox='+(ll[1]-0.07)+'%2C'+(ll[0]-0.045)+'%2C'+(ll[1]+0.07)+'%2C'+(ll[0]+0.045)+'&layer=mapnik&marker='+ll[0]+'%2C'+ll[1];d.insertBefore(fr,f);st.textContent=(r.byLL?'По заданным координатам. ':'')+'Карта OpenStreetMap (нужен интернет)';lnk.href='https://www.openstreetmap.org/?mlat='+ll[0]+'&mlon='+ll[1]+'#map=12/'+ll[0]+'/'+ll[1];return;}
 st.textContent=r.byLL?'По заданным координатам':'';const c0=prj(ll[0],ll[1],z);cx=c0[0];cy=c0[1];lnk.href='https://www.openstreetmap.org/?mlat='+ll[0]+'&mlon='+ll[1]+'#map='+z+'/'+ll[0]+'/'+ll[1];draw();
 setTimeout(()=>{if(d.open&&!shown){st.textContent='Плитки карты не загрузились: нужен интернет';}},3500);});
 }
