@@ -187,13 +187,16 @@ g('ssCopy').onclick=async()=>{const t=[...cur.m].sort((a,b)=>a[1]-b[1]).map(([id
 
 /* ---------- Хроника жизни и задачи в панели справа ---------- */
 const _ie2=infoExtra;infoExtra=function(el,p,add){_ie2(el,p,add);
-const it=[];if(p.birth)it.push([p.birth,'Рождение'+qtag(p,'birth')+(p.place?' · '+p.place:''),true]);
-for(const r of rels){if(r.kind==='spouse'&&r.start&&(r.a===p.id||r.b===p.id)){const o=people.get(r.a===p.id?r.b:r.a);it.push([r.start,'Союз'+(o?': '+fullName(o):'')]);}
-if(r.kind==='parent'&&r.a===p.id){const c=people.get(r.b);if(c&&c.birth)it.push([c.birth,'Рождение ребёнка: '+fullName(c)]);}}
-for(const e of p.events||[])if(e.date)it.push([e.date,(e.type||'Событие')+qtag(e,'date')+(e.text?': '+e.text:'')+(e.place?' · '+e.place:'')]);
-if(p.death)it.push([p.death,'Смерть'+qtag(p,'death')+(p.deathPlace?' · '+p.deathPlace:'')]);
-const ok=it.filter(x=>dkey(x[0])).sort((a,b)=>dkey(a[0]).localeCompare(dkey(b[0])));
-if(ok.length>=3){add('div','Хроника жизни','k');const ul=document.createElement('ul');for(const[d,t,isB]of ok){const li=document.createElement('li');li.style.cssText='cursor:default;color:inherit';const a=(!isB&&p.birth)?ageTxt(p.birth,d):'';li.textContent=[fmtDate(d),t,a].filter(Boolean).join(' · ');ul.appendChild(li);}el.appendChild(ul);}
+const yr=d=>{const m=/^(\d{4})/.exec(d||'');return m?+m[1]:null;},rowsL=[];
+if(p.birth)rowsL.push({y:yr(p.birth),b:1,t:[fdp(p,'birth'),'Рождение',plShow(p.place)].filter(Boolean).join(' · ')});
+for(const e of p.events||[])rowsL.push({y:yr(e.date),t:[fdp(e,'date'),e.type,plShow(e.place),e.text,(p.birth&&dkey(e.date)&&dkey(p.birth)&&!/^\D/.test(e.date))?ageTxt(p.birth,e.date):''].filter(Boolean).join(' · ')});
+if(p.death||p.deathUnk)rowsL.push({y:yr(p.death),t:[p.death?fdp(p,'death'):'','Смерть',plShow(p.deathPlace),(p.birth&&p.death)?'в возрасте '+ageTxt(p.birth,p.death):''].filter(Boolean).join(' · ')});
+if(rowsL.length){add('div','Жизнь по годам','k');const ul=document.createElement('ul'),wOn=localStorage.getItem('chronWorld')==='1';
+const c=document.createElement('li');c.className='w ctl';const lb=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=wOn;cb.onchange=()=>{try{localStorage.setItem('chronWorld',cb.checked?'1':'0');}catch(e){}$('#info').dataset.key='';renderInfo();};lb.append(cb,document.createTextNode(' показывать, что было в мире'));c.appendChild(lb);ul.appendChild(c);
+const world=wOn?eraList(p):[];let wi=0;
+const addW=w=>{const li=document.createElement('li');li.className='w';li.textContent=w.t+(w.age>0?' · возраст '+w.age:'');ul.appendChild(li);};
+for(const r of rowsL){if(!r.b&&r.y!=null)while(wi<world.length&&world[wi].s<=r.y)addW(world[wi++]);const li=document.createElement('li');li.style.cssText='cursor:default;color:inherit';li.textContent=r.t;ul.appendChild(li);}
+while(wi<world.length)addW(world[wi++]);el.appendChild(ul);}
 const tk=p.tasks||[];if(tk.length){add('div','Задачи по поиску','k');const ul=document.createElement('ul');for(const t of tk){const li=document.createElement('li');li.style.cssText='cursor:default;color:inherit';li.textContent=(t.done?'☑ ':'☐ ')+t.text+(t.due?' · до '+fmtDate(t.due):'');if(t.done)li.style.opacity='.6';ul.appendChild(li);}el.appendChild(ul);}
 const b=add('button','+ Задача по поиску');b.style.cssText='margin-top:6px;padding:4px 8px;font-size:12px;cursor:pointer';b.onclick=()=>openTasks(p.id);};
 const _ub2=updateBadge;updateBadge=function(){_ub2.apply(this,arguments);updTk();};
@@ -551,6 +554,7 @@ if(document.getElementById('bRestore'))after('bRestore',mkItem('bMerge27','⇆�
 const ERA=[[1812,1812,'Отечественная война 1812 года'],[1853,1856,'Крымская война'],[1861,1861,'Отмена крепостного права'],[1877,1878,'Русско-турецкая война'],[1904,1905,'Русско-японская война'],[1905,1907,'Первая русская революция'],[1914,1918,'Первая мировая война'],[1917,1917,'Февральская и Октябрьская революции'],[1918,1922,'Гражданская война'],[1921,1922,'Голод в Поволжье'],[1922,1922,'Образование СССР'],[1929,1933,'Коллективизация'],[1932,1933,'Голод в СССР'],[1937,1938,'Массовые репрессии'],[1939,1945,'Вторая мировая война'],[1941,1945,'Великая Отечественная война'],[1941,1944,'Блокада Ленинграда'],[1946,1947,'Послевоенный голод'],[1953,1953,'Смерть Сталина'],[1957,1957,'Запуск первого спутника'],[1961,1961,'Полёт Гагарина'],[1979,1989,'Война в Афганистане'],[1986,1986,'Авария на Чернобыльской АЭС'],[1991,1991,'Распад СССР'],[2020,2022,'Пандемия COVID-19']];
 function eraList(p){const b=+((p.birth||'').slice(0,4));if(!b)return[];const dd=p.death?+p.death.slice(0,4):0,now=new Date().getFullYear(),end=dd||(p.deathUnk?b+80:Math.min(b+95,now));
 return ERA.filter(e=>e[1]>=b&&e[0]<=end).map(e=>({s:e[0],t:(e[0]===e[1]?e[0]:e[0]+'–'+e[1])+': '+e[2],age:e[0]-b}));}
+window.eraList=eraList;
 const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],MONP=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
 function dtxt(s){const m=/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(s||'');if(!m)return'';if(m[3])return(+m[3])+' '+MON[+m[2]-1]+' '+m[1]+' года';if(m[2])return'в '+MONP[+m[2]-1]+' '+m[1]+' года';return'в '+m[1]+' году';}
 function dtxtp(p,k){const s=p[k],q=p[k+'Q'];if(!s)return'';let t;if(q==='bet'&&p[k+'2']){const a=s,b=p[k+'2'];t=(/^\d{4}$/.test(a)&&/^\d{4}$/.test(b))?'между '+a+' и '+b+' годами':'между '+fmtDate(a)+' и '+fmtDate(b);}else if(QW[q]){const m=/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(s);t=m?QW[q]+' '+(m[3]?(+m[3])+' '+MON[+m[2]-1]+' ':m[2]?MON[+m[2]-1]+' ':'')+m[1]+' года':dtxt(s);}else t=dtxt(s);if(p[k+'J'])t+=' (по старому стилю '+fmtDate(p[k+'J'])+')';return t;}
@@ -561,7 +565,7 @@ const par=[...new Set(parentsOf(p.id))].map(nm).filter(Boolean);if(par.length)L.
 const sib=[...new Set(par.length?parentsOf(p.id).flatMap(a=>rels.filter(r=>r.kind==='parent'&&r.a===a).map(r=>r.b)).filter(i=>i!==p.id):[])].map(nm).filter(Boolean);if(sib.length)L.push('Братья и сёстры: '+sib.join(', ')+'.');
 const sps=[...new Set(spousesOf(p.id))];if(sps.length)L.push('Семья: '+sps.map(id=>{const r=spouseRel(p.id,id),d=r&&r.start?' (брак '+dtxt(r.start).replace(/^в /,'')+')':'';return nm(id)+d;}).join('; ')+'.');
 const ch=[...new Set(rels.filter(r=>r.kind==='parent'&&r.a===p.id).map(r=>r.b))].map(id=>people.get(id)).filter(Boolean);if(ch.length)L.push('Дети: '+ch.map(c=>fullName(c)+(c.birth?' (р. '+c.birth.slice(0,4)+')':'')).join(', ')+'.');
-const ev=(p.events||[]).filter(e=>e.type||e.text).slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+const ev=(p.events||[]).filter(e=>e.type||e.text).slice();
 if(ev.length)L.push('Из жизни: '+ev.map(e=>[e.date?fdp(e,'date'):'',e.type,e.text,e.place].filter(Boolean).join(', ')).join('; ')+'.');
 if(p.death||p.deathUnk){let d=p.death?capFirst(died)+' '+dtxtp(p,'death'):'Дата смерти неизвестна';const ag=ageOf(p);if(ag)d+=' (в возрасте '+(p.birthQ||p.deathQ?'около ':'')+ag.n+' '+yearsWord(ag.n)+(ag.approx&&!(p.birthQ||p.deathQ)?', по годам':'')+')';d+='.';if(p.deathPlace)d+=' Место смерти: '+p.deathPlace+'.';if(p.burial)d+=' '+buried+': '+p.burial+'.';L.push(d);}
 else{const ag=ageOf(p);if(ag&&p.birth)L.push('Возраст: '+(p.birthQ?'около ':'')+ag.n+' '+yearsWord(ag.n)+'.');}
@@ -575,8 +579,6 @@ mk('Добавить в заметки',async()=>{if(RO){toast('Режим пр�
 mk('Копировать',async()=>{try{await navigator.clipboard.writeText(ta.value);toast('Скопировано',1500);}catch(e){ta.select();document.execCommand('copy');toast('Скопировано',1500);}});}
 window.showBio=showBio;window.bioText=bioText;
 {const _ie=window.infoExtra;window.infoExtra=function(el,p,add){if(_ie)_ie.apply(this,arguments);
-const er=eraList(p);if(er.length){const det=document.createElement('details');det.className='era27';det.style.margin='8px 0';const s=document.createElement('summary');s.textContent='Что было в мире при жизни ('+er.length+')';s.style.cursor='pointer';det.appendChild(s);
-for(const e of er){const x=document.createElement('div');x.style.cssText='font-size:13px;margin:3px 0';x.textContent=e.t+(e.age>0?' · возраст '+e.age:'');det.appendChild(x);}el.appendChild(det);}
 const bb=add('button','Составить биографию','ed');bb.title='Собрать связный текст из данных карточки';bb.onclick=()=>showBio(p.id);};}
 function setBlood(root){const anc=new Set([root]),q=[root];while(q.length){const x=q.shift();for(const n of parentsOf(x))if(!anc.has(n)){anc.add(n);q.push(n);}}
 const set=new Set(anc),q2=[...anc];while(q2.length){const x=q2.shift();for(const r of rels)if(r.kind==='parent'&&r.a===x&&!set.has(r.b)){set.add(r.b);q2.push(r.b);}}

@@ -10,7 +10,10 @@ function renderEv(){const list=$('#xEvList');list.innerHTML='';_ev.forEach((e,i)
 const sel_=document.createElement('select');for(const t of EV_TYPES){const o=document.createElement('option');o.textContent=t;sel_.appendChild(o);}sel_.value=EV_TYPES.includes(e.type)?e.type:'Другое';e.type=sel_.value;sel_.onchange=()=>e.type=sel_.value;
 const mk=(ph,key,fmt)=>{const inp=document.createElement('input');inp.placeholder=ph;if(fmt)inp.title='Можно точную дату (12.05.1942), год, месяц (май 1942), «около 1942», «до 1942», «после 1942», период (1941–1945 или «с 1941 по 1945»), время года (осень 1941, зима 1941/42), десятилетие (1940-е, конец 1940-х)';inp.value=fmt?dateInput(e,'date'):(e[key]||'');inp.oninput=()=>{if(fmt){const v=inp.value.trim();for(const f of['Q','2','J','2J','T'])delete e['date'+f];if(!v){e.date='';inp.style.borderColor='';return;}if(parseDateX(v)===null){inp.style.borderColor='#d33';e.date=v;}else{inp.style.borderColor='';applyDateX(e,'date',v);}}else e[key]=inp.value;};return inp;};
 const del=document.createElement('button');del.type='button';del.textContent='✕';del.title='Удалить событие';del.onclick=()=>{_ev.splice(i,1);renderEv();};
-row.append(sel_,mk('дата или период','date',true),mk('место','place'),mk('описание','text'),del);list.appendChild(row);});}
+const mv=(t,ti,d)=>{const b=document.createElement('button');b.type='button';b.className='mv';b.textContent=t;b.title=ti;b.disabled=i+d<0||i+d>=_ev.length;b.onclick=()=>{[_ev[i],_ev[i+d]]=[_ev[i+d],_ev[i]];renderEv();};return b;};
+row.append(sel_,mk('дата или период','date',true),mk('место','place'),mk('описание','text'),mv('▲','Поднять выше',-1),mv('▼','Опустить ниже',1),del);list.appendChild(row);});
+const sb=$('#xEvSort');if(sb)sb.style.display=_ev.length>1?'':'none';}
+{const add=$('#xEvAdd');if(add&&!$('#xEvSort')){const b=document.createElement('button');b.type='button';b.id='xEvSort';b.textContent='Упорядочить по датам';b.title='Один раз расставить события по датам. Дальше порядок меняете вы сами кнопками ▲ ▼';b.style.cssText='padding:2px 8px;cursor:pointer;margin-left:6px';b.onclick=()=>{const k=e=>/^\d/.test(e.date||'')?e.date:'~'+(e.date||'');_ev=_ev.map((e,i)=>[e,i]).sort((a,b)=>k(a[0]).localeCompare(k(b[0]))||a[1]-b[1]).map(x=>x[0]);renderEv();};add.after(b);}}
 function cfSync(){try{const l=cfList(),have=new Set(l);let ch=false;for(const p of people.values())for(const k of Object.keys(p.custom||{}))if(!have.has(k)){l.push(k);have.add(k);ch=true;}if(ch)localStorage.setItem('customFields',JSON.stringify(l));}catch(e){}}
 {const _la=loadAll;loadAll=async function(){const r=await _la.apply(this,arguments);cfSync();return r;};}
 let _cx={};function xBind(data){_cx={...(data.custom||{})};$('#xTags').value=(data.tags||[]).join(', ');const box=$('#xCustom');box.innerHTML='';
@@ -24,8 +27,7 @@ const _ie=infoExtra;infoExtra=function(el,p,add){_ie(el,p,add);
 const imgsIt=(p.gallery||[]).filter(g=>(g.mime||'').startsWith('image/'));[...el.querySelectorAll('.gal img')].forEach((im,i)=>{if(imgsIt[i]&&imgsIt[i].cap)im.title=imgsIt[i].cap;});
 if((p.tags||[]).length){add('div','Метки','k');add('div',p.tags.join(', '));}
 for(const f of cfList())if((p.custom||{})[f]){add('div',f,'k');add('div',p.custom[f]);}
-const ev=(p.events||[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-if(ev.length){add('div','События жизни','k');const ul=document.createElement('ul');for(const e of ev){const li=document.createElement('li');li.style.cursor='default';li.style.color='inherit';li.textContent=[fdp(e,'date'),e.type,plShow(e.place),e.text].filter(Boolean).join(' · ');ul.appendChild(li);}el.appendChild(ul);}};
+};
 const _mp=mergePeople;mergePeople=async function(a,b){const k=people.get(a),d=people.get(b);if(k&&d){k.events=[...(k.events||[]),...(d.events||[])];k.tags=[...new Set([...(k.tags||[]),...(d.tags||[])])];k.custom={...(d.custom||{}),...(k.custom||{})};}return _mp(a,b);};
 galleryBind=function(data,api){_gal=(data.gallery||[]).map(x=>({...x}));const list=$('#galList'),msg=$('#galMsg');msg.textContent='';
 const render=()=>{list.innerHTML='';_gal.forEach((it,i)=>{const row=document.createElement('div');row.className='g';const isImg=(it.mime||'').startsWith('image/');let th;

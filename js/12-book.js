@@ -99,7 +99,7 @@ const head='<div class="pn'+((o.layout==='page'||(o.layout!=='flow'&&rich(p))||f
 const pb=o.layout==='page'?'page':(rich(p)?'soft':undefined);
 push(head,{pid:p.id,brk:firstP?undefined:pb,keep:true,cls:'head'});
 fam.forEach(r=>push('<div class="fam">'+r+'</div>'));
-const ev=(p.events||[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+const ev=(p.events||[]).slice();
 if(ev.length){push('<h3 class="sh">События жизни</h3>',{keep:true});ev.forEach(e=>push('<div class="ev"><span class="d">'+bkEsc(fdp(e,'date')||'—')+'</span><span>'+bkEsc([e.type,plShow(e.place),e.text].filter(Boolean).join(' · '))+'</span></div>'));}
 if(o.notes&&p.notes){push('<h3 class="sh">Рассказ</h3>',{keep:true});let fp=true;for(const para of p.notes.split(/\n+/).filter(t=>t.trim())){const[kd,tx]=__mdKind(para);if(kd==='hr')continue;bkChunks(tx,maxChunk).forEach((c,i)=>{const cls=kd==='p'?(i>0||!fp?'c ':'')+(fp&&i===0?'dc':''):'c md'+kd;push('<div class="sp"><p class="'+cls+'">'+(kd==='li'&&i===0?'• ':'')+__mdHtml(c,true)+'</p></div>');});if(kd==='p')fp=false;}}
 if(o.src){const sr=[p.birthSrc&&'Рождение: '+p.birthSrc,p.deathSrc&&'Смерть: '+p.deathSrc,p.sources&&'Прочее: '+p.sources];for(const s of sps){const r=spouseRel(p.id,s);if(r&&r.src)sr.push('Союз с '+fullName(people.get(s))+': '+r.src);}

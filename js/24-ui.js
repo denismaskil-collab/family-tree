@@ -3,7 +3,7 @@
 const KEY='infoCol';
 const colState=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){return{};}};
 const setCol=(k,v)=>{const s=colState();s[k]=v;try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}};
-const FOLD={'Хроника жизни':'chron','События жизни':'events','Задачи по поиску':'tasks'};
+const FOLD={'Жизнь по годам':'chron','Задачи по поиску':'tasks'};
 window.infoFinish=function(el,p){
 const ed=[...el.children].find(n=>n.tagName==='BUTTON'&&n.classList.contains('ed')&&n.textContent==='Редактировать');
 const bio=[...el.children].find(n=>n.tagName==='BUTTON'&&n.textContent==='Составить биографию');
@@ -15,7 +15,7 @@ if(tk){tk.removeAttribute('style');tk.textContent='+ Задача';tk.title='Д�
 const h3=el.querySelector('h3');if(h3&&h3.nextSibling)el.insertBefore(bar,h3.nextSibling);else el.appendChild(bar);
 const st=colState();
 for(const k of [...el.querySelectorAll('div.k')]){const id=FOLD[k.textContent];if(!id)continue;const ul=k.nextElementSibling;if(!ul||ul.tagName!=='UL')continue;
-const n=ul.children.length,base=k.textContent;let open=st[id]===1;
+const n=[...ul.children].filter(x=>!x.classList.contains('w')).length,base=k.textContent;let open=st[id]===1;
 const upd=()=>{ul.style.display=open?'':'none';k.textContent=(open?'▾ ':'▸ ')+base+' ('+n+')';};
 k.style.cursor='pointer';k.title='Показать или скрыть';k.onclick=()=>{open=!open;setCol(id,open?1:0);upd();};upd();}
 };
