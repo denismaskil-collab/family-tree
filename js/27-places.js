@@ -38,15 +38,16 @@ const ev=(p.events||[]).map(e=>{if(e.place&&from.has(plNorm(e.place))&&e.place!=
 const plUniq=(arr,except)=>{const seen=new Set([plNorm(except)]);return arr.filter(s=>{const k=plNorm(s);if(!k||seen.has(k))return false;seen.add(k);return true;});};
 async function plRename(g,to){to=to.trim();if(!to)return 0;const olds=[g.name,...g.vars.keys()];const n=await plRewrite(new Set(olds.map(plNorm)),to);
 const a=plDir(),r=g.rec&&a.find(x=>plNorm(x.n)===plNorm(g.rec.n)),tgt=a.find(x=>plNorm(x.n)===plNorm(to)&&x!==r);
-if(tgt){if(r){tgt.now=tgt.now||r.now;tgt.reg=tgt.reg||r.reg;tgt.note=[tgt.note,r.note].filter(Boolean).join('\n');tgt.al=plUniq([...(tgt.al||[]),...(r.al||[]),...olds],tgt.n);a.splice(a.indexOf(r),1);}else tgt.al=plUniq([...(tgt.al||[]),...olds],tgt.n);}
+if(tgt){if(r){tgt.now=tgt.now||r.now;tgt.reg=tgt.reg||r.reg;if(!tgt.mapq&&r.mapq)tgt.mapq=r.mapq;if(!tgt.ll&&r.ll)tgt.ll=r.ll;tgt.note=[tgt.note,r.note].filter(Boolean).join('\n');tgt.al=plUniq([...(tgt.al||[]),...(r.al||[]),...olds],tgt.n);a.splice(a.indexOf(r),1);}else tgt.al=plUniq([...(tgt.al||[]),...olds],tgt.n);}
 else if(r){r.n=to;r.al=plUniq([...(r.al||[]),...olds],to);}
 else a.push({n:to,now:'',reg:'',al:plUniq(olds,to),note:''});
 plSave(a);return n;}
+function plParseLL(t){t=String(t||'').trim();if(!t)return null;const n=(t.match(/-?\d+(?:[.,]\d+)?/g)||[]).map(x=>+x.replace(',','.'));if(n.length!==2||n.some(x=>!isFinite(x))||Math.abs(n[0])>90||Math.abs(n[1])>180)return false;return[n[0],n[1]];}
 function plPut(name,rec,v){const a=plDir(),r0=rec&&a.find(x=>plNorm(x.n)===plNorm(rec.n));
 if(v==='del'){if(r0)a.splice(a.indexOf(r0),1);plSave(a);return;}
-const al=plUniq(v.al.map(s=>s.trim()),name),empty=!v.now.trim()&&!v.reg.trim()&&!v.note.trim()&&!al.length;let r=r0;
+const al=plUniq(v.al.map(s=>s.trim()),name),ll=plParseLL(v.llt)||null,mq=(v.mapq||'').trim(),empty=!v.now.trim()&&!v.reg.trim()&&!v.note.trim()&&!al.length&&!ll&&!mq;let r=r0;
 if(!r){if(empty)return;r={n:name};a.push(r);}
-r.now=v.now.trim();r.reg=v.reg.trim();r.al=al;r.note=v.note.trim();if(empty)a.splice(a.indexOf(r),1);plSave(a);}
+r.now=v.now.trim();r.reg=v.reg.trim();r.al=al;r.note=v.note.trim();if(mq)r.mapq=mq;else delete r.mapq;if(ll)r.ll=ll;else delete r.ll;if(empty)a.splice(a.indexOf(r),1);plSave(a);}
 function plEditDlg(name,rec,pre){return new Promise(res=>{const d=__mkAskDlg();d.style.maxWidth='min(520px,94vw)';
 const T=document.createElement('div');T.style.cssText='font-weight:700;margin-bottom:6px;overflow-wrap:anywhere';T.textContent='Место: '+name;d.appendChild(T);
 const mk=(lab,el,val)=>{const w=document.createElement('label');w.style.cssText='display:block;margin:8px 0 2px;font-size:13px;opacity:.85';w.textContent=lab;el.style.cssText='width:100%;box-sizing:border-box;font:inherit;padding:6px';el.value=val||'';d.append(w,el);return el;};
@@ -54,10 +55,13 @@ const now=mk('Ныне называется (как показывать ряд�
 const reg=mk('Губерния, уезд, район (по документам)',document.createElement('input'),rec&&rec.reg);
 const al=mk('Другие написания этого места, по одному в строке',document.createElement('textarea'),((rec&&rec.al)||[]).join('\n'));al.rows=3;
 const nt=mk('Заметка',document.createElement('textarea'),rec&&rec.note);nt.rows=2;
+const mq=mk('Искать на карте как (если места уже нет или название изменилось, например ближайший город)',document.createElement('input'),rec&&rec.mapq);
+const lt=mk('Или координаты: широта, долгота (например 55.7558, 37.6173), они важнее названия',document.createElement('input'),rec&&rec.ll?rec.ll.join(', '):'');
+const er=document.createElement('div');er.style.cssText='color:#b3261e;font-size:13px;min-height:1em;margin-top:4px';d.appendChild(er);
 const row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px';
 const no=document.createElement('button'),yes=document.createElement('button'),del=document.createElement('button');[no,yes,del].forEach(b=>b.type='button');no.textContent='Отмена';yes.textContent='Сохранить';del.textContent='Удалить запись';__askBtns(no,yes);__askBtns(del,del);del.style.color='#b3261e';
 let done=false;const fin=v=>{if(done)return;done=true;try{d.close();}catch(e){}d.remove();res(v);};
-no.onclick=()=>fin(null);del.onclick=()=>fin('del');yes.onclick=()=>fin({now:now.value,reg:reg.value,al:al.value.split(/\r?\n/),note:nt.value});
+no.onclick=()=>fin(null);del.onclick=()=>fin('del');yes.onclick=()=>{if(lt.value.trim()&&!plParseLL(lt.value)){er.textContent='Координаты: два числа, например 55.7558, 37.6173';lt.focus();return;}fin({now:now.value,reg:reg.value,al:al.value.split(/\r?\n/),note:nt.value,mapq:mq.value,llt:lt.value});};
 d.addEventListener('cancel',e=>{e.preventDefault();fin(null);});d.addEventListener('keydown',e=>e.stopPropagation());
 row.append(...(rec?[del]:[]),no,yes);d.appendChild(row);document.body.appendChild(d);try{d.showModal();}catch(e){d.setAttribute('open','');}now.focus();});}
 function plCollect(){const m=new Map();const add=(s,p,k)=>{s=(s||'').trim();if(!s)return;const rec=plFind(s),key=rec?'r:'+plNorm(rec.n):'s:'+plNorm(s);let g=m.get(key);if(!g){g={name:rec?rec.n:s,rec,vars:new Map(),items:[]};m.set(key,g);}g.vars.set(s,(g.vars.get(s)||0)+1);g.items.push([p,k]);};
@@ -71,7 +75,7 @@ if(!gs.length){box.textContent=q?'Ничего не найдено.':'Места
 const line=(d,t,st)=>{const x=document.createElement('div');x.textContent=t;x.style.cssText='font-size:13px;margin-top:2px;'+(st||'');d.appendChild(x);return x;};
 const btn=(d,t,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=async()=>{await fn();plRender();};d.appendChild(b);return b;};
 for(const g of gs){const d=document.createElement('div');d.className='dup';const t=document.createElement('b');t.textContent=g.name+' — '+g.items.length;d.appendChild(t);const r=g.rec;
-if(r&&r.now)line(d,'ныне: '+r.now,'font-weight:600');if(r&&r.reg)line(d,'Губерния, уезд, район: '+r.reg);if(r&&r.note)line(d,r.note,'opacity:.8;white-space:pre-line');
+if(r&&r.now)line(d,'ныне: '+r.now,'font-weight:600');if(r&&r.reg)line(d,'Губерния, уезд, район: '+r.reg);if(r&&(r.ll||r.mapq))line(d,'На карте: '+(r.ll?'координаты '+r.ll.join(', '):'искать как «'+r.mapq+'»'));if(r&&r.note)line(d,r.note,'opacity:.8;white-space:pre-line');
 const other=[...g.vars].filter(([s])=>s!==g.name);
 if(other.length){line(d,'В карточках также написано: '+other.map(([s,n])=>'«'+s+'» ×'+n).join(', '));btn(d,'Привести к «'+g.name+'»',async()=>{if(!await askBox('Заменить в карточках все эти написания на «'+g.name+'»?\nЗаписей: '+other.reduce((s,x)=>s+x[1],0)+'.',{ok:'Заменить'}))return;const n=await plRename(g,g.name);toast('Заменено записей: '+n,2500);});}
 if(g.items.length)line(d,g.items.slice(0,6).map(([p,k])=>fullName(p)+' ('+k+')').join('; ')+(g.items.length>6?' …':''),'opacity:.8');else line(d,'В карточках не используется.','opacity:.7');
@@ -79,7 +83,7 @@ const h=!(r&&r.now)&&plHint(g.name);if(h)line(d,'Подсказка: «'+h.old+'
 if(h)btn(d,'Принять…',async()=>{const v=await plEditDlg(g.name,r,{now:h.now});if(v)plPut(g.name,r,v);});
 btn(d,'Изменить…',async()=>{const v=await plEditDlg(g.name,r);if(v)plPut(g.name,r,v);});
 btn(d,'Переименовать…',async()=>{const to=await askInput('Новое написание для всех карточек.\nЕсли такое место уже есть, они объединятся.',g.name,{ok:'Переименовать'});if(to==null||!to.trim()||to.trim()===g.name)return;const n=await plRename(g,to);toast('Изменено записей: '+n,2500);});
-const a=document.createElement('a');a.href='https://www.openstreetmap.org/search?query='+encodeURIComponent((r&&r.now)||g.name);a.target='_blank';a.rel='noopener';a.textContent='Показать на карте';a.style.cssText='font-size:13px;margin-left:4px';d.appendChild(a);box.appendChild(d);}}
+const a=document.createElement('a');a.href=(r&&r.ll)?'https://www.openstreetmap.org/?mlat='+r.ll[0]+'&mlon='+r.ll[1]+'#map=12/'+r.ll[0]+'/'+r.ll[1]:'https://www.openstreetmap.org/search?query='+encodeURIComponent((r&&(r.mapq||r.now))||g.name);a.target='_blank';a.rel='noopener';a.textContent='Показать на карте';a.style.cssText='font-size:13px;margin-left:4px';d.appendChild(a);box.appendChild(d);}}
 $('#bPlaces').onclick=()=>{$('#plQ').value='';plRender();$('#pldlg').showModal();};
 $('#plQ').oninput=plRender;
 {const _bdP=buildData;buildData=function(){const d=_bdP.apply(this,arguments);d.places=plDir();return d;};}

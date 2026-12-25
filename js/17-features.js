@@ -13,7 +13,7 @@ function download(name,blob){const a=document.createElement('a');a.href=URL.crea
 function mkItem(id,ic,tx,ti){const b=document.createElement('button');b.id=id;b.title=ti||'';b.innerHTML='<span class="mi">'+ic+'</span><span>'+esc(tx)+'</span>';return b;}
 function after(refId,btn,fn){const r=document.getElementById(refId);if(!r)return;r.after(btn);btn.onclick=fn;}
 const dkey=d=>{const m=String(d||'').match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);return m?m[1]+'-'+(m[2]||'00')+'-'+(m[3]||'00'):null;};
-const ageTxt=(b,d)=>{const a=ageYears(b,d);return a?(a.approx?'≈':'')+a.n+' '+yearsWord(a.n):'';};
+const ageTxt=(b,d)=>{const a=ageYears(b,d);return a?(a.approx?'≈':'')+a.n+' '+yearsWord(a.n):'';};window.__dkey=dkey;window.__ageTxt=ageTxt;
 const openTasksOf=p=>(p.tasks||[]).filter(t=>!t.done);
 
 /* ---------- Задачи по поиску ---------- */
@@ -187,21 +187,11 @@ g('ssCopy').onclick=async()=>{const t=[...cur.m].sort((a,b)=>a[1]-b[1]).map(([id
 
 /* ---------- Хроника жизни и задачи в панели справа ---------- */
 const _ie2=infoExtra;infoExtra=function(el,p,add){_ie2(el,p,add);
-const yr=d=>{const m=/^(\d{4})/.exec(d||'');return m?+m[1]:null;},rowsL=[];
-if(p.birth)rowsL.push({y:yr(p.birth),b:1,t:[fdp(p,'birth'),'Рождение',plShow(p.place)].filter(Boolean).join(' · ')});
-for(const e of p.events||[])rowsL.push({y:yr(e.date),k:dkey(e.date),t:[fdp(e,'date'),e.type,plShow(e.place),e.text,(p.birth&&dkey(e.date)&&dkey(p.birth)&&!/^\D/.test(e.date))?ageTxt(p.birth,e.date):''].filter(Boolean).join(' · ')});
-if(p.death||p.deathUnk)rowsL.push({y:yr(p.death),t:[p.death?fdp(p,'death'):'','Смерть',plShow(p.deathPlace),(p.birth&&p.death)?'в возрасте '+ageTxt(p.birth,p.death):''].filter(Boolean).join(' · ')});
-const fam=[],fa=(d,txt,ds)=>{const k=dkey(d);if(!k)return;fam.push({y:yr(d),k,t:[ds,txt,(p.birth&&dkey(p.birth)&&/^\d/.test(d))?ageTxt(p.birth,d):''].filter(Boolean).join(' · ')});};
-for(const r of rels){if(r.kind==='spouse'&&r.start&&(r.a===p.id||r.b===p.id)){const o=people.get(r.a===p.id?r.b:r.a);fa(r.start,'Союз'+(o?': '+fullName(o):''),fmtDate(r.start));}
-if(r.kind==='parent'&&r.a===p.id){const c=people.get(r.b);if(c&&c.birth)fa(c.birth,'Рождение ребёнка: '+fullName(c),fdp(c,'birth'));}}
-fam.sort((a,b)=>a.k.localeCompare(b.k));let lim=rowsL.length-((p.death||p.deathUnk)?1:0);
-for(const f of fam){let at=lim;for(let i=p.birth?1:0;i<lim;i++){const k=rowsL[i].k;if(k&&k>f.k){at=i;break;}}rowsL.splice(at,0,f);lim++;}
-if(rowsL.length){add('div','Жизнь по годам','k');const ul=document.createElement('ul'),wOn=localStorage.getItem('chronWorld')==='1';
+const wOn=localStorage.getItem('chronWorld')==='1',LL=lifeList(p,wOn);
+if(LL.some(r=>!r.w)){add('div','Жизнь по годам','k');const ul=document.createElement('ul');
 const c=document.createElement('li');c.className='w ctl';const lb=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=wOn;cb.onchange=()=>{try{localStorage.setItem('chronWorld',cb.checked?'1':'0');}catch(e){}$('#info').dataset.key='';renderInfo();};lb.append(cb,document.createTextNode(' показывать, что было в мире'));c.appendChild(lb);ul.appendChild(c);
-const world=wOn?eraList(p):[];let wi=0;
-const addW=w=>{const li=document.createElement('li');li.className='w';li.textContent=w.t+(w.age>0?' · возраст '+w.age:'');ul.appendChild(li);};
-for(const r of rowsL){if(!r.b&&r.y!=null)while(wi<world.length&&world[wi].s<=r.y)addW(world[wi++]);const li=document.createElement('li');li.style.cssText='cursor:default;color:inherit';li.textContent=r.t;ul.appendChild(li);}
-while(wi<world.length)addW(world[wi++]);el.appendChild(ul);}
+for(const r of LL){const li=document.createElement('li');if(r.w){li.className='w';li.textContent=r.text;}else{li.style.cssText='cursor:default;color:inherit';li.textContent=[r.d,r.ty,plShow(r.pl),r.tx,r.ag].filter(Boolean).join(' · ');}ul.appendChild(li);}
+el.appendChild(ul);}
 const tk=p.tasks||[];if(tk.length){add('div','Задачи по поиску','k');const ul=document.createElement('ul');for(const t of tk){const li=document.createElement('li');li.style.cssText='cursor:default;color:inherit';li.textContent=(t.done?'☑ ':'☐ ')+t.text+(t.due?' · до '+fmtDate(t.due):'');if(t.done)li.style.opacity='.6';ul.appendChild(li);}el.appendChild(ul);}
 const b=add('button','+ Задача по поиску');b.style.cssText='margin-top:6px;padding:4px 8px;font-size:12px;cursor:pointer';b.onclick=()=>openTasks(p.id);};
 const _ub2=updateBadge;updateBadge=function(){_ub2.apply(this,arguments);updTk();};
@@ -392,7 +382,7 @@ const sessId=Math.random().toString(36).slice(2)+Date.now().toString(36);
 const guessName=()=>{const ua=navigator.userAgent,os=/Windows/.test(ua)?'Windows':/Android/.test(ua)?'Android':/Mac/.test(ua)?'Mac':/Linux/.test(ua)?'Linux':'ПК',br=/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':'браузер';return os+' · '+br;};
 const devName=()=>localStorage.getItem('deviceName')||guessName();
 const lockOn=()=>localStorage.getItem(APP_LOCK_KEY)!=='off'&&!!window.showDirectoryPicker;
-let RO=false,mine=false,since=Date.now(),skipLock=false,tabBlocked=false,ovOpen=false,gateShown=false,dirH=null,tickBusy=false;
+window.__isRO=()=>RO;let RO=false,mine=false,since=Date.now(),skipLock=false,tabBlocked=false,ovOpen=false,gateShown=false,dirH=null,tickBusy=false;
 const ageTxt2=ms=>{const s=Math.max(0,Math.round(ms/1000));return s<60?s+' с':Math.round(s/60)+' мин';};
 async function getDirL(){if(window.__testDir)return window.__testDir;try{return await tx('meta','readonly',s=>s.get('dir'));}catch(e){return null;}}
 async function readLock(dir){try{const fh=await dir.getFileHandle(LOCKF);return JSON.parse(await(await fh.getFile()).text());}catch(e){return null;}}
@@ -584,7 +574,7 @@ mk('Добавить в заметки',async()=>{if(RO){toast('Режим пр�
 mk('Копировать',async()=>{try{await navigator.clipboard.writeText(ta.value);toast('Скопировано',1500);}catch(e){ta.select();document.execCommand('copy');toast('Скопировано',1500);}});}
 window.showBio=showBio;window.bioText=bioText;
 {const _ie=window.infoExtra;window.infoExtra=function(el,p,add){if(_ie)_ie.apply(this,arguments);
-const bb=add('button','Составить биографию','ed');bb.title='Собрать связный текст из данных карточки';bb.onclick=()=>showBio(p.id);};}
+const bb=add('button','Составить биографию','ed');bb.title='Собрать связный текст из данных карточки';bb.onclick=()=>openDossier(p.id);bb.title='Открыть широкую карточку для чтения';};}
 function setBlood(root){const anc=new Set([root]),q=[root];while(q.length){const x=q.shift();for(const n of parentsOf(x))if(!anc.has(n)){anc.add(n);q.push(n);}}
 const set=new Set(anc),q2=[...anc];while(q2.length){const x=q2.shift();for(const r of rels)if(r.kind==='parent'&&r.a===x&&!set.has(r.b)){set.add(r.b);q2.push(r.b);}}
 hl={mode:'blood',root,set};$('#hlTxt').textContent='Кровные родственники: '+fullName(people.get(root))+' ('+set.size+' чел.)';$('#hlbar').style.display='block';draw();}
@@ -731,6 +721,7 @@ if(document.getElementById('bBday'))after('bBday',mkItem('bCal27','▦︎','Ка
 /* ===== v3.0: карта мест ===== */
 const GEO_KEY='geoCache27',geoGet=()=>{try{return JSON.parse(localStorage.getItem(GEO_KEY)||'{}');}catch(e){return{};}};
 async function geocode(q){const c=geoGet();if(q in c)return c[q];const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ru&q='+encodeURIComponent(q)),j=await r.json(),v=j&&j[0]?[+j[0].lat,+j[0].lon]:null;c[q]=v;try{localStorage.setItem(GEO_KEY,JSON.stringify(c));}catch(e){}return v;}
+window.__geocode=geocode;window.__geoGet=geoGet;
 const tileCache=new Map();
 function mapOpen(){const d=mkDlg('mapdlg','Карта мест',980),B=d.querySelector('.v27b');
 B.innerHTML='<div class="v27row"><select id="mpP" class="v27in" style="flex:1 1 260px"><option value="">Все люди</option></select><span id="mpSt" class="v27n" style="flex:2 1 260px"></span></div><canvas id="mpC" width="920" height="500" style="width:100%;background:#cfe3ee;border-radius:8px;margin-top:6px;touch-action:none"></canvas><div class="v27row" style="margin-top:4px"><button type="button" id="mpZi" class="v27btn">＋</button><button type="button" id="mpZo" class="v27btn">－</button><button type="button" id="mpFit" class="v27btn v27sec">Показать все</button></div><div id="mpL" class="v27n" style="margin-top:6px"></div><p class="v27n" style="font-size:12px">Координаты ищутся через сервис OpenStreetMap Nominatim и запоминаются в браузере. Нужен интернет. Название места пишите так, чтобы его можно было найти: «Тула», «Москва, Россия».</p>';
@@ -748,11 +739,11 @@ g.fillStyle='#000a';g.font='11px Segoe UI,Arial';g.textAlign='right';g.fillText(
 async function load(){const my=++token,pid=sl.value?+sl.value:0,m=new Map(),seq=[];const add=(pl,p,k,date)=>{pl=(pl||'').trim();if(!pl)return;if(!m.has(pl))m.set(pl,[]);m.get(pl).push({p,k});seq.push({pl,date:date||'',k});};
 for(const p of people.values()){if(pid&&p.id!==pid)continue;add(p.place,p,'рождение',p.birth||'0000');for(const e of p.events||[])add(e.place,p,e.type||'событие',e.date||'5000');add(p.deathPlace,p,'смерть',p.death||'9998');add(p.burial,p,'захоронение','9999');}
 pts=[];path=[];LL.textContent='';if(!m.size){st.textContent='Места не указаны ни в одной карточке.';draw2();return;}
-const cache=geoGet(),list=[...m.keys()],todo=list.filter(x=>!(x in cache));let i=0;
-for(const pl of list){if(my!==token)return;if(!(pl in geoGet())){st.textContent='Ищу координаты: '+(++i)+' из '+todo.length+'…';try{await geocode(pl);}catch(e){st.textContent='Нет связи с сервисом карт: '+e.message;break;}await new Promise(r=>setTimeout(r,1100));}
-const ll=geoGet()[pl];if(ll)pts.push({pl,ll,items:m.get(pl)});}
-if(my!==token)return;const gg=geoGet(),miss=list.filter(x=>!gg[x]);st.textContent='Мест на карте: '+pts.length+(miss.length?'. Не найдено: '+miss.slice(0,4).join(', ')+(miss.length>4?'…':''):'');
-if(pid)path=seq.sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(s=>gg[s.pl]).filter(Boolean);
+const cache=geoGet(),hasLL=x=>{const r=plFind(x);return!!(r&&r.ll);},Qof=x=>{const r=plFind(x);return(r&&(r.mapq||r.now))||x;},LLof=x=>{const r=plFind(x);return(r&&r.ll)||geoGet()[Qof(x)];},list=[...m.keys()],todo=list.filter(x=>!hasLL(x)&&!(Qof(x) in cache));let i=0;
+for(const pl of list){if(my!==token)return;if(!hasLL(pl)&&!(Qof(pl) in geoGet())){st.textContent='Ищу координаты: '+(++i)+' из '+todo.length+'…';try{await geocode(Qof(pl));}catch(e){st.textContent='Нет связи с сервисом карт: '+e.message;break;}await new Promise(r=>setTimeout(r,1100));}
+const ll=LLof(pl);if(ll)pts.push({pl,ll,items:m.get(pl)});}
+if(my!==token)return;const gg=geoGet(),miss=list.filter(x=>!LLof(x));st.textContent='Мест на карте: '+pts.length+(miss.length?'. Не найдено: '+miss.slice(0,4).join(', ')+(miss.length>4?'…':''):'');
+if(pid)path=seq.sort((a,b)=>String(a.date).localeCompare(String(b.date))).map(s=>LLof(s.pl)).filter(Boolean);
 fit();draw2();}
 cvm.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,mv:0};cvm.setPointerCapture(e.pointerId);});
 cvm.addEventListener('pointermove',e=>{if(!drag)return;const k=cvm.width/cvm.clientWidth,dx=(e.clientX-drag.x)*k,dy=(e.clientY-drag.y)*k;drag.mv+=Math.abs(dx)+Math.abs(dy);view.cx-=dx;view.cy-=dy;drag.x=e.clientX;drag.y=e.clientY;draw2();});
