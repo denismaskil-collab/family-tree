@@ -65,7 +65,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='6.2.1',APP_DATE='25.12.2026';
+const APP_VERSION='6.4.0',APP_DATE='25.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -86,26 +86,37 @@ function fromJdnG(n){const a=n+32044,b=Math.floor((4*a+3)/146097),c=a-Math.floor
 function julDimo(y,m){return m===2?(y%4===0?29:28):[31,28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function julToGreg(iso){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||'');if(!m)return iso;const g=fromJdnG(jdnJ(+m[1],+m[2],+m[3]));return P4(g[0])+'-'+P2(g[1])+'-'+P2(g[2]);}
 const dKey=t=>t+'-00-00'.slice(t.length-4);
-function parseDateX(s,os){s=String(s||'').trim();if(!s)return'';
+const MN3={янв:1,фев:2,мар:3,апр:4,мая:5,май:5,июн:6,июл:7,авг:8,сен:9,окт:10,ноя:11,дек:12};
+function monthNum(t){const m=String(t).trim().match(/^(?:(\d{1,2})\s+)?(янв|фев|мар|апр|мая|май|июн|июл|авг|сен|окт|ноя|дек)[а-яё]*\.?\s+(\d{4})(?:\s*г(?:ода|\.)?)?$/i);if(!m)return t;return(m[1]?P2(m[1])+'.':'')+P2(MN3[m[2].toLowerCase()])+'.'+m[3];}
+const SEAS={зим:[12,2],вес:[3,5],лет:[6,8],осе:[9,11]};
+function specialDate(s){let m;s=String(s).trim();
+if(m=s.match(/^(зим|вес|лет|осе)[а-яё]*\s+(\d{4})(?:\s*[\/\-–]\s*(\d{2}|\d{4}))?(?:\s*г(?:ода|\.)?)?$/i)){const k=m[1].toLowerCase(),y=+m[2],[a,b]=SEAS[k];let y1=y,y2=y,lab;
+if(k==='зим'){if(m[3]){const z=m[3].length===2?Math.floor(y/100)*100+(+m[3]):+m[3];if(z!==y+1)return null;y2=z;lab='зима '+y+'/'+String(z).slice(2);}else{y1=y-1;lab='зима '+y;}}
+else{if(m[3])return null;lab={вес:'весна',лет:'лето',осе:'осень'}[k]+' '+y;}
+if(y1<1||y2>9999)return null;return{d:P4(y1)+'-'+P2(a),q:'bet',d2:P4(y2)+'-'+P2(b),t:lab,j:'',j2:''};}
+if(m=s.match(/^(?:(начало|середина|конец)\s+)?(\d{3})0\s*-?\s*[ех](?:\s+годов|\s+годы)?$/i)){const y0=(+m[2])*10,pre=(m[1]||'').toLowerCase(),[a,b]=!pre?[0,9]:pre==='начало'?[0,3]:pre==='середина'?[4,6]:[7,9];if(y0<1)return null;return{d:P4(y0+a),q:'bet',d2:P4(y0+b),t:(pre?pre+' '+y0+'-х':y0+'-е'),j:'',j2:''};}
+return undefined;}
+function parseDateX(s,os){s=String(s||'').trim();if(!s)return'';{const sp=specialDate(s);if(sp!==undefined)return sp;}
 const full=t=>{let m=t.match(/^(\d{1,2})[.\/\- ](\d{1,2})[.\/\- ](\d{4})$/);if(m)return[+m[3],+m[2],+m[1]];m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?[+m[1],+m[2],+m[3]]:null;};
-const one=t=>{t=String(t||'').trim();if(!t)return null;if(os){const f=full(t);if(f){const y=f[0],mo=f[1],d=f[2];if(!(y>=1&&mo>=1&&mo<=12&&d>=1&&d<=julDimo(y,mo)))return null;const j=P4(y)+'-'+P2(mo)+'-'+P2(d);return{g:julToGreg(j),j};}}const g=parseDate(t);return g===null||g===''?null:{g,j:''};};
+const one=t=>{t=monthNum(String(t||'').trim());if(!t)return null;if(os){const f=full(t);if(f){const y=f[0],mo=f[1],d=f[2];if(!(y>=1&&mo>=1&&mo<=12&&d>=1&&d<=julDimo(y,mo)))return null;const j=P4(y)+'-'+P2(mo)+'-'+P2(d);return{g:julToGreg(j),j};}}const g=parseDate(t);return g===null||g===''?null:{g,j:''};};
 let q='',m,a=s,b='';
 if(m=s.match(/^(?:около|ок\.?|примерно|приблизительно|прим\.?|~|≈|abt\.?|ca\.?|circa)\s*(.+)$/i)){q='abt';a=m[1];}
 else if(m=s.match(/^(?:до|раньше|bef\.?|before)\s*(.+)$/i)){q='bef';a=m[1];}
 else if(m=s.match(/^(?:после|позже|aft\.?|after)\s*(.+)$/i)){q='aft';a=m[1];}
 else if(m=s.match(/^(?:между|bet\.?|between)\s+(.+?)\s+(?:и|and)\s+(.+)$/i)){q='bet';a=m[1];b=m[2];}
+else if(m=s.match(/^с\s+(.+?)\s+по\s+(.+)$/i)){q='bet';a=m[1];b=m[2];}
 else if(m=s.match(/^(.+?)\s*[–—]\s*(.+)$/)||s.match(/^(.+?)\s+-\s+(.+)$/)||s.match(/^(\d{4})-(\d{4})$/)){q='bet';a=m[1];b=m[2];}
-const x=one(a);if(!x)return null;const r={d:x.g,q:q==='bet'?'':q,d2:'',j:x.j,j2:''};
+const x=one(a);if(!x)return null;const r={d:x.g,q:q==='bet'?'':q,d2:'',j:x.j,j2:'',t:''};
 if(q==='bet'){const y=one(b);if(!y)return null;if(dKey(y.g)<dKey(x.g))return null;r.q='bet';r.d2=y.g;r.j2=y.j;}
 return r;}
-function dateInput(p,k){const d=p&&p[k];if(!d)return'';const q=p[k+'Q'],d2=p[k+'2'],a=fmtDate(p[k+'J']||d),b=d2?fmtDate(p[k+'2J']||d2):'';
+function dateInput(p,k){const d=p&&p[k];if(!d)return'';if(p[k+'T'])return p[k+'T'];const q=p[k+'Q'],d2=p[k+'2'],a=fmtDate(p[k+'J']||d),b=d2?fmtDate(p[k+'2J']||d2):'';
 if(q==='bet'&&b)return a+' – '+b;if(QW[q])return QW[q]+' '+a;return a;}
-function applyDateX(o,k,v,os){const x=parseDateX(v,os);if(x===null)return false;for(const f of['Q','2','J','2J'])delete o[k+f];
-if(x===''){o[k]='';return true;}o[k]=x.d;if(x.q)o[k+'Q']=x.q;if(x.d2)o[k+'2']=x.d2;if(x.j)o[k+'J']=x.j;if(x.j2)o[k+'2J']=x.j2;return true;}
-function fdp(p,k,short){const d=p&&p[k];if(!d)return'';const q=p[k+'Q'],d2=p[k+'2'];let s=fmtDate(d);
+function applyDateX(o,k,v,os){const x=parseDateX(v,os);if(x===null)return false;for(const f of['Q','2','J','2J','T'])delete o[k+f];
+if(x===''){o[k]='';return true;}o[k]=x.d;if(x.t)o[k+'T']=x.t;if(x.q)o[k+'Q']=x.q;if(x.d2)o[k+'2']=x.d2;if(x.j)o[k+'J']=x.j;if(x.j2)o[k+'2J']=x.j2;return true;}
+function fdp(p,k,short){const d=p&&p[k];if(!d)return'';if(p[k+'T'])return p[k+'T'];const q=p[k+'Q'],d2=p[k+'2'];let s=fmtDate(d);
 if(q==='bet'&&d2)s=fmtDate(d)+'–'+fmtDate(d2);else if(QW[q])s=(short&&q==='abt'?'ок. ':QW[q]+' ')+s;
 if(!short&&p[k+'J'])s+=' (ст. ст. '+fmtDate(p[k+'J'])+')';return s;}
-function qtag(p,k){const q=p&&p[k+'Q'];let s=q==='bet'&&p[k+'2']?'до '+fmtDate(p[k+'2']):(QW[q]||'');if(p&&p[k+'J'])s+=(s?', ':'')+'ст. ст. '+fmtDate(p[k+'J']);return s?' ('+s+')':'';}
+function qtag(p,k){if(p&&p[k+'T'])return' ('+p[k+'T']+')';const q=p&&p[k+'Q'];let s=q==='bet'&&p[k+'2']?'до '+fmtDate(p[k+'2']):(QW[q]||'');if(p&&p[k+'J'])s+=(s?', ':'')+'ст. ст. '+fmtDate(p[k+'J']);return s?' ('+s+')':'';}
 const osOn=k=>{const c=document.getElementById(k==='birth'?'xBO':'xDO');return!!(c&&c.checked);};
 const ALTT=[['spell','Другое написание'],['former','Прежнее имя'],['translit','Транслитерация'],['nick','Уменьшительное, прозвище']];
 const altLabel=t=>(ALTT.find(x=>x[0]===t)||ALTT[0])[1];
@@ -364,7 +375,7 @@ const line=(k,v)=>{if(v){add('div',k,'k');add('div',v);}};
 line('Пол',p.gender==='М'?'мужской':p.gender==='Ж'?'женский':'');
 line('Родился(ась)',dBirth(p));line('Умер(ла)',dDeath(p));line('Другие имена',(p.alt||[]).map(a=>a.n+' ('+altLabel(a.t).toLowerCase()+')').join('; '));
 const ag=ageOf(p);if(ag)line(p.death?'Прожито':'Возраст',ag.n+' '+yearsWord(ag.n)+(ag.approx?' (по годам)':''));
-line('Место рождения',p.place);line('Место смерти',p.deathPlace);line('Место захоронения',p.burial);
+line('Место рождения',plShow(p.place));line('Место смерти',plShow(p.deathPlace));line('Место захоронения',plShow(p.burial));
 const nt=p.notes||'';if(nt){add('div','Заметки','k');const nd=add('div','');nd.className='md'+(nt.length>300?' clamp':'');nd.innerHTML=__mdHtml(nt);if(nt.length>300){const tg=add('button','Показать полностью','more');tg.type='button';tg.onclick=()=>{const c=nd.classList.toggle('clamp');tg.textContent=c?'Показать полностью':'Свернуть';};const rd=add('button','Читать в окне','more');rd.type='button';rd.style.marginLeft='14px';rd.onclick=()=>window.openNoteReader&&openNoteReader(p.id);}}
 for(const[t,l]of[['Родители',par],['Супруг(а)',sp],['Дети',ch],['Братья и сёстры',sib]]){if(!l.length)continue;add('div',t,'k');
 const ul=document.createElement('ul');l.forEach(o=>{const li=document.createElement('li');li.textContent=fullName(o)+lifeYrs(o)+(t==='Супруг(а)'?spouseSuffix(spouseRel(p.id,o.id)):'');li.title='Перейти к этому человеку на схеме';li.onclick=()=>centerOn(o.id);ul.appendChild(li);});el.appendChild(ul);}

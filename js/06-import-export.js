@@ -4,6 +4,7 @@ const withPh=data.people.filter(p=>p.photo).length;
 if(!await askBox(`Заменить текущее древо данными ${label} (${data.people.length} чел., фото: ${withPh})?\nДействие можно отменить кнопкой ↶.`,{ok:'Заменить',danger:true}))return;
 const snap=UNDO.snap();await tx('persons','readwrite',s=>s.clear());await tx('rels','readwrite',s=>s.clear());
 for(const p of data.people)await tx('persons','readwrite',s=>s.put(p));for(const r of data.rels)await tx('rels','readwrite',s=>s.put(r));
+if(Array.isArray(data.places))localStorage.setItem(plKey(),JSON.stringify(data.places));
 if(Array.isArray(data.dupIgnore))localStorage.setItem(dupKey(),JSON.stringify([...new Set([...dupU(),...data.dupIgnore.filter(s=>typeof s==='string')])]));
 await loadAll();UNDO.stack=[snap];UNDO.rd=[];updUndo();fit();wrote();toast('Загружено: '+data.people.length+' чел.',3000);}
 importData=async function(file){const text=await file.text();if(/\.(ged|gedcom)$/i.test(file.name))return importGed(text);return importJsonText(text,'из файла');};
@@ -27,9 +28,9 @@ for(const p of people.values()){L.push(`0 @I${p.id}@ INDI`);const given=[p.first
 if(p.maiden){L.push(`1 NAME ${given?given+' ':''}/${p.maiden}/`,'2 TYPE maiden');}
 const altN=[];for(const a of p.alt||[]){const tx=String(a.n||'').replace(/[\/\r\n]+/g,' ').trim();if(!tx)continue;if(C)altN.push(altLabel(a.t)+': '+tx);else L.push('1 NAME '+tx,'2 TYPE aka','2 NOTE '+altLabel(a.t));}
 if(p.gender)L.push('1 SEX '+(p.gender==='М'?'M':'F'));
-if(p.birth||p.place||p.birthSrc){L.push('1 BIRT');line(2,'DATE',GX(p,'birth'));line(2,'PLAC',p.place);line(2,'NOTE',p.birthSrc&&'Источник: '+p.birthSrc);}
-if(p.death||p.deathUnk||p.deathPlace||p.deathSrc){L.push(p.death?'1 DEAT':'1 DEAT Y');line(2,'DATE',GX(p,'death'));line(2,'PLAC',p.deathPlace);line(2,'NOTE',p.deathSrc&&'Источник: '+p.deathSrc);}
-if(p.burial){L.push('1 BURI');line(2,'PLAC',p.burial);}
+if(p.birth||p.place||p.birthSrc){L.push('1 BIRT');line(2,'DATE',GX(p,'birth'));line(2,'PLAC',p.place);line(3,'NOTE',plGedNote(p.place));line(2,'NOTE',p.birthSrc&&'Источник: '+p.birthSrc);}
+if(p.death||p.deathUnk||p.deathPlace||p.deathSrc){L.push(p.death?'1 DEAT':'1 DEAT Y');line(2,'DATE',GX(p,'death'));line(2,'PLAC',p.deathPlace);line(3,'NOTE',plGedNote(p.deathPlace));line(2,'NOTE',p.deathSrc&&'Источник: '+p.deathSrc);}
+if(p.burial){L.push('1 BURI');line(2,'PLAC',p.burial);line(3,'NOTE',plGedNote(p.burial));}
 const note=[p.notes,p.sources&&'Источники: '+p.sources,C&&altN.length&&'Другие имена: '+altN.join('; ')].filter(Boolean).join('\n');line(1,'NOTE',note);
 for(const f of fams_of.get(p.id)||[])L.push('1 FAMS '+f);for(const f of famc_of.get(p.id)||[])L.push('1 FAMC '+f);}
 for(const[k,f]of fams){L.push('0 '+famId.get(k)+' FAM');let hu=null,wi=null;
