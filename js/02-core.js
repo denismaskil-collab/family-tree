@@ -65,7 +65,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='6.0.0',APP_DATE='22.12.2026';
+const APP_VERSION='6.2.0',APP_DATE='25.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -358,14 +358,14 @@ const key=[p.id,fullName(p),rels.filter(r=>r.kind==='spouse'&&(r.a===p.id||r.b==
 el.style.display='block';if(el.dataset.key===key)return;el.dataset.key=key;el.innerHTML='';
 const add=(tag,txt,cls)=>{const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;el.appendChild(n);return n;};
 const x=add('button','✕','x');x.title='Закрыть панель';x.onclick=()=>{sel=null;draw();};
-if(p.photo){const im=document.createElement('img');im.src=p.photo;el.appendChild(im);}
+if(p.photo){const im=document.createElement('img');im.src=p.photo;im.title='Открыть фото';im.onclick=()=>window.openViewer&&openViewer(__viewItems(p),0);el.appendChild(im);}
 add('h3',fullName(p));
 const line=(k,v)=>{if(v){add('div',k,'k');add('div',v);}};
 line('Пол',p.gender==='М'?'мужской':p.gender==='Ж'?'женский':'');
 line('Родился(ась)',dBirth(p));line('Умер(ла)',dDeath(p));line('Другие имена',(p.alt||[]).map(a=>a.n+' ('+altLabel(a.t).toLowerCase()+')').join('; '));
 const ag=ageOf(p);if(ag)line(p.death?'Прожито':'Возраст',ag.n+' '+yearsWord(ag.n)+(ag.approx?' (по годам)':''));
 line('Место рождения',p.place);line('Место смерти',p.deathPlace);line('Место захоронения',p.burial);
-const nt=p.notes||'';if(nt){add('div','Заметки','k');const nd=add('div',nt.length>300?nt.slice(0,300)+'…':nt);nd.style.whiteSpace='pre-wrap';if(nt.length>300){const tg=add('button','Показать полностью','more');tg.type='button';let open=false;tg.onclick=()=>{open=!open;nd.textContent=open?nt:nt.slice(0,300)+'…';tg.textContent=open?'Свернуть':'Показать полностью';};}}
+const nt=p.notes||'';if(nt){add('div','Заметки','k');const nd=add('div','');nd.className='md'+(nt.length>300?' clamp':'');nd.innerHTML=__mdHtml(nt);if(nt.length>300){const tg=add('button','Показать полностью','more');tg.type='button';tg.onclick=()=>{const c=nd.classList.toggle('clamp');tg.textContent=c?'Показать полностью':'Свернуть';};const rd=add('button','Читать в окне','more');rd.type='button';rd.style.marginLeft='14px';rd.onclick=()=>window.openNoteReader&&openNoteReader(p.id);}}
 for(const[t,l]of[['Родители',par],['Супруг(а)',sp],['Дети',ch],['Братья и сёстры',sib]]){if(!l.length)continue;add('div',t,'k');
 const ul=document.createElement('ul');l.forEach(o=>{const li=document.createElement('li');li.textContent=fullName(o)+lifeYrs(o)+(t==='Супруг(а)'?spouseSuffix(spouseRel(p.id,o.id)):'');li.title='Перейти к этому человеку на схеме';li.onclick=()=>centerOn(o.id);ul.appendChild(li);});el.appendChild(ul);}
 if(window.infoExtra)infoExtra(el,p,add);const b=add('button','Редактировать','ed');b.title='Открыть полную карточку для редактирования';b.onclick=()=>editPerson(p.id);if(window.infoFinish)infoFinish(el,p);}

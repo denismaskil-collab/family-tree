@@ -53,7 +53,7 @@ if(chs.length)await para('Дети: '+chs.map(fullName).join('; '),'28px Segoe U
 if(sib.length)await para('Братья и сёстры: '+sib.map(fullName).join('; '),'28px Segoe UI,Arial',M,W-2*M,38);}
 const ev=(p.events||[]).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
 if(ev.length){await head('События жизни');for(const e of ev)await para('• '+[fmtDate(e.date),e.type,e.place,e.text].filter(Boolean).join(' · '),'27px Segoe UI,Arial',M,W-2*M,36);}
-if(p.notes){await head('Заметки');await para(p.notes,'27px Segoe UI,Arial',M,W-2*M,36);}
+if(p.notes){await head('Заметки');await para(__mdPlain(p.notes),'27px Segoe UI,Arial',M,W-2*M,36);}
 const srcs=[p.birthSrc&&'Рождение: '+p.birthSrc,p.deathSrc&&'Смерть: '+p.deathSrc,p.sources&&'Прочее: '+p.sources];for(const s of sps){const r=spouseRel(p.id,s.id);if(r&&r.src)srcs.push('Союз с '+fullName(s)+': '+r.src);}
 if(srcs.some(Boolean)){await head('Источники');for(const s of srcs.filter(Boolean))await para(s,'25px Segoe UI,Arial',M,W-2*M,34,'#333');}
 const gal=(p.gallery||[]),gi=gal.filter(x=>(x.mime||'').startsWith('image/')),gd=gal.filter(x=>!(x.mime||'').startsWith('image/'));

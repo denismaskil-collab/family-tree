@@ -41,9 +41,10 @@ if(p.deathSrc){add('div','Источник смерти','k');add('div',p.deathS
 for(const r of rels)if(r.kind==='spouse'&&r.src&&(r.a===p.id||r.b===p.id)){const o=people.get(r.a===p.id?r.b:r.a);add('div','Источник брака','k');add('div',(o?fullName(o)+': ':'')+r.src,'src');}
 if(p.sources){add('div','Источники','k');add('div',p.sources,'src');}
 if(g.length){add('div','Фото и документы ('+g.length+')','k');const box=document.createElement('div');box.className='gal';
-for(const it of g)if((it.mime||'').startsWith('image/')){const im=document.createElement('img');im.src=it.data;im.title=it.name;im.onclick=()=>openItem(it);box.appendChild(im);}
+const vi=window.__viewItems?__viewItems(p):g,vo=it=>()=>window.openViewer?openViewer(vi,Math.max(0,vi.indexOf(it))):openItem(it);
+for(const it of g)if((it.mime||'').startsWith('image/')){const im=document.createElement('img');im.src=it.data;im.title=it.name;im.onclick=vo(it);box.appendChild(im);}
 if(box.children.length)el.appendChild(box);const ul=document.createElement('ul');
-for(const it of g)if(!(it.mime||'').startsWith('image/')){const li=document.createElement('li');li.textContent=it.name;li.title='Открыть';li.onclick=()=>openItem(it);ul.appendChild(li);}
+for(const it of g)if(!(it.mime||'').startsWith('image/')){const li=document.createElement('li');li.textContent=it.name;li.title='Открыть';li.onclick=vo(it);ul.appendChild(li);}
 if(ul.children.length)el.appendChild(ul);}}
 
 /* ===== Резервные копии ===== */

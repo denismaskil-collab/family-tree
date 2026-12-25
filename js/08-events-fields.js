@@ -29,12 +29,12 @@ if(ev.length){add('div','События жизни','k');const ul=document.creat
 const _mp=mergePeople;mergePeople=async function(a,b){const k=people.get(a),d=people.get(b);if(k&&d){k.events=[...(k.events||[]),...(d.events||[])];k.tags=[...new Set([...(k.tags||[]),...(d.tags||[])])];k.custom={...(d.custom||{}),...(k.custom||{})};}return _mp(a,b);};
 galleryBind=function(data,api){_gal=(data.gallery||[]).map(x=>({...x}));const list=$('#galList'),msg=$('#galMsg');msg.textContent='';
 const render=()=>{list.innerHTML='';_gal.forEach((it,i)=>{const row=document.createElement('div');row.className='g';const isImg=(it.mime||'').startsWith('image/');let th;
-if(isImg){th=document.createElement('img');th.src=it.data;}else{th=document.createElement('div');th.className='doc';th.textContent=((it.name.split('.').pop())||'файл').slice(0,4).toUpperCase();}
+if(isImg){th=document.createElement('img');th.src=it.data;}else{th=document.createElement('div');th.className='doc';th.textContent=((it.name.split('.').pop())||'файл').slice(0,4).toUpperCase();}th.style.cursor='zoom-in';th.title='Открыть для просмотра';th.onclick=()=>openViewer(_gal,i);
 const nm=document.createElement('span');nm.className='nm';nm.textContent=(it.cap?it.cap+' — ':'')+it.name;nm.title=(it.cap?it.cap+'\n':'')+it.name;row.append(th,nm);
 const btn=(t,tt,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.title=tt;b.onclick=fn;row.appendChild(b);};
 btn('✎','Подпись: кто на снимке, год, где',async()=>{const v=await askInput('Подпись к файлу (кто, когда, где):',it.cap||'',{ok:'Сохранить'});if(v!==null){it.cap=v.trim();render();}});
 if(isImg)btn('★','Сделать главным фото карточки',async()=>{api.setPhoto(await shrinkData(it.data,600));msg.style.color='#2a7';msg.textContent='Главное фото заменено';});
-btn('↗','Открыть',()=>openItem(it));btn('↓','Скачать',()=>downloadItem(it));btn('✕','Убрать из карточки',()=>{_gal.splice(i,1);render();});list.appendChild(row);});};
+btn('↗','Открыть для просмотра',()=>openViewer(_gal,i));btn('↓','Скачать',()=>downloadItem(it));btn('✕','Убрать из карточки',()=>{_gal.splice(i,1);render();});list.appendChild(row);});};
 render();$('#galAdd').onclick=()=>$('#galFile').click();
 $('#galFile').onchange=async e=>{msg.style.color='#d33';msg.textContent='';
 for(const f of e.target.files){if(f.size>8*1048576){msg.textContent='«'+f.name+'» больше 8 МБ — пропущен';continue;}
