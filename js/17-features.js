@@ -758,6 +758,7 @@ if(document.getElementById('bPlaces'))after('bPlaces',mkItem('bMap27','⌖︎','
 /* ===== v4.0: приватность живых, размер данных, скорость копий ===== */
 const privOn=()=>localStorage.getItem('privHide')==='1';
 function isLiving(p){if(isDead(p))return false;const by=+((p.birth||'').slice(0,4));if(by&&new Date().getFullYear()-by>110)return false;return true;}
+window.__isLiving=isLiving;
 function maskP(p){return{id:p.id,uid:p.uid,x:p.x,y:p.y,gender:p.gender,last:p.gender==='Ж'?'Живая родственница':'Живой родственник',first:'',middle:'',maiden:'',birth:'',death:'',place:'',deathPlace:'',burial:'',notes:'',photo:'',gallery:[],tags:[],custom:{},events:[],tasks:[],pinned:p.pinned};}
 let PSW=null,PD=0;
 function privEnter(){if(!privOn())return false;if(PD++===0){PSW=people;people=new Map([...people].map(([id,p])=>[id,isLiving(p)?maskP(p):p]));}return true;}

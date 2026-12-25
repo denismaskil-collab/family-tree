@@ -1,6 +1,8 @@
 /* ===== v6.2: просмотр фото и документов внутри программы ===== */
 window.__viewItems=function(p){return[...(p.photo?[{name:'Главное фото',mime:'image/jpeg',data:p.photo,cap:fullName(p)}]:[]),...(p.gallery||[])];};
-(function(){
+function __mkViewer(){
+async function openItem(it){const b=await(await fetch(it.data)).blob(),u=URL.createObjectURL(b);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),120000);}
+async function downloadItem(it){const b=await(await fetch(it.data)).blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=it.name||'file';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
 let dlg,stage,img,frame,pre,card,cnt,capEl,zl,btnZ=[],navP,navN;
 let items=[],idx=0,S=1,TX=0,TY=0,ROT=0,NW=1,NH=1,fitMode=true,blobUrl=null,tok=0,prevFocus=null;
 const isImg=it=>(it.mime||'').startsWith('image/');
@@ -55,5 +57,5 @@ else if(k==='ArrowUp'||k==='ArrowDown'||k==='PageUp'||k==='PageDown'){h=false;}e
 if(h){e.preventDefault();e.stopPropagation();}else if(k!=='Escape')e.stopPropagation();});
 dlg.addEventListener('close',()=>{clearView();items=[];try{if(prevFocus&&document.contains(prevFocus))prevFocus.focus();}catch(_){}});
 window.addEventListener('resize',()=>{if(!dlg.open||img.hidden)return;if(fitMode)toFit();else{S=clamp(S,minS(),maxS());apply();}});}
-window.openViewer=function(list,i){if(!list||!list.length)return;if(!dlg)build();items=list.slice();prevFocus=document.activeElement;if(!dlg.open)dlg.showModal();show(i||0);};
-})();
+return function(list,i){if(!list||!list.length)return;if(!dlg)build();items=list.slice();prevFocus=document.activeElement;if(!dlg.open)dlg.showModal();show(i||0);};}
+window.__mkViewer=__mkViewer;window.openViewer=__mkViewer();

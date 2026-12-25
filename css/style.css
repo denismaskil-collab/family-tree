@@ -221,28 +221,7 @@ body.dark #ntWrap.full{background:#262c31}
 #ntWrap.full .ntprev{flex:1;max-height:none;font-size:16px;line-height:1.6}
 
 /* просмотр фото и документов */
-#imgView{width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0;padding:0;border:0;border-radius:0;background:#0b0d0f;color:#eee;overflow:hidden}
-#imgView::backdrop{background:#000}
-#imgView[open]{display:flex;flex-direction:column}
-#imgView .ivbar{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;background:#14181b;border-bottom:1px solid #2a3035}
-#imgView .ivbar button{min-width:40px;min-height:38px;padding:4px 10px;border:1px solid #555;border-radius:6px;background:#262c31;color:#eee;cursor:pointer}
-#imgView .ivbar button:disabled{opacity:.35;cursor:default}
-#imgView .ivcnt{opacity:.7;font-size:13px;white-space:nowrap}
-#imgView .ivcap{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-#imgView .ivsp{flex:1}#imgView .ivzl{font-size:13px;opacity:.8;min-width:44px;text-align:right}
-#imgView .ivstage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;user-select:none}
-#imgView .ivstage.can{cursor:grab}#imgView .ivstage.drag{cursor:grabbing}
-#imgView .ivimg{position:absolute;left:50%;top:50%;max-width:none;max-height:none;transform-origin:50% 50%;will-change:transform}
-#imgView .ivfr{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-#imgView .ivtxt{position:absolute;inset:0;margin:0;padding:18px 24px;overflow:auto;white-space:pre-wrap;font:15px/1.5 monospace;background:#111;color:#e6e6e6}
-#imgView .ivcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
-#imgView .ivext{width:96px;height:96px;border-radius:14px;background:#2f3e46;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
-#imgView .ivnm{font-size:18px;overflow-wrap:anywhere}#imgView .ivsub{opacity:.7;font-size:14px}
-#imgView .ivrow{display:flex;gap:8px;margin-top:6px}#imgView .ivrow button{padding:9px 16px;border:1px solid #52796f;border-radius:7px;background:#52796f;color:#fff;cursor:pointer;min-height:40px}
-#imgView .ivnav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:72px;border:0;border-radius:8px;background:#0008;color:#fff;font-size:34px;cursor:pointer;z-index:2}
-#imgView .ivnav.prev{left:10px}#imgView .ivnav.next{right:10px}#imgView .ivnav:hover{background:#000b}
 #info>img,#info .gal img,#galList img{cursor:zoom-in}
-#imgView [hidden]{display:none!important}
 
 /* v6.2.1: длинные подписи не ломают раскладку карточки */
 #dlg .cols>div:last-child{flex:0 0 300px;width:300px;max-width:100%;min-width:0}
@@ -252,53 +231,3 @@ body.dark #ntWrap.full{background:#262c31}
 .xev button.mv{color:inherit;padding:0 4px}.xev button.mv:disabled{opacity:.25;cursor:default}
 #info li.w{opacity:.62;font-size:13px;font-style:italic;list-style:none;margin-left:-14px}
 #info li.w.ctl{opacity:.85;font-style:normal;font-size:12px}
-
-/* v7.0: широкая карточка */
-dialog.dos{padding:0;width:min(1180px,97vw);height:min(94vh,1000px);max-height:94vh;overflow:hidden;border-radius:14px}
-dialog.dos[open]{display:flex;flex-direction:column}
-.dos .dh{display:flex;gap:14px;align-items:center;padding:14px 22px;border-bottom:1px solid #8883;flex:none;flex-wrap:wrap}
-.dos .dh img{width:64px;height:64px;border-radius:50%;object-fit:cover;cursor:zoom-in;flex:none}
-.dos .dh h2{margin:0;font-size:26px;line-height:1.2;overflow-wrap:anywhere}
-.dos .dh .sub{opacity:.7;font-size:15px;margin-top:2px}
-.dos .dh .bt{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
-.dos button{border:1px solid #8886;background:none;color:inherit;border-radius:7px;padding:6px 12px;cursor:pointer;font:inherit;font-size:14px}
-.dos button:hover{background:#8882}
-.dos .db{display:grid;grid-template-columns:230px minmax(0,1fr);flex:1;min-height:0}
-.dos nav{overflow:auto;padding:16px 12px;border-right:1px solid #8883;font-size:14px}
-.dos nav a{display:block;padding:6px 10px;border-radius:6px;cursor:pointer}
-.dos nav a:hover{background:#8882}
-.dos nav .outl{margin:0 0 6px 10px;border-left:2px solid #8883}
-.dos nav .outl a{font-size:13px;opacity:.85;padding:4px 8px}
-.dos main{overflow:auto;padding:24px 34px 48px;scroll-behavior:smooth}
-.dos section{max-width:860px;margin:0 auto 36px}
-.dos section h3{font-size:19px;margin:0 0 14px;padding-bottom:6px;border-bottom:2px solid #52796f66;color:#3d6358}
-body.dark .dos section h3{color:#8fc2b4}
-.dos .facts{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 16px;font-size:16px;line-height:1.5}
-.dos .k{opacity:.62}.dos .dim{opacity:.62}
-.dos .chip{display:inline-block;padding:1px 10px;margin:0 6px 4px 0;border-radius:12px;background:#52796f22;font-size:14px}
-.dos .md{font-size:var(--dosfs,17px);line-height:1.72}
-.dos .md h4{font-size:1.2em;margin:1.5em 0 .4em}
-.dos .md p{margin:.7em 0}
-.dos .dctl{display:block;font-size:13px;opacity:.8;margin:-4px 0 10px}
-.dos .tl{list-style:none;margin:0;padding:0 0 0 4px;border-left:2px solid #52796f77;margin-left:6px}
-.dos .tl li{position:relative;padding:4px 0 10px 20px;font-size:16px;line-height:1.5}
-.dos .tl li::before{content:'';position:absolute;left:-7px;top:12px;width:10px;height:10px;border-radius:50%;background:#52796f}
-.dos .tl li.w{opacity:.6;font-style:italic;font-size:14px;padding-bottom:6px}
-.dos .tl li.w::before{background:#999;width:6px;height:6px;left:-5px;top:14px}
-.dos .tl .dt{font-weight:700;display:inline-block;min-width:8.5em;margin-right:6px}
-.dos a.dospl,.dos a.dosp{color:#2a6f97;border-bottom:1px dotted;text-decoration:none;cursor:pointer}
-body.dark .dos a.dospl,body.dark .dos a.dosp{color:#7ec0e8}
-.dos .fg{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 16px;margin:0 0 12px;font-size:16px;line-height:1.55}
-.dos .files{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.dos .files figure{margin:0;cursor:pointer;font-size:13px}
-.dos .files img{width:100%;height:120px;object-fit:cover;border-radius:8px;display:block}
-.dos .files .docic{height:120px;border-radius:8px;background:#8883;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
-.dos .files figcaption{margin-top:4px;overflow-wrap:anywhere;opacity:.8}
-@media(max-width:760px){.dos .db{grid-template-columns:1fr}.dos nav{display:none}.dos main{padding:16px}.dos .facts,.dos .fg{grid-template-columns:1fr;gap:2px}.dos .tl .dt{display:block}}
-dialog.plmap{padding:0;width:min(940px,97vw);border-radius:12px;overflow:hidden}
-.plmap .pmh{display:flex;gap:10px;align-items:center;padding:10px 14px}
-.plmap .pmst{flex:1;font-size:13px;opacity:.75}
-.plmap canvas{width:100%;display:block;touch-action:none;background:#cfe3ee;cursor:grab}
-.plmap .pmf{display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:wrap}
-.plmap button{border:1px solid #8886;background:none;color:inherit;border-radius:7px;padding:5px 12px;cursor:pointer;font:inherit}
-.dos .dh button.bk{font-weight:600;border-color:#52796f;color:#3d6358}body.dark .dos .dh button.bk{color:#8fc2b4}
