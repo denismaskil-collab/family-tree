@@ -65,7 +65,7 @@ for(const[id,x]of pos){const p=people.get(id);if(onlyNew&&p.x!=null)continue;p.x
 draw();}
 
 const ICO_CAL='<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2V2zM5 10v9h14v-9H5z"/><rect x="7" y="12" width="3" height="3"/><rect x="12" y="12" width="3" height="3"/></svg>';
-const APP_VERSION='6.5.0',APP_DATE='25.12.2026';
+const APP_VERSION='6.6.0',APP_DATE='25.12.2026';
 const DATEF=['birth','death'];
 function dimo(y,m){return[31,(y%4===0&&y%100!==0)||y%400===0?29:28,31,30,31,30,31,31,30,31,30,31][m-1];}
 function parseDate(s){s=(s||'').trim();if(!s)return'';let m;const P=n=>String(n).padStart(2,'0'),Y=n=>String(n).padStart(4,'0');
@@ -96,7 +96,12 @@ else{if(m[3])return null;lab={вес:'весна',лет:'лето',осе:'ос
 if(y1<1||y2>9999)return null;return{d:P4(y1)+'-'+P2(a),q:'bet',d2:P4(y2)+'-'+P2(b),t:lab,j:'',j2:''};}
 if(m=s.match(/^(?:(начало|середина|конец)\s+)?(\d{3})0\s*-?\s*[ех](?:\s+годов|\s+годы)?$/i)){const y0=(+m[2])*10,pre=(m[1]||'').toLowerCase(),[a,b]=!pre?[0,9]:pre==='начало'?[0,3]:pre==='середина'?[4,6]:[7,9];if(y0<1)return null;return{d:P4(y0+a),q:'bet',d2:P4(y0+b),t:(pre?pre+' '+y0+'-х':y0+'-е'),j:'',j2:''};}
 return undefined;}
-function parseDateX(s,os){s=String(s||'').trim();if(!s)return'';{const sp=specialDate(s);if(sp!==undefined)return sp;}
+const MR='(?:янв|фев|мар|апр|мая|май|июн|июл|авг|сен|окт|ноя|дек)[а-яё]*\\.?',YR='(\\d{4})(?:\\s*г(?:ода|\\.)?)?$';
+function expandShared(s){let m;
+if(m=s.match(new RegExp('^(?:с\\s+)?('+MR+')\\s*(?:[–—-]|,|и|по)\\s*('+MR+')\\s+'+YR,'i')))return m[1]+' '+m[3]+' – '+m[2]+' '+m[3];
+if(m=s.match(new RegExp('^(\\d{1,2})\\s*[–—-]\\s*(\\d{1,2})\\s+('+MR+')\\s+'+YR,'i')))return m[1]+' '+m[3]+' '+m[4]+' – '+m[2]+' '+m[3]+' '+m[4];
+return s;}
+function parseDateX(s,os){s=expandShared(String(s||'').trim());if(!s)return'';{const sp=specialDate(s);if(sp!==undefined)return sp;}
 const full=t=>{let m=t.match(/^(\d{1,2})[.\/\- ](\d{1,2})[.\/\- ](\d{4})$/);if(m)return[+m[3],+m[2],+m[1]];m=t.match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?[+m[1],+m[2],+m[3]]:null;};
 const one=t=>{t=monthNum(String(t||'').trim());if(!t)return null;if(os){const f=full(t);if(f){const y=f[0],mo=f[1],d=f[2];if(!(y>=1&&mo>=1&&mo<=12&&d>=1&&d<=julDimo(y,mo)))return null;const j=P4(y)+'-'+P2(mo)+'-'+P2(d);return{g:julToGreg(j),j};}}const g=parseDate(t);return g===null||g===''?null:{g,j:''};};
 let q='',m,a=s,b='';

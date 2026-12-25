@@ -189,8 +189,13 @@ g('ssCopy').onclick=async()=>{const t=[...cur.m].sort((a,b)=>a[1]-b[1]).map(([id
 const _ie2=infoExtra;infoExtra=function(el,p,add){_ie2(el,p,add);
 const yr=d=>{const m=/^(\d{4})/.exec(d||'');return m?+m[1]:null;},rowsL=[];
 if(p.birth)rowsL.push({y:yr(p.birth),b:1,t:[fdp(p,'birth'),'Рождение',plShow(p.place)].filter(Boolean).join(' · ')});
-for(const e of p.events||[])rowsL.push({y:yr(e.date),t:[fdp(e,'date'),e.type,plShow(e.place),e.text,(p.birth&&dkey(e.date)&&dkey(p.birth)&&!/^\D/.test(e.date))?ageTxt(p.birth,e.date):''].filter(Boolean).join(' · ')});
+for(const e of p.events||[])rowsL.push({y:yr(e.date),k:dkey(e.date),t:[fdp(e,'date'),e.type,plShow(e.place),e.text,(p.birth&&dkey(e.date)&&dkey(p.birth)&&!/^\D/.test(e.date))?ageTxt(p.birth,e.date):''].filter(Boolean).join(' · ')});
 if(p.death||p.deathUnk)rowsL.push({y:yr(p.death),t:[p.death?fdp(p,'death'):'','Смерть',plShow(p.deathPlace),(p.birth&&p.death)?'в возрасте '+ageTxt(p.birth,p.death):''].filter(Boolean).join(' · ')});
+const fam=[],fa=(d,txt,ds)=>{const k=dkey(d);if(!k)return;fam.push({y:yr(d),k,t:[ds,txt,(p.birth&&dkey(p.birth)&&/^\d/.test(d))?ageTxt(p.birth,d):''].filter(Boolean).join(' · ')});};
+for(const r of rels){if(r.kind==='spouse'&&r.start&&(r.a===p.id||r.b===p.id)){const o=people.get(r.a===p.id?r.b:r.a);fa(r.start,'Союз'+(o?': '+fullName(o):''),fmtDate(r.start));}
+if(r.kind==='parent'&&r.a===p.id){const c=people.get(r.b);if(c&&c.birth)fa(c.birth,'Рождение ребёнка: '+fullName(c),fdp(c,'birth'));}}
+fam.sort((a,b)=>a.k.localeCompare(b.k));let lim=rowsL.length-((p.death||p.deathUnk)?1:0);
+for(const f of fam){let at=lim;for(let i=p.birth?1:0;i<lim;i++){const k=rowsL[i].k;if(k&&k>f.k){at=i;break;}}rowsL.splice(at,0,f);lim++;}
 if(rowsL.length){add('div','Жизнь по годам','k');const ul=document.createElement('ul'),wOn=localStorage.getItem('chronWorld')==='1';
 const c=document.createElement('li');c.className='w ctl';const lb=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=wOn;cb.onchange=()=>{try{localStorage.setItem('chronWorld',cb.checked?'1':'0');}catch(e){}$('#info').dataset.key='';renderInfo();};lb.append(cb,document.createTextNode(' показывать, что было в мире'));c.appendChild(lb);ul.appendChild(c);
 const world=wOn?eraList(p):[];let wi=0;
