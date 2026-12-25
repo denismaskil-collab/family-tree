@@ -1,4 +1,4 @@
-/* ===== v7.0: широкая карточка «Биография», карта места поверх ===== */
+/* ===== v7.0: широкая карточка «Досье», карта места поверх ===== */
 function lifeRows(p){const dk=window.__dkey,at=window.__ageTxt,yr=d=>{const m=/^(\d{4})/.exec(d||'');return m?+m[1]:null;},rows=[];
 const age=d=>(p.birth&&/^\d/.test(d||'')&&dk(p.birth)&&dk(d))?at(p.birth,d):'';
 if(p.birth)rows.push({y:yr(p.birth),b:1,d:fdp(p,'birth'),ty:'Рождение',pl:p.place||''});
@@ -19,16 +19,20 @@ while(wi<world.length)addW(world[wi++]);return out;}
 (function(){
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 const fsGet=()=>Math.max(14,Math.min(28,+localStorage.getItem('dosFs')||17));
-let dlg=null,curId=0;
+let dlg=null,curId=0,stack=[];
 function plLink(pl){const w=document.createElement('span');const a=mk('a','dospl',pl);a.href='#';a.title='Показать на карте';a.onclick=e=>{e.preventDefault();openPlaceMap(pl);};w.appendChild(a);
 const sh=plShow(pl);if(sh!==pl){const n=mk('span','dim',sh.slice(pl.length));w.appendChild(n);}return w;}
 function perLink(o,extra){const w=document.createElement('span');const a=mk('a','dosp',fullName(o));a.href='#';a.title='Открыть карточку';a.onclick=e=>{e.preventDefault();openDossier(o.id);};w.appendChild(a);
 const yy=(()=>{const b=(o.birth||'').slice(0,4),d=(o.death||'').slice(0,4);return b&&d?' ('+b+'–'+d+')':b?' (р. '+b+')':d?' (ум. '+d+')':'';})();if(yy)w.appendChild(mk('span','dim',yy));if(extra)w.appendChild(mk('span','dim',extra));return w;}
-function build(){dlg=mk('dialog','dos');dlg.id='dosdlg';document.body.appendChild(dlg);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});}
-window.openDossier=function(id){const p=people.get(id);if(!p)return;if(!dlg)build();curId=id;render(p);if(!dlg.open)dlg.showModal();const m=dlg.querySelector('main');if(m)m.scrollTop=0;};
+function build(){dlg=mk('dialog','dos');dlg.id='dosdlg';document.body.appendChild(dlg);dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});document.addEventListener('keydown',e=>{if(!(e.altKey&&e.key==='ArrowLeft')||!dlg||!dlg.open||!stack.length)return;const o=document.querySelectorAll('dialog[open]');if(o[o.length-1]!==dlg)return;e.preventDefault();goBack();});}
+window.openDossier=function(id,back){const p=people.get(id);if(!p)return;if(!dlg)build();
+if(!dlg.open)stack=[];else if(!back&&curId&&curId!==id){const m0=dlg.querySelector('main');stack.push({id:curId,top:m0?m0.scrollTop:0});}
+curId=id;render(p);if(!dlg.open)dlg.showModal();const m=dlg.querySelector('main');if(m)m.scrollTo({top:back&&back.top?back.top:0,behavior:'instant'});};
+function goBack(){while(stack.length){const s=stack.pop();if(people.get(s.id)){openDossier(s.id,s);return;}}}
 function render(p){dlg.innerHTML='';dlg.style.setProperty('--dosfs',fsGet()+'px');
 const items=window.__viewItems?window.__viewItems(p):[];
-const head=mk('div','dh');if(p.photo){const im=mk('img');im.src=p.photo;im.alt='';im.onclick=()=>openViewer(items,0);head.appendChild(im);}
+const head=mk('div','dh');
+if(stack.length){const pv=people.get(stack[stack.length-1].id);const bk=mk('button','bk','← Назад');bk.type='button';bk.title='Вернуться к: '+(pv?fullName(pv):'предыдущему досье')+' (Alt+←)';bk.onclick=goBack;head.appendChild(bk);}if(p.photo){const im=mk('img');im.src=p.photo;im.alt='';im.onclick=()=>openViewer(items,0);head.appendChild(im);}
 const tt=mk('div');tt.style.minWidth='0';tt.appendChild(mk('h2',null,fullName(p)));const life=[(p.birth?fdp(p,'birth',true):''),(p.death?fdp(p,'death',true):(p.deathUnk?'?':''))].filter(Boolean).join(' – ');if(life)tt.appendChild(mk('div','sub',life));head.appendChild(tt);
 const bt=mk('div','bt');const btn=(t,ti,fn)=>{const b=mk('button',null,t);b.type='button';b.title=ti;b.onclick=fn;bt.appendChild(b);return b;};
 btn('A−','Мельче текст',()=>{localStorage.setItem('dosFs',Math.max(14,fsGet()-1));render(people.get(curId));});btn('A+','Крупнее текст',()=>{localStorage.setItem('dosFs',Math.min(28,fsGet()+1));render(people.get(curId));});

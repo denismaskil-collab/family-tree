@@ -574,7 +574,7 @@ mk('Добавить в заметки',async()=>{if(RO){toast('Режим пр�
 mk('Копировать',async()=>{try{await navigator.clipboard.writeText(ta.value);toast('Скопировано',1500);}catch(e){ta.select();document.execCommand('copy');toast('Скопировано',1500);}});}
 window.showBio=showBio;window.bioText=bioText;
 {const _ie=window.infoExtra;window.infoExtra=function(el,p,add){if(_ie)_ie.apply(this,arguments);
-const bb=add('button','Составить биографию','ed');bb.title='Собрать связный текст из данных карточки';bb.onclick=()=>openDossier(p.id);bb.title='Открыть широкую карточку для чтения';};}
+const bb=add('button','Составить биографию','ed');bb.title='Собрать связный текст из данных карточки';bb.onclick=()=>openDossier(p.id);bb.title='Открыть досье: широкая карточка для чтения';};}
 function setBlood(root){const anc=new Set([root]),q=[root];while(q.length){const x=q.shift();for(const n of parentsOf(x))if(!anc.has(n)){anc.add(n);q.push(n);}}
 const set=new Set(anc),q2=[...anc];while(q2.length){const x=q2.shift();for(const r of rels)if(r.kind==='parent'&&r.a===x&&!set.has(r.b)){set.add(r.b);q2.push(r.b);}}
 hl={mode:'blood',root,set};$('#hlTxt').textContent='Кровные родственники: '+fullName(people.get(root))+' ('+set.size+' чел.)';$('#hlbar').style.display='block';draw();}

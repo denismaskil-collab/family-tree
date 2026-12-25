@@ -301,3 +301,4 @@ dialog.plmap{padding:0;width:min(940px,97vw);border-radius:12px;overflow:hidden}
 .plmap canvas{width:100%;display:block;touch-action:none;background:#cfe3ee;cursor:grab}
 .plmap .pmf{display:flex;gap:8px;align-items:center;padding:10px 14px;flex-wrap:wrap}
 .plmap button{border:1px solid #8886;background:none;color:inherit;border-radius:7px;padding:5px 12px;cursor:pointer;font:inherit}
+.dos .dh button.bk{font-weight:600;border-color:#52796f;color:#3d6358}body.dark .dos .dh button.bk{color:#8fc2b4}

@@ -10,7 +10,7 @@ const bio=[...el.children].find(n=>n.tagName==='BUTTON'&&n.textContent==='Сос
 const tk=[...el.children].find(n=>n.tagName==='BUTTON'&&n.textContent==='+ Задача по поиску');
 const bar=document.createElement('div');bar.className='ibar';
 if(ed)bar.appendChild(ed);
-if(bio){bio.textContent='Биография';bio.className='sec';bar.appendChild(bio);}
+if(bio){bio.textContent='Досье';bio.title='Открыть широкую карточку для чтения';bio.className='sec';bar.appendChild(bio);}
 if(tk){tk.removeAttribute('style');tk.textContent='+ Задача';tk.title='Добавить задачу по поиску для этого человека';tk.className='sec';bar.appendChild(tk);}
 const h3=el.querySelector('h3');if(h3&&h3.nextSibling)el.insertBefore(bar,h3.nextSibling);else el.appendChild(bar);
 const st=colState();
